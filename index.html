@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="cloud" data-wall="none">
 <head>
-<meta property="og:description" content="白驹 ccowork：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。">
+<meta property="og:description" content="白驹：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。">
 <meta name="keywords" content="ccowork,白驹,自学 AI,AI 学习路线,AI 教程,开源项目,模型对比,个人学习">
 <meta charset="UTF-8">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta property="og:title" content="白驹 ccowork · 一个人写的 AI">
-<meta name="description" content="白驹 ccowork：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。">
+<meta name="description" content="白驹：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。">
 <title>白驹 ccowork · 一个人写的 AI</title>
 <style>
 /* ============================================================
@@ -494,6 +494,14 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 .entry-line i{opacity:.35;font-style:normal}
 [data-theme="deep"] .entry-line a{color:#7fe4ff}
 @media(max-width:640px){.entry-line{padding:12px 14px 0;font-size:12.5px}}
+
+/* ===== 2026-11-27 个人备案口径：工作台/对话/助手/AI中枢整体下线 =====
+   只隐藏视觉与入口，保留 DOM 与脚本（首页大 script 块有大量裸调用，
+   物理删 DOM 会连锁报错带崩主题切换）。彻底不发布由 prepare-deploy 排除独立页。 */
+#wavewrap,#chatbox,#compile,#setBtn,#setPanel,
+.bja-fab,.bja-dock,.bja-panel,.bja-fab-wrap,
+[data-gate-hide],a[href="/agent.html"],a[href="/chat.html"],a[href="/assistant.html"],
+.entry-line a[href="/agent.html"]{display:none!important}
 </style>
 <link rel="stylesheet" href="./responsive.css">
 <link rel="stylesheet" href="./compile-mode.css">
@@ -506,7 +514,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 <meta name="twitter:title" content="白驹 ccowork · 一个人写的 AI">
 <meta name="twitter:description" content="从零起步定起点 → 按阶段学 43 章教程 → 用能跑的开源项目做出作品集。模型、工具、成本随时对照，每条结论标着来源与核验日期。">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"白驹 ccowork","url":"https://ccoworkbaiju.cn/","description":"白驹 ccowork：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"https://ccoworkbaiju.cn/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"白驹 ccowork","url":"https://ccoworkbaiju.cn/","description":"白驹：一个人写的 AI。每天实抓的 AI 事实（带出处）、个人见解与长文、能直接跑起来的开源作品。每条结论都标着来源与核验日期。","inLanguage":"zh-CN","potentialAction":{"@type":"SearchAction","target":"https://ccoworkbaiju.cn/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/site-nav.css">
 
@@ -600,8 +608,8 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 #works .wcard .go{font-size:12px}
 #works .works-grid{max-height:none!important}
 #works .works-grid::after{display:none!important}
-/* 区块标题升级为「💡 精选作品（点击进入）」视觉 */
-#works .sec-head h2::before{content:"💡 ";font-size:18px}
+/* 区块标题图标统一为矢量（原 💡 emoji 已按全站矢量规范替换） */
+#works .sec-head h2::before{content:none}
 
 /* --- D. 面包屑 --- */
 .breadcrumb{max-width:1180px;margin:0 auto;padding:10px 20px;font-size:12.5px;color:var(--muted);font-weight:600}
@@ -614,7 +622,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 </style>
 </head>
 <body>
-<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="assets/pg/pg-index.png" alt="ccowork · 白驹 ccowork" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
+<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="assets/pg/pg-index.png" alt="白驹" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
 
 <!-- ====== 总站导航（毛玻璃 · Logo + 8 链接 + 主题切换 + CTA） ====== -->
 <nav class="top">
@@ -623,21 +631,21 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
   </div>
   <button class="burger" onclick="var l=document.querySelector('.top .links');l.classList.toggle('open');document.body.classList.toggle('nav-open',l.classList.contains('open'))"><i class="cc-ic" data-ic="menu"></i></button>
   <div class="links" id="navlinks">
-    <a href="/models/"><i class="cc-ic" data-ic="brain" aria-hidden="true"></i>模型图谱</a>
-    <a href="/learn/"><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true"></i>学习路径</a>
-    <a href="/toolbox/"><i class="cc-ic" data-ic="wrench" aria-hidden="true"></i>工具工坊</a>
-    <a href="/works/"><i class="cc-ic" data-ic="layout-grid" aria-hidden="true"></i>作品展厅</a>
-    <a href="/about/"><i class="cc-ic" data-ic="info" aria-hidden="true"></i>关于本站</a>
+    <a href="/models/"><i class="cc-ic" data-ic="brain" aria-hidden="true"></i>模型</a>
+    <a href="/toolbox/"><i class="cc-ic" data-ic="wrench" aria-hidden="true"></i>工具</a>
+    <a href="/works/"><i class="cc-ic" data-ic="layout-grid" aria-hidden="true"></i>开源项目</a>
+    <a href="/feed/"><i class="cc-ic" data-ic="flame" aria-hidden="true"></i>每日前沿</a>
+    <a href="/learn/"><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true"></i>自学路线</a>
+    <a href="/about/"><i class="cc-ic" data-ic="info" aria-hidden="true"></i>关于</a>
   </div>
   <div class="nav-actions">
     <button class="theme-btn" id="themeBtn" title="切换亮暗主题"><span class="cc-theme-ics" aria-hidden="true"><i class="cc-ic cc-ic-moon" data-ic="moon"></i><i class="cc-ic cc-ic-sun" data-ic="sun"></i></span></button>
-<button type="button" class="cta cta-tip" aria-label="打开助手对话" onclick="var f=document.querySelector('.bja-fab');if(f){f.click()}else{location.href='/agent.html'}"><i class="cc-ic" data-ic="message-circle" aria-hidden="true"></i><span class="tx">开始对话</span></button>
   </div>
 </nav>
 
 <!-- D. 面包屑 / 位置感 -->
 <div class="breadcrumb" aria-label="位置">
-  📍 <span class="bc-home">白驹 ccowork</span><i class="bc-sep">→</i><span>白驹 ccowork首页</span>
+  <i class="cc-ic" data-ic="map-pin" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i><span class="bc-home">白驹 ccowork</span><i class="bc-sep">→</i><span>白驹 ccowork首页</span>
 </div>
 
 <!-- ====== Hero 门区（徽章 · 双行标题 · chips · 对话卡 · 信任数据） ====== -->
@@ -693,7 +701,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
         <input id="imgfile" type="file" accept="image/*" style="display:none">
         <button id="imgbtn" class="minibtn ghost" style="margin:0" onclick="document.getElementById('imgfile').click()"><i class="cc-ic" data-ic="image" aria-hidden="true"></i>附图</button>
       </div>
-      <div class="ai-note" style="font-size:12px;color:#8fa3bd;line-height:1.6;padding:2px 2px 0">🔒 AI 对话经站内服务端代理转发，密钥由服务端持有，不在浏览器暴露。</div>
+      <div class="ai-note" style="font-size:12px;color:#8fa3bd;line-height:1.6;padding:2px 2px 0"><i class="cc-ic" data-ic="lock" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>本站为个人学习与展示用途，不提供生成式 AI 服务。</div>
       <div id="bj-artifacts">
         <div class="hd"><b>最近工件</b><span id="art-count">0</span></div>
         <div class="list" id="art-list"><div class="empty">还没有工件——问完一点「存入工件」就会出现在这里，下次回来接着改。</div></div>
@@ -701,9 +709,9 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
     </div>
 
     <div class="trust">
-      <div class="t"><b><!--STAT:repos-->168<!--/STAT:repos--></b><span>能跑的开源项目</span><em>附仓库与许可证</em></div>
+      <div class="t"><b><!--STAT:repos-->173<!--/STAT:repos--></b><span>能跑的开源项目</span><em>附仓库与许可证</em></div>
       <div class="t"><b><!--STAT:models-->243<!--/STAT:models--></b><span>具名模型在库</span><em>含厂商与开源度</em></div>
-      <div class="t"><b><!--STAT:chapters-->43<!--/STAT:chapters--></b><span>章 自学路线教程</span><em>34 章已完成 · 9 章在建</em></div>
+      <div class="t"><b><!--STAT:chapters-->44<!--/STAT:chapters--></b><span>章 自学路线教程</span><em>34 章已完成 · 9 章在建</em></div>
       <div class="t"><b><!--STAT:books-->55<!--/STAT:books--></b><span>本 AI 书稿</span><em>按卷系统成书</em></div>
     </div>
   </div>
@@ -717,7 +725,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 
 <!-- B. 本页导航条（scrollspy） -->
 <nav id="page-nav" aria-label="本页导航">
-  <span class="pn-label">📌 本页导航：</span>
+  <span class="pn-label"><i class="cc-ic" data-ic="pin" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>本页导航：</span>
   <a href="#ff-strip" class="pn-link" data-target="ff-strip">今日快讯</a>
   <a href="#explore" class="pn-link" data-target="explore">AI 创作模式</a>
   <a href="#compile" class="pn-link" data-target="compile">编译中心</a>
@@ -734,23 +742,23 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
      所以按钮整条撤掉，改成一行文字入口，目标地址都指向真实页面而不是页内隐藏区块。 -->
 <nav class="entry-line" aria-label="功能入口">
   <span>要动手的话：</span>
-  <a href="/agent.html">对话与智能体</a><i>·</i>
-  <a href="/toolbox/">工具工坊</a><i>·</i>
-  <a href="/toolbox/workstation.html">本地编译环境</a>
+  <a href="/toolbox/start.html">工具上手</a><i>·</i>
+  <a href="/toolbox/repos.html">可运行代码</a><i>·</i>
+  <a href="/learn/textbooks.html">教材</a>
 </nav>
 
 <!-- ====== 白区：可交互工作台（设计稿工作台面板） ====== -->
 <!-- ====== 工作台 · 场馆（技能弹药库驱动 · 真实数据） ====== -->
 <!--FF:START-->
 <section id="ff-strip">
-  <div class="fh"><b>近 7 天</b><span class="ff-today">今日新增 6 条</span><span class="ff-range">2026-11-19 — 2026-11-26</span><a class="ff-log" href="/about/changelog.html"><i class="cc-ic" data-ic="history" aria-hidden="true"></i>更新日志</a><a href="/feed/">全部每日速递 →</a></div>
+  <div class="fh"><b>近 7 天</b><span class="ff-today">11 月 29 日 新增 6 条</span><span class="ff-range">2026-11-22 — 2026-11-29</span><a class="ff-log" href="/about/changelog.html"><i class="cc-ic" data-ic="history" aria-hidden="true"></i>更新日志</a><a href="/feed/">全部每日速递 →</a></div>
   <div class="ff-strip-row">
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>查帧率、看负载、开日志：hrut_camsys 的 J6X Camsys 调试日常</b><i>稀土掘金</i></a>
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>长城汽车魏建军称现在汽车贬值速度太离谱，格力电器董明珠回应“有些产业害虫该灭就灭”</b><i>IT之家</i></a>
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>税考状元舞弊、教育部长辞职：韩国高考攻防背后，AI 正在摧毁东亚千年应试秩序</b><i>钛媒体</i></a>
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>中国女首富都投了，联发科高管做芯片，干出50亿独角兽</b><i>钛媒体</i></a>
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>阿里达摩院玄铁 IP 芯片累计出货超 60 亿颗，安卓 17 正式支持 RISC-V</b><i>IT之家</i></a>
-    <a class="ff-mini is-today" href="/feed/#d-2026-11-26"><em class="ff-badge">今日</em><time>11-26</time><b>Context Scaling: A New Frontier of AI Scaling</b><i>arXiv cs.AI</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>Qwik 2.0 RC：替换 HTML 注释标记，实现更快的响应速度和无序流式传输</b><i>InfoQ 中国</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>Datadog 将生产环境实验能力引入 AI 智能体可观测性</b><i>InfoQ 中国</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>宝马重申不支持苹果 CarPlay Ultra：希望用户数据留在自家系统内保障安全</b><i>IT之家</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>智能体包办工作时，批判性思维怎么办（Addy Osmani 全文转译）</b><i>稀土掘金</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL&amp;#8217;26</b><i>量子位</i></a>
+    <a class="ff-mini is-today" href="/feed/#d-2026-11-29"><em class="ff-badge">11 月 29 日</em><time>11-29</time><b>张朝阳：“有点庆幸”搜狐没做大模型，这个钱是烧不完的</b><i>IT之家</i></a>
   </div>
 </section>
 <!--FF:END-->
@@ -763,21 +771,21 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
         <button type="button" class="ob-change" id="obChange" hidden>换身份</button>
       </div>
       <div class="ob-roles" role="group" aria-label="选择你的身份">
-        <button type="button" class="ob-role cur" data-role="everyone" aria-pressed="true"><b>🙂 普通人</b><span>先搞懂 AI 能干嘛</span></button>
-        <button type="button" class="ob-role" data-role="developer" aria-pressed="false"><b>💻 开发者</b><span>想把模型跑在自己机器上</span></button>
-        <button type="button" class="ob-role" data-role="toolbox" aria-pressed="false"><b>🧰 工具台</b><span>想用 AI 做出能发的作品</span></button>
-        <button type="button" class="ob-role" data-role="teacher" aria-pressed="false"><b>🎓 老师</b><span>明天上课就能用</span></button>
-        <button type="button" class="ob-role" data-role="student" aria-pressed="false"><b>📚 学生</b><span>作业、选题、搞明白</span></button>
-        <button type="button" class="ob-role" data-role="engineer" aria-pressed="false"><b>⚙️ 技术人员</b><span>设备、产线、现场落地</span></button>
+        <button type="button" class="ob-role cur" data-role="everyone" aria-pressed="true"><b><i class="cc-ic" data-ic="user" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>普通人</b><span>先搞懂 AI 能干嘛</span></button>
+        <button type="button" class="ob-role" data-role="developer" aria-pressed="false"><b><i class="cc-ic" data-ic="code" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>开发者</b><span>想把模型跑在自己机器上</span></button>
+        <button type="button" class="ob-role" data-role="toolbox" aria-pressed="false"><b><i class="cc-ic" data-ic="wrench" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>工具台</b><span>想用 AI 做出能发的作品</span></button>
+        <button type="button" class="ob-role" data-role="teacher" aria-pressed="false"><b><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>老师</b><span>明天上课就能用</span></button>
+        <button type="button" class="ob-role" data-role="student" aria-pressed="false"><b><i class="cc-ic" data-ic="book-open" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>学生</b><span>作业、选题、搞明白</span></button>
+        <button type="button" class="ob-role" data-role="engineer" aria-pressed="false"><b><i class="cc-ic" data-ic="settings" aria-hidden="true" style="margin-right:4px;vertical-align:-2px"></i>技术人员</b><span>设备、产线、现场落地</span></button>
       </div>
       <button type="button" class="ob-more" id="obMore" aria-expanded="false">更多身份（老师 / 学生 / 技术人员）<i>▾</i></button>
       <div class="ob-paths" id="obPaths" aria-live="polite"></div>
       <div class="ob-foot">
-        <span class="ob-foot-long">卡住了就问右下角助手 —— 读文档、算表格、整理材料、导出 Word / PDF 都在这台设备上跑。想换主题、壁纸或开阅读模式，点导航右上的 ⚙。</span>
-        <span class="ob-foot-short">卡住问右下角助手；换主题 / 阅读模式点右上 ⚙。</span>
+        <span class="ob-foot-long">选好身份，下面按你的场景给学习路径和可运行代码。想换主题、壁纸或开阅读模式，点导航右上的设置图标。</span>
+        <span class="ob-foot-short">选身份看路径；换主题 / 阅读模式点右上设置图标。</span>
         <div class="ob-fbtns">
-          <button type="button" class="ob-open ghost" id="obSet">⚙ 个性化设置</button>
-          <button type="button" class="ob-open" id="obAsk">打开助手</button>
+          <button type="button" class="ob-open ghost" id="obSet"><i class="cc-ic" data-ic="settings" aria-hidden="true" style="margin-right:5px;vertical-align:-2px"></i>个性化设置</button>
+          <a class="ob-open" href="/toolbox/start.html">去工具上手 →</a>
         </div>
       </div>
     </div>
@@ -795,7 +803,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
     </a>
     <a class="wcard" href="./toolbox/repos.html">
       <div class="cv cv-photo"><img src="./assets/covers/sec/repos.jpg" alt="" loading="lazy" decoding="async"><span class="badge">开源仓库</span><i class="cc-ic" data-ic="git-branch"></i></div>
-      <div class="cb"><h4>开源仓库 · <!--STAT:repos-->168<!--/STAT:repos--> 个</h4><p>能自己跑起来才算数：推理引擎、RAG、Agent、图像、语音、编程 Agent 分 15 类，每条标星数、许可证、上手难度与国内可直连性。</p><span class="tg">15 类 · <!--STAT:repos-->168<!--/STAT:repos--> 个 · 4.98M 星</span><span class="go">进仓库库 <i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></div>
+      <div class="cb"><h4>开源仓库 · <!--STAT:repos-->173<!--/STAT:repos--> 个</h4><p>能自己跑起来才算数：推理引擎、RAG、Agent、图像、语音、编程 Agent 分 15 类，每条标星数、许可证、上手难度与国内可直连性。</p><span class="tg">15 类 · <!--STAT:repos-->173<!--/STAT:repos--> 个 · 4.98M 星</span><span class="go">进仓库库 <i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></div>
     </a>
     <a class="wcard" href="./learn/deploy.html">
       <div class="cv cv-photo"><img src="./assets/covers/sec/deploy.jpg" alt="" loading="lazy" decoding="async"><span class="badge">部署百科</span><i class="cc-ic" data-ic="hard-drive"></i></div>
@@ -882,12 +890,12 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
 <!-- ====== AI 作品精选（6 卡 · 对应设计稿） ====== -->
 <section class="block" id="works">
   <div class="sec-head">
-    <h2><span class="em">精选作品（点击进入）</span></h2>
-    <span class="tag">6 件精选 + <!--STAT:repos-->168<!--/STAT:repos--> 个真实开源项目</span>
-    <a class="more" href="/works/projects.html">全部作品 <i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></a>
+    <h2><i class="cc-ic" data-ic="sparkles" aria-hidden="true" style="margin-right:8px;vertical-align:-2px"></i><span class="em">精选作品（点击进入）</span></h2>
+    <span class="tag">6 件精选 + <!--STAT:repos-->173<!--/STAT:repos--> 个真实开源项目</span>
+    <a class="more" href="/toolbox/repos.html">全部作品 <i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></a>
   </div>
   <div class="works-grid">
-    <a class="wcard" href="/works/projects.html">
+    <a class="wcard" href="/toolbox/repos.html">
       <div class="cv cv-photo"><img src="./assets/covers/sec/chat.jpg" alt="" loading="lazy" decoding="async"><span class="badge">微信小程序</span><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true"></i></div>
       <div class="cb">
         <h4>星云校园 v3.0</h4>
@@ -896,7 +904,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
         <span class="go">查看作品 <span class="arr"><i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></span>
       </div>
     </a>
-    <a class="wcard" href="/works/projects.html">
+    <a class="wcard" href="/toolbox/repos.html">
       <div class="cv cv-photo"><img src="./assets/covers/sec/leaderboards.jpg" alt="" loading="lazy" decoding="async"><span class="badge">开源 · 内测</span></div>
       <div class="cb">
         <h4>DeepSeek Harness</h4>
@@ -914,22 +922,13 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
         <span class="go">进入实验室 <span class="arr"><i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></span>
       </div>
     </a>
-    <a class="wcard" href="/agent.html" data-gate-hide>
-      <div class="cv cv-photo"><img src="./assets/covers/sec/assistant.jpg" alt="" loading="lazy" decoding="async"><span class="badge">创作中枢</span><i class="cc-ic" data-ic="brain" aria-hidden="true"></i></div>
+    <a class="wcard" href="/toolbox/start.html">
+      <div class="cv cv-photo"><img src="./assets/covers/sec/toolbox.jpg" alt="" loading="lazy" decoding="async"><span class="badge">工具上手</span><i class="cc-ic" data-ic="wrench" aria-hidden="true"></i></div>
       <div class="cb">
-        <h4>白驹 ccowork</h4>
-        <p>一站式 AI 创作中枢：门户 + 对话工作台 + 工作站 + 生图生视频，所有 AI 入口收进一个大脑。</p>
-        <span class="tg" style="color:#8b5cf6">创作中枢 · 多模态 · 本地优先</span>
-        <span class="go">回到大脑 <span class="arr"><i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></span>
-      </div>
-    </a>
-    <a class="wcard" href="/works/videos.html">
-      <div class="cv cv-photo"><img src="./assets/covers/sec/chat.jpg" alt="" loading="lazy" decoding="async"><span class="badge">竖屏短剧</span><i class="cc-ic" data-ic="clapperboard" aria-hidden="true"></i></div>
-      <div class="cb">
-        <h4>古装竖屏短剧</h4>
-        <p>10 集 AI 生成古装短剧，9:16 竖屏格式，每集 50 秒，角色与场景全流程 AI 制作。</p>
-        <span class="tg" style="color:#e85a4a">竖屏短剧 · 9:16 · AI 生成</span>
-        <span class="go">查看剧集 <span class="arr"><i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></span>
+        <h4>工具上手</h4>
+        <p>编程助手和开源工具逐个教你怎么用，配官方文档与下载直链，照着做就能跑起来。</p>
+        <span class="tg" style="color:#4f8cff">用法 · 官方文档 · 下载直链</span>
+        <span class="go">开始上手 <span class="arr"><i class="cc-ic" data-ic="arrow-right" aria-hidden="true"></i></span></span>
       </div>
     </a>
     <a class="wcard" href="/learn/ai-edu.html">
@@ -951,7 +950,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
     </div>
     <input id="wsSearch" class="ws-search" type="search" placeholder="搜索开源项目 / 作者…" autocomplete="off">
   </div>
-  <div class="works-grid" id="wsGrid" style="margin-top:18px"><p class="ws-loading">正在装载开源作品库（<!--STAT:repos-->168<!--/STAT:repos--> 个真实 GitHub 项目）…</p></div>
+  <div class="works-grid" id="wsGrid" style="margin-top:18px"><p class="ws-loading">正在装载开源作品库（<!--STAT:repos-->173<!--/STAT:repos--> 个真实 GitHub 项目）…</p></div>
   <style>
     .ws-bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 4px}
     .ws-tabs{display:flex;gap:10px;flex-wrap:wrap}
@@ -1091,7 +1090,7 @@ body[data-theme="deep"] footer{background:rgba(2,0,10,.92);border-top-color:rgba
   <script src="./website/_corpus.js"></script>
 <script>
 /* ============================================================
-   白驹 ccowork · 统一引擎（门户+对话+工作站+工具整合）
+   白驹 · 统一引擎（门户+对话+工作站+工具整合）
    ============================================================ */
 const CORPUS_OBJ=window.BJ_CORPUS||{};
 const PAGES={
@@ -1101,7 +1100,7 @@ const PAGES={
   '前沿':'/feed/frontiers.html','成果':'/works/showcase.html','模型':'/models/review.html','路线图':'/learn/roadmap.html',
   '开源':'/toolbox/repos.html','工科':'/learn/ai-jobs.html','漫剧':'/works/manju.html','绘画':'/works/gallery.html',
   '教育':'/learn/ai-edu.html','就业':'/learn/ai-jobs.html','赚钱':'/learn/ai-money.html','提示词':'/toolbox/prompts.html',
-  '作品':'/works/projects.html','新闻':'/feed/news.html','视频':'/works/videos.html','天气':'#life','日历':'#life','地图':'#life'
+  '作品':'/toolbox/repos.html','新闻':'/feed/news.html','视频':'/works/videos.html','天气':'#life','日历':'#life','地图':'#life'
 };
 let CORPUS=[];
 const $=id=>document.getElementById(id);
@@ -1273,7 +1272,7 @@ function navIntent(q){
 
 /* 大脑调用 */
 async function ask(url,model,q,ctx,key,img){
-  const sysPrompt='你是"白驹"，白驹 ccowork门户的全局助手。只根据以下书稿语料回答；语料没有就明说并指引到相关章节。回答精炼、可执行、可用表格。\n\n语料：\n'+ctx;
+  const sysPrompt='你是"白驹"，白驹门户的全局助手。只根据以下书稿语料回答；语料没有就明说并指引到相关章节。回答精炼、可执行、可用表格。\n\n语料：\n'+ctx;
   const headers={'Content-Type':'application/json'};
   if(key)headers['Authorization']='Bearer '+key;
   const content=[];
@@ -1428,7 +1427,7 @@ function askWith(t){$('q').value=t;$('msgs').scrollTop=0;send();}
 
 /* 开场 */
 sys(' 白驹路径：问一句 → 看产出 → 存工件 → 改一版。默认云端免费优先，失败会明说原因。');
-add('你好，我是 **白驹 ccowork**。\n\n这页只教你一条链路：\n1. **问** —— 点示例或直接说目标\n2. **得** —— 看见可复制的产出\n3. **存** —— 点「存入工件」，下次回来还在\n4. **改** —— 点「再改一版」继续迭代\n\n需要地图/学院等更多入口，用下方 **探索**，不要在首屏迷路。','bot');
+add('你好，我是 **白驹**。\n\n这页只教你一条链路：\n1. **问** —— 点示例或直接说目标\n2. **得** —— 看见可复制的产出\n3. **存** —— 点「存入工件」，下次回来还在\n4. **改** —— 点「再改一版」继续迭代\n\n需要地图/学院等更多入口，用下方 **探索**，不要在首屏迷路。','bot');
 quick(['给我三个副业路径','写一条小红书种草','怎么用 AI 做漫剧？','带我去编年史','做个学习工作台','Ollama 怎么装？']);
 $('mode').onchange=function(){
   const v=this.value;
@@ -1448,7 +1447,7 @@ $('mode').dispatchEvent(new Event('change'));
     everyone: [
       { n:'前沿流 · 近 7 天',   d:'只看模型发布、工具版本与价格变化，每条能点回原文', href:'/feed/' },
       { n:'自学路线 · 按阶段学', d:'43 章教程从「会用」排到「会训练」，按自己起点挑',   href:'/learn/' },
-      { n:'提示词模板库',       d:'拿来就能改的模板，复制走当你的第一条提示词',       href:'/toolbox/prompts.html' }
+      { n:'提示词模板库',       d:'拿来就能改的模板，复制走当你的第一条提示词',       href:'/learn/prompts.html' }
     ],
     developer: [
       { n:'部署百科 · 选路线',  d:'本地 / 图形 / 云额度 / 自建四条路线 + 硬件门槛决策树', href:'/learn/deploy.html' },
@@ -1457,7 +1456,7 @@ $('mode').dispatchEvent(new Event('change'));
     ],
     toolbox: [
       { n:'工具箱总览',         d:'写作、表格、图片、视频，按任务找工具而不是按名字',   href:'/toolbox/' },
-      { n:'白驹工作站',         d:'把想法落成提示词、分镜、表格，产出可复制可导出',     href:'/toolbox/workstation.html' },
+      { n:'工具上手',           d:'编程助手和开源工具逐个教你怎么用，附官方文档与下载', href:'/toolbox/start.html' },
       { n:'作品案例',           d:'先看别人用 AI 做成了什么，再决定自己做什么',         href:'/works/cases.html' }
     ],
     teacher: [
@@ -1606,38 +1605,26 @@ function switchMode(m,btn){document.querySelectorAll('.modebtn').forEach(b=>b.cl
 /* 第一列 = 分类（原为空串，渲染出 34 个空胶囊，已改为真正有用的分类标签）。
    分类顺序即筛选条顺序；新增工具时务必带上分类，否则会落到「全部」但无角标。 */
 const TOOLS=[
-  ['对话','AI 对话工作台','/chat.html','开箱即用对话 UI，多模型切换','cover-chatgpt.webp'],
-  ['对话','AI 语音助手','/toolbox/voice.html','语音识别/合成/克隆，说给白驹听','cover-videogen.webp'],
-  ['对话','全能智能体','/agent.html','Agent 自动化工作流与智能巡航','cover-ai70.webp'],
-  ['创作','AI 漫剧指南','/works/manju.html','从创意到分账，一个人做一条剧','cover-videogen.webp'],
-  ['创作','AI 绘画生图','/works/gallery.html','即梦/ComfyUI/SD 实战与模板','cover-imagegen.webp'],
-  ['创作','漫剧书库','/works/comic.html','漫剧分镜与故事创作','cover-videogen.webp'],
-  ['创作','提示词实战','/toolbox/prompts.html','40 条精选可复制提示词+术语','cover-prompts.webp'],
-  ['创作','提示词百宝库','/toolbox/prompts100.html','100+ 提示词模板速查','cover-prompts.webp'],
+  /* 四大主干先出场，环环相扣：模型 → 工具 → 开源项目 → 每日前沿 */
+  ['模型','模型库','/models/library.html','具名模型可查，带核验态','cover-deepseek.webp'],
+  ['模型','模型图谱','/models/atlas.html','模型关系一张图看懂','cover-global.webp'],
+  ['模型','模型横评','/models/review.html','主流模型对比选型','cover-deepseek.webp'],
+  ['工具','工具库','/toolbox/library.html','工具怎么用，标官网与定价','cover-design.webp'],
+  ['工具','工具上手','/toolbox/start.html','逐个教你用 · 官方文档 · 下载直链','cover-engineering.webp'],
+  ['工具','开源仓库','/toolbox/repos.html','<!--STAT:repos-->173<!--/STAT:repos--> 个能跑的代码，国内可直连','cover-global.webp'],
+  ['工具','平台','/toolbox/platforms.html','去哪拿模型、去哪租卡','cover-data.webp'],
+  ['作品','AI 漫剧','/works/manju.html','从创意到分账，一个人做一条剧','cover-videogen.webp'],
+  ['作品','AI 绘画生图','/works/gallery.html','即梦/ComfyUI/SD 实战与模板','cover-imagegen.webp'],
+  ['作品','案例','/works/cases.html','别人用 AI 做成了什么','cover-industry.webp'],
+  ['学习','提示词','/learn/prompts.html','精选可复制提示词 + 术语','cover-prompts.webp'],
   ['学习','书稿库','/learn/books/','五卷全书/实战全书/中国科技故事','cover-book.webp'],
-  ['学习','书稿阅读器','/learn/books/reader.html','沉浸式阅读全部书稿','cover-book.webp'],
+  ['学习','教材','/learn/textbooks.html','从高中到大学的教材，站内直接读','cover-book.webp'],
+  ['学习','书单','/learn/books-list.html','AI 相关书籍怎么选','cover-research.webp'],
   ['学习','AI 赋能教育','/learn/ai-edu.html','课程/教学/学生全场景','cover-growth.webp'],
   ['学习','AI 赋能就业','/learn/ai-jobs.html','简历/面试/工科实训','cover-engineering.webp'],
-  ['学习','AI 简历','/toolbox/resume.html','AI 简历与求职材料','cover-growth.webp'],
-  ['学习','答题宝库','/toolbox/quiz.html','单招/万题库/AI通识 10862 题','cover-ai70.webp'],
-  ['学习','AI 赚钱攻略','/learn/ai-money.html','副业/接单/一人公司路径','cover-growth.webp'],
-  ['作品','开源作品大全','/works/projects.html','<!--STAT:repos-->168<!--/STAT:repos--> 个真实项目·按用途分类','cover-global.webp'],
-  ['作品','作品内容库','/works/collection.html','内嵌全文，点开即读','cover-book.webp'],
-  ['作品','页面封面墙','/works/covers.html','<!--STAT:repos-->168<!--/STAT:repos--> 开源项目封面','cover-global.webp'],
   ['学习','免费工科软件','/learn/software.html','CAD/建模/仿真/电子/数学 一键教','cover-design.webp'],
-  ['工具','开发者基地','/toolbox/devbase.html','部署/API/本地运行','cover-design.webp'],
-  ['工具','白驹工作站','/toolbox/workstation.html','IDE × GitHub × AI','cover-data.webp'],
-  ['工具','本地 AI','/toolbox/local-ai.html','本地部署全家桶','cover-deepseek.webp'],
-  ['知识','模型横评','/models/review.html','主流模型对比选型','cover-deepseek.webp'],
-  ['知识','AI 生态图谱','/about/ecosystem.html','工具/模型生态地图','cover-global.webp'],
-  ['知识','AI 生态库','/about/ecosystem.html','192 家厂商 · 教程 · 资料 · 三端齐上','cover-global.webp'],
-  ['知识','AI 知识收纳站','/about/ecosystem.html','全方向门户入口','cover-research.webp'],
-  ['学习','行业实战手册','/learn/industry.html','各行业 AI 落地','cover-industry.webp'],
-  ['学习','专业指南','/learn/majors.html','AI + 专业选择','cover-engineering.webp'],
-  ['学习','上手起步','/learn/roadmap.html','从零开始玩 AI','cover-future.webp'],
-  ['知识','AI 前沿','/feed/frontiers.html','最新趋势全景','cover-future.webp'],
-  ['知识','编年史','/learn/academy/history.html','AI 全景编年','cover-research.webp'],
-  ['知识','每日新闻','/feed/news.html','今日 AI 快讯','cover-data.webp'],
+  ['学习','上手起步','/learn/study.html','从零开始玩 AI','cover-future.webp'],
+  ['知识','每日前沿','/feed/','每天实抓，带出处与配图','cover-future.webp'],
   ['知识','FAQ 50问','/about/faq.html','高频问题速查','cover-prompts.webp'],
   ['知识','AI 安全','/about/security.html','安全与合规指南','cover-design.webp'],
 ];
@@ -1645,7 +1632,7 @@ const TOOLS=[
   const g=$('toolGrid'), chips=$('toolChips'), search=$('toolSearch'),
         count=$('toolCount'), empty=$('toolsEmpty');
   if(!g) return;
-  const CATS=['全部','对话','创作','学习','作品','工具','知识'];
+  const CATS=['全部','模型','工具','作品','学习','知识'];
   let cur='全部';
 
   /* 卡片：主 CTA 只留「进入」，问白驹收进封面右上角的图标按钮。
@@ -1820,8 +1807,8 @@ loadSettings();
   try{localStorage.setItem(CONF_KEY,JSON.stringify({mode:$('mode').value,key:$('apikey').value.trim(),voice:$('voice-on').checked,mm:$('mm-on').checked}));}catch(e){}
 }));
 </script>
-<script src="./ccowork.js?v=20261125a"></script>
-<script src="./module.js?v=20261125a"></script>
+<script src="./ccowork.js?v=20261127b"></script>
+<script src="./module.js?v=20261127b"></script>
 <script src="./responsive.js?v=20261116a"></script>
   <script src="./compile-mode.js"></script>
   <script src="./ai-client.js"></script>
@@ -1870,7 +1857,7 @@ loadSettings();
         '再看 '+Math.min(WS.batch,rest)+' 个<span class="ws-rest">还剩 '+rest+' 个</span></button>');
     }else if(WS.shown>WS.batch){
       G.insertAdjacentHTML('beforeend',
-        '<a class="ws-end" href="/works/projects.html">'+
+        '<a class="ws-end" href="/toolbox/repos.html">'+
         '<i class="cc-ic" data-ic="library" aria-hidden="true"></i>全部 '+list.length+' 个都在作品库，按分类看更清楚</a>');
     }
   }
@@ -1890,9 +1877,9 @@ loadSettings();
     .catch(function(e){G.innerHTML='<p class="ws-loading">开源作品库加载失败（'+(e.message||e)+'），请用 http(s) 访问。</p>';});
 })();
 </script>
-  <script src="/baiju-assistant.js?v=20261125a" defer></script>
+  <!-- 2026-11-27：baiju-assistant.js 按个人备案口径下线（AI 助手/对话不发布） -->
   <!-- 2026-11-25：home-fold.js 一并移除（同上，取消首屏折叠） -->
-  <script src="/site-nav.js?v=20261125a"></script>
+  <script src="/site-nav.js?v=20261127b"></script>
 <script>
 /* 2026-11-25 首页精简：把过长的板块默认收起，加「展开全部」按钮 */
 (function(){

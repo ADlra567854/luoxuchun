@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="keywords" content="大模型微调与私有化部署  · 自学路线,自学路线,白驹 ccowork,ccowork,AI 工具,智能体">
+<meta name="keywords" content="大模型微调与私有化部署  · 自学路线,自学路线,白驹,ccowork,AI 工具,智能体">
 <meta property="og:title" content="大模型微调与私有化部署 · 自学路线 · 白驹 ccowork">
 <meta name="description" content="本章将帮你打破大模型“只能用公有API、数据要外传、无法定制业务逻辑”的限制，掌握从本地开源模型一键部署、参数高效微调，到显存优化、成本可控的私有化落地全流程。">
 <meta property="og:description" content="本章将帮你打破大模型“只能用公有API、数据要外传、无法定制业务逻辑”的限制，掌握从本地开源模型一键部署、参数高效微调，到显存优化、成本可控的私有化落地全流程。">
@@ -9,9 +9,9 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>大模型微调与私有化部署 · 自学路线 · 白驹 ccowork</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"大模型微调与私有化部署 · 自学路线 · 白驹 ccowork","description":"本章将帮你打破大模型“只能用公有API、数据要外传、无法定制业务逻辑”的限制，掌握从本地开源模型一键部署、参数高效微调，到显存优化、成本可控的私有化落地全流程。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
-<link rel="stylesheet" href="/theme-cloud.css?v=20261125a">
-<link rel="stylesheet" href="/site-redesign.css?v=20261125a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"大模型微调与私有化部署 · 自学路线 · 白驹","description":"本章将帮你打破大模型“只能用公有API、数据要外传、无法定制业务逻辑”的限制，掌握从本地开源模型一键部署、参数高效微调，到显存优化、成本可控的私有化落地全流程。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
+<link rel="stylesheet" href="/theme-cloud.css?v=20261127b">
+<link rel="stylesheet" href="/site-redesign.css?v=20261127b">
 <link rel="canonical" href="https://ccoworkbaiju.cn/website/ai-academy/chapter-20.html">
 <meta property="og:image" content="/assets/img/og-cover.png">
 <meta property="og:url" content="https://ccoworkbaiju.cn/ai-academy/chapter-20.html">
@@ -21,16 +21,16 @@
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261127b">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 </head>
 <body data-ccnav="learn" data-theme="cloud">
 <article>
-<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="../../assets/pg/pg-website-ai-academy-chapter-20.png" alt="大模型微调与私有化部署 · 自学路线 · 白驹 ccowork" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
+<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="../../assets/pg/pg-website-ai-academy-chapter-20.png" alt="大模型微调与私有化部署 · 自学路线 · 白驹" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
 <h1>大模型微调与私有化部署</h1>
 <div class="blog-open">
-  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 ccowork · 自学路线 第20章</div>
+  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 · 自学路线 第20章</div>
   <div class="blog-meta"><span><i class="cc-ic" data-ic="calendar" aria-hidden="true"></i>2026-10-27</span><span><i class="cc-ic" data-ic="timer" aria-hidden="true"></i>65 分钟</span><span class="blog-tag">教程</span></div>
   <div class="blog-divider"></div>
 </div>
@@ -39,7 +39,7 @@
 <p>公有大模型API存在三个不可忽视的落地痛点：一是数据合规风险，企业内部文档、客户对话、业务流程等敏感数据上传第三方平台，可能违反《数据安全法》等监管要求；二是定制化能力不足，通用模型对垂直领域（如法律条文、企业SOP、医疗术语）的理解准确率通常低于60%，且无法固化专属回答风格；三是长期成本不可控，高并发场景下按token计费的API支出，1年即可超过本地部署的硬件投入。</p>
 <p>私有化部署+微调的组合方案可以完美解决上述问题：私有化部署保证所有数据流转都在企业内网完成，满足等保三级以上的合规要求；微调则可以在不改动模型基础能力的前提下，用几百到几千条业务数据，让模型掌握专属知识与输出规范，领域任务准确率可提升至90%以上。对于个人开发者而言，这套方案也能让你在单张消费级显卡上，拥有完全可控的私人AI助手，无需依赖任何付费服务。</p>
 <h2 id="ch20-Ollama-一键本地部署开源模型">Ollama 一键本地部署开源模型</h2>
-<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-20.png" alt="大模型微调与私有化部署 · 自学路线 · 白驹 ccowork · Ollama 一键本地部署开源模型" loading="lazy"></figure>
+<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-20.png" alt="大模型微调与私有化部署 · 自学路线 · 白驹 · Ollama 一键本地部署开源模型" loading="lazy"></figure>
 <p>Ollama是目前门槛最低的开源大模型本地部署工具，支持Windows、macOS、Linux全平台，自动完成模型下载、显存分配、服务启动全流程，无需手动配置CUDA、Python依赖等复杂环境。你只需在官网下载对应系统的安装包，完成安装后打开终端，即可通过一行命令拉取并运行模型，比如运行7B参数的通义千问2开源版本，仅需执行<code>ollama run qwen2:7b</code>，工具会自动匹配你的硬件配置，在8G显存的显卡上即可流畅运行。</p>
 <p>除了基础模型运行，Ollama还支持自定义Modelfile来调整模型参数，比如设置系统提示词、上下文窗口大小、推理温度系数。你可以创建一个名为<code>Modelfile</code>的文件，写入如下配置后执行<code>ollama create my-assistant -f Modelfile</code>，即可生成专属定制的本地模型：</p>
 <pre><code># 基于qwen2:7b基础模型定制
@@ -139,14 +139,14 @@ print(response.choices[0].message.content)</code></pre>
   </p>
 </div>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261127b"></script>
+<script src="/module.js?v=20261127b"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(next==='deep')?'1':'';}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(t==='deep')?'1':'';});
 </script>
-<script src="/site-nav.js?v=20261125a" defer></script>
+<script src="/site-nav.js?v=20261127b" defer></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body>
 </html>

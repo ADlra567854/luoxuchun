@@ -1,5 +1,5 @@
 /* ============================================================================
-   白驹 ccowork · 全站统一层（2026-11-10）
+   白驹 · 全站统一层（2026-11-10）
    ----------------------------------------------------------------------------
    全站只有一个助手、一套设置、一套品牌标识。
    本文件做四件事：
@@ -92,7 +92,7 @@
       open.type = 'button'
       open.className = 'bj-open-assistant'
       open.textContent = '全站助手'
-      open.title = '打开白驹 ccowork 助手（全站唯一）'
+      open.title = '打开白驹 助手（全站唯一）'
       open.style.cssText = 'margin-left:auto;border:1px solid rgba(79,140,255,.32);background:transparent;' +
         'color:inherit;border-radius:9px;padding:4px 9px;font:600 11px/1 inherit;cursor:pointer;white-space:nowrap'
       open.addEventListener('click', function () { window.BaijuOne.open('chat') })

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>500g 单袋和两袋 250g：WeMM-Ecom 把电商多模态做成了能干活的 · 白驹 ccowork</title>
+<meta name="description" content="腾讯微信视觉团队开源 WeMM-Ecom，五款规格从 0.8B 到 35B-A3B，Apache-2.0，四套量化格式。电商榜 74.35 分第一背后有 23/28 是内部基准；本文把各规格真实磁盘体积、本机部署的三个坑与选型边界一起算清。">
+<meta name="keywords" content="WeMM-Ecom,微信开源,多模态,电商,Apache-2.0,GGUF,llama.cpp,量化,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-11-29-500g单袋和两袋250g：WeMM-Ecom把电商多模态做成了能干活的.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261127b">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post h2{font-size:22px;margin:36px 0 14px}
+  .post h3{font-size:18px;margin:26px 0 10px}
+  .post ul,.post ol{font-size:16px;line-height:1.85;padding-left:22px;margin:0 0 18px}
+  .post li{margin:0 0 8px}
+  .post code{background:rgba(79,140,255,.1);padding:2px 6px;border-radius:6px;font-size:15px}
+  .post pre{background:#101728;color:#E9F0FB;padding:16px;border-radius:14px;overflow:auto;font-size:14px;line-height:1.7;margin:0 0 20px}
+  .post table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 20px}
+  .post th,.post td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post th{background:rgba(79,140,255,.12)}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"500g 单袋和两袋 250g：WeMM-Ecom 把电商多模态做成了能干活的 · 白驹","description":"腾讯微信视觉团队开源 WeMM-Ecom，五款规格 0.8B 到 35B-A3B，Apache-2.0，四套量化格式；本文算清各规格磁盘体积、部署坑与选型边界。","url":"https://ccoworkbaiju.cn/blog/2026-11-29-500g单袋和两袋250g：WeMM-Ecom把电商多模态做成了能干活的.html","datePublished":"2026-11-29","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+</head>
+<body>
+<main class="post">
+<h1>500g 单袋和两袋 250g：WeMM-Ecom 把电商多模态做成了能干活的</h1>
+<p class="meta">2026-11-29 · 约 2000 字 · 事实来源：微信 AI 官方公告、GitHub 仓库、Hugging Face 仓库实测</p>
+<article>
+<svg viewBox="0 0 1200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WeMM-Ecom 电商多模态" style="width:100%;height:auto;border-radius:16px;margin:0 0 24px;box-shadow:0 10px 28px rgba(0,0,0,.35)">
+  <defs>
+    <linearGradient id="wg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38e1ff"/><stop offset=".45" stop-color="#5b8cff"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="18" fill="url(#wg)"/>
+  <circle cx="1120" cy="30" r="180" fill="rgba(255,255,255,.12)"/>
+  <circle cx="90" cy="240" r="150" fill="rgba(255,255,255,.08)"/>
+  <text x="56" y="78" font-size="20" font-weight="700" fill="rgba(255,255,255,.92)" font-family="PingFang SC, Microsoft YaHei, sans-serif">白驹 ccowork · 开源实测</text>
+  <text x="56" y="140" font-size="40" font-weight="900" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif">500g 单袋，还是两袋 250g？</text>
+  <text x="56" y="186" font-size="18" fill="rgba(255,255,255,.92)" font-family="PingFang SC, Microsoft YaHei, sans-serif">WeMM-Ecom 真正的门槛在这道题上</text>
+  <text x="1116" y="200" font-size="92" text-anchor="middle" fill="rgba(255,255,255,.92)">📦</text>
+</svg>
+
+<p>一袋 500g 装的咖啡豆，和两袋 250g 的组合装，外观相似、总重一样，但它们不是同一个 SKU。通用多模态模型基本看不出来这件事，而这正是腾讯微信视觉团队做 WeMM-Ecom 的起点。电商理解难的从来不是「认出这是什么」，是把几十张主图、长详情页、标题和规格表拼成一个能直接上架或审核的判断。</p>
+
+<p>开源这一版给了五款规格：0.8B、2B、4B、9B 四款稠密，加一款 35B-A3B 的 MoE（总参数 350 亿，每次回答只激活 30 亿）。代码在 <code>Tencent/WeMM-Ecom</code>，权重从 11 月 23 日起分批上 Hugging Face，技术报告是 arXiv 2611.30662，许可证 Apache-2.0。仓库 11 月 18 日才建，写这篇时 star 数还在两位数 —— 上车属于早期用户，边角问题得自己啃文档。</p>
+
+<h2>先把成绩单拆成两半看</h2>
+<p>官方口径：28 项电商基准上，WeMM-Ecom-35B-A3B 拿 74.35 分排第一，后面是 Qwen3.8-Flash-Next 73.15、HY4 72.13、Qwen3.5-397B-A17B 72.01。用二十分之一的参数规模压过数百 B 的旗舰，这是领域特化值钱的地方。</p>
+<p>但同一份报告里还有一句必须一起读：28 项电商基准中有 23 项是微信自建的内部基准，只有 5 项开源。<strong>也就是说「电商榜第一」这个结论，大头建立在第三方无法复现的评测集上。</strong>通用侧那 64 项是公开集，可信度高一些：35B-A3B 在 Thinking 模式拿 76.37，9B 拿 74.18，2B 在轻量档双模式都排第一。</p>
+<p>所以正确的读法是：把电商分数当作「厂商宣称、待验证」，把 Apache-2.0 许可和公开集的分数当作实打实的部分。反正权重放出来了，拿自己的商品图测半天就有结论。</p>
+
+<h2>部署前先算账：磁盘体积才是你要付的钱</h2>
+<p>参数是宣传口径，字节才是带宽和硬盘。用 Hugging Face 接口把各仓库文件字节数加总，实测结果如下（2026-11-28 核对，含仓库内示例图等杂项，纯权重略小）：</p>
+<table>
+<thead><tr><th>仓库</th><th>实测体积</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>WeMM-Ecom-0.8B</td><td>1.73 GB</td><td>端侧档</td></tr>
+<tr><td>WeMM-Ecom-2B</td><td>4.45 GB</td><td>无显卡办公本可跑</td></tr>
+<tr><td>WeMM-Ecom-4B</td><td>9.10 GB</td><td>—</td></tr>
+<tr><td>WeMM-Ecom-9B</td><td>18.85 GB</td><td>单卡 24 GB 舒服</td></tr>
+<tr><td>35B-A3B（BF16）</td><td>70.24 GB</td><td>主力服务档</td></tr>
+<tr><td>35B-A3B-FP8</td><td>36.64 GB</td><td>E4M3 分块量化，要 SM89/SM90 以上</td></tr>
+<tr><td>35B-A3B-GPTQ</td><td>20.37 GB</td><td>W4A16，约为 BF16 的 29%</td></tr>
+<tr><td>35B-A3B-GGUF</td><td>22.07 GB</td><td>llama.cpp 路线</td></tr>
+</tbody>
+</table>
+<p>2B 的 GGUF 单独查过：语言模型 Q4_K_M 量化后 1.29 GB，视觉投影 <code>mmproj-F16.gguf</code> 0.67 GB，合计不到 2 GB。这就是「笔记本也能跑」这句话的真实依据 —— 不是营销话术，是两个文件的体积。</p>
+
+<h2>三个能让你卡一晚上的坑</h2>
+<p><strong>坑一：思考模式的默认值按规格不同，llama.cpp 还会自己改。</strong>0.8B/2B 的对话模板默认快速直答，4B/9B/35B-A3B 默认深度思考。新版 llama.cpp 默认 <code>--reasoning auto</code>，只要模板支持思考就自动注入，连 2B 也会被打开。本地部署要在启动时显式写 <code>--reasoning on/off</code>，别指望请求参数覆盖。批量审商品图这种吞吐任务，务必关掉。</p>
+<p><strong>坑二：多模态必须挂 <code>--mmproj</code>。</strong>GGUF 仓库里语言模型和视觉投影是两个文件。漏了它，服务能起来、纯文本正常，一传图就报错。另外 <code>--image-min-tokens 64 --image-max-tokens 16384</code> 这对参数别省，它对齐 HF processor 的图像 token 上下界。</p>
+<p><strong>坑三：35B 的 GPTQ 版要加 <code>--moe-backend marlin</code>。</strong>MoE 的 4-bit 权重走 Marlin 内核，vLLM 命令漏了这个参数会加载失败或走慢速路径。老驱动上 FP8 加载报 <code>cuLibraryGetKernelCount</code>，设 <code>VLLM_USE_DEEP_GEMM=0</code> 绕开。</p>
+
+<h2>它凭什么没把通用能力练废</h2>
+<p>垂直模型最常见的翻车是灾难性遗忘：电商数据喂猛了，商品图认得准，通用文档理解掉一大截。这套模型的做法是两阶段继续预训练，总共约 4470 亿 token，电商数据始终混在通用数据里，占比是渐进抬升的。第一阶段电商 45.8%、通用 54.2%；第二阶段电商提到 61.1%，同时把单次可读长度从 16K 扩到 32K。</p>
+<p>后训练用在线策略蒸馏加强化学习，挑出约 3.1 万道模型拿不准的难题做 GRPO，按 4:1 的比例同时练「深度思考」和「直接作答」。产出的价值在于<strong>一份权重切两种模式</strong>，不是训两个模型再路由 —— 对显存和运维都是实打实的节省。</p>
+
+<h2>三类场景对号入座</h2>
+<p>商品图理解、图文一致性审核、直播切片打标，这些任务通用大模型也能做，但要么贵要么慢。2B 版不到 2 GB、CPU 可跑，意味着可以在自己机器上批量处理商品库，不用把图传给任何第三方 API。对商品数据敏感的商家，这是隐私和成本的双重解法。</p>
+<p>35B-A3B 的 GPTQ 版 20.37 GB，单张 24 GB 显存的卡装得下，激活只有 30 亿参数，推理开销接近 3B 稠密模型 —— 性价比结构和通用旗舰完全不同。至于有没有必要上 35B，先问自己审的是静态图还是直播流：它目前聚焦商品静态图、多图、长图与直播截帧，不能生图，也没有视频音频输入的官方声明。</p>
+
+<p><strong>出处：</strong>微信 AI 官方公告（模型、评测与训练方法）；<code>github.com/Tencent/WeMM-Ecom</code>（代码，Apache-2.0）；<code>huggingface.co/collections/tencent/wemm-ecom</code>（20 个权重）；arXiv 2611.30662（技术报告）；磁盘体积与部署参数来自 2026-11-28 对 HF 接口与官方 serving 文档的实测核对。</p>
+<p class="end">一句话落点：这套模型最值钱的不是 74.35 分，是「全规格 + 全量化格式 + Apache-2.0」这个组合 —— 它让你能在自己的机器上先跑出结论，再决定要不要信榜单。要试就从 2B 的 GGUF 开始，两个文件不到 2 GB，一晚上能得出比任何评测都可靠的答案。</p>
+<section class="blog-attribution" style="margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:12px"><h3>出处声明</h3><p>本页事实取自官方公告、开源仓库与技术报告；评测分数为发布方口径（其中 23/28 电商基准为内部集），本站未做独立复测，不构成选型建议。</p></section>
+<hr>
+<p style="color:var(--muted);font-size:12.5px;line-height:1.8">📌 出处声明：本页内容为白驹 ccowork原创整理，已标注引用来源；涉及第三方模型与许可证的信息以官方发布为准。</p>
+</article>
+</main>
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261127b"></script>
+<script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

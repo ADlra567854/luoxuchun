@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-theme="cloud">
 <head>
 <meta property="og:description" content="一次自建内容流水线死锁复盘：落位账阻止打包，打包又是新页面落地的前提。通过拆分草稿与发布物证据、修复 JS 数据解析和“判不了也算过”，将弱落地从 17 降到 0。">
-<meta name="keywords" content="自建内容流水线死锁复盘,账本和闸门为什么互相卡死？,白驹 ccowork,ccowork,AI 工具,智能体">
+<meta name="keywords" content="自建内容流水线死锁复盘,账本和闸门为什么互相卡死？,白驹,ccowork,AI 工具,智能体">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自建内容流水线死锁复盘：账本和闸门为什么互相卡死？ · 白驹 ccowork</title>
@@ -12,7 +12,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261127b">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 <style>
@@ -36,7 +36,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="自建内容流水线死锁复盘：账本和闸门为什么互相卡死？ · 白驹 ccowork">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"自建内容流水线死锁复盘：账本和闸门为什么互相卡死？ · 白驹 ccowork","description":"一次自建内容流水线死锁复盘：落位账阻止打包，打包又是新页面落地的前提。通过拆分草稿与发布物证据、修复 JS 数据解析和“判不了也算过”，将弱落地从 17 降到 0。","url":"https://ccoworkbaiju.cn/blog/2026-11-26-%E8%B4%A6%E5%92%8C%E9%97%B8%E9%97%A8%E4%BA%92%E7%9B%B8%E5%8D%A1%E6%AD%BB%EF%BC%9A%E4%B8%80%E6%AC%A1%E8%87%AA%E5%BB%BA%E6%B5%81%E6%B0%B4%E7%BA%BF%E7%9A%84%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://ccoworkbaiju.cn/blog/2026-11-26-%E8%B4%A6%E5%92%8C%E9%97%B8%E9%97%A8%E4%BA%92%E7%9B%B8%E5%8D%A1%E6%AD%BB%EF%BC%9A%E4%B8%80%E6%AC%A1%E8%87%AA%E5%BB%BA%E6%B5%81%E6%B0%B4%E7%BA%BF%E7%9A%84%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5.html"},"image":"https://ccoworkbaiju.cn/assets/img/og-cover.png","datePublished":"2026-11-26","author":{"@type":"Organization","name":"白驹 ccowork"},"publisher":{"@type":"Organization","name":"白驹 ccowork"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"自建内容流水线死锁复盘：账本和闸门为什么互相卡死？ · 白驹","description":"一次自建内容流水线死锁复盘：落位账阻止打包，打包又是新页面落地的前提。通过拆分草稿与发布物证据、修复 JS 数据解析和“判不了也算过”，将弱落地从 17 降到 0。","url":"https://ccoworkbaiju.cn/blog/2026-11-26-%E8%B4%A6%E5%92%8C%E9%97%B8%E9%97%A8%E4%BA%92%E7%9B%B8%E5%8D%A1%E6%AD%BB%EF%BC%9A%E4%B8%80%E6%AC%A1%E8%87%AA%E5%BB%BA%E6%B5%81%E6%B0%B4%E7%BA%BF%E7%9A%84%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://ccoworkbaiju.cn/blog/2026-11-26-%E8%B4%A6%E5%92%8C%E9%97%B8%E9%97%A8%E4%BA%92%E7%9B%B8%E5%8D%A1%E6%AD%BB%EF%BC%9A%E4%B8%80%E6%AC%A1%E8%87%AA%E5%BB%BA%E6%B5%81%E6%B0%B4%E7%BA%BF%E7%9A%84%E6%AD%BB%E9%94%81%E6%8E%92%E6%9F%A5.html"},"image":"https://ccoworkbaiju.cn/assets/img/og-cover.png","datePublished":"2026-11-26","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
 </head>
 <body>
 <main class="post">
@@ -121,7 +121,7 @@
 </article>
 </main>
 <script src="/site-nav.js"></script>
-<script src="/ccowork.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261127b"></script>
   <script src="/baiju-assistant.js" defer></script>
 <hr>
 <p class="content-attribution" style="color:var(--muted);font-size:12.5px;line-height:1.8">出处声明：本页内容为白驹 ccowork原创或整理；涉及第三方工具、产品、政策与数据的信息请以相关官方发布为准，引用内容遵循原始许可。</p>

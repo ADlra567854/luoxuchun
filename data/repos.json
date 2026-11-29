@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "AI 开源仓库",
-    "snapshot": "2026-11-25",
+    "snapshot": "2026-11-29",
     "note": "星数为 2026-11 公开快照的约数，会持续变化；只收「能自己跑起来」的仓库，纯论文/纯演示不收。",
-    "count": 163,
-    "updated": "2026-11-26"
+    "count": 173,
+    "updated": "2026-11-29"
   },
   "cats": {
     "run": {
@@ -1930,6 +1930,71 @@
       "d": "纯 HTML5 的六边形俄罗斯方块变体，单页可跑，是读「一个完整小游戏怎么组织代码」的好样本。别选它的理由：许可证不是标准 SPDX 标识（NOASSERTION），商用前必须自己读一遍 LICENSE 原文；仓库自 2023-05 后基本停更。",
       "addedAt": "2026-11-26",
       "checkedAt": "2026-11-26"
+    },
+    {
+      "n": "CLI-Anything",
+      "r": "HKUDS/CLI-Anything",
+      "s": 67653,
+      "l": "Python",
+      "li": "Apache-2.0",
+      "c": "agent",
+      "h": 2,
+      "cn": "y",
+      "d": "把命令行软件包装成 Agent 可直接调用的工具层，配 CLI-Hub 统一注册，省掉为每个软件手写工具描述。别指望它替你理解软件语义，壳子有了，参数怎么组织还得自己定。",
+      "addedAt": "2026-11-29",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "n": "MiniMind",
+      "r": "jingyaogong/minimind",
+      "s": 72629,
+      "l": "Python",
+      "li": "Apache-2.0",
+      "c": "train",
+      "h": 1,
+      "cn": "y",
+      "d": "从零训一个 64M 小语言模型的完整流水线，两小时能跑完一轮，预训练、SFT、LoRA 都有现成脚本。想搞懂训练到底在干什么，先跑它；想追效果就别来，64M 只够验证流程。",
+      "addedAt": "2026-11-29",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "n": "OpenVINO",
+      "r": "openvinotoolkit/openvino",
+      "s": 13058,
+      "l": "C++",
+      "li": "Apache-2.0",
+      "c": "run",
+      "h": 3,
+      "cn": "n",
+      "d": "英特尔主导的推理部署工具链，把训练好的模型转成中间表示再针对 CPU、核显、NPU 优化，量化与算子融合都在里面。只在英特尔硬件上才有完整收益，纯英伟达环境不如直接用 vLLM。",
+      "addedAt": "2026-11-29",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "n": "diagram-design",
+      "r": "cathrynlavery/diagram-design",
+      "s": 75022,
+      "l": "HTML",
+      "li": "MIT",
+      "c": "ui",
+      "h": 1,
+      "cn": "n",
+      "d": "给编程 Agent 用的图表设计技能包，52 种图表类型，产出自包含的 HTML 加 SVG，不用 Mermaid 渲染。适合交付排版级示意图；要可交互编辑的图表就别选它。",
+      "addedAt": "2026-11-29",
+      "checkedAt": "2026-11-29"
+    },
+    {
+      "n": "stitch-skills",
+      "r": "google-labs-code/stitch-skills",
+      "s": 13953,
+      "l": "TypeScript",
+      "li": "Apache-2.0",
+      "c": "agentp",
+      "h": 2,
+      "cn": "n",
+      "d": "谷歌官方的 Agent Skills 技能库，围着 Stitch MCP 服务器做界面生成，走开放标准。绑定 Stitch 生态，换别家 MCP 要自己改适配。",
+      "addedAt": "2026-11-29",
+      "checkedAt": "2026-11-29"
     }
   ]
 }

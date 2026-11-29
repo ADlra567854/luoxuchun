@@ -8,7 +8,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261127b">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 <style>
@@ -46,7 +46,7 @@
     <h1>网页 / 小程序制作</h1>
     <p class="lead">不假设你会写代码。每一步都写清点哪里、敲什么、看到什么算成功；踩过的坑连同报错原文一起写上。</p>
   </header>
-  <p class="cnt">共 8 条教程，覆盖 网页 / 小程序。每条都写到「第一步敲什么、看到什么算成功」。</p>
+  <p class="cnt">共 9 条教程，覆盖 网页 / 小程序。每条都写到「第一步敲什么、看到什么算成功」。</p>
        <section class="grid">
     <article class="item">
       <h3>先跑起来：一个网页其实就是三个文件</h3>
@@ -143,17 +143,29 @@
       <div class="body"><p>查一：所有链接点一遍。站内相对路径最容易错，特别是在子目录里的页面引用上上级资源时。</p><p>查二：移动端。浏览器按 F12 切到手机视图，或者直接用手机打开。横向滚动条出现就说明有元素超宽。</p><p>查三：图片是否都加载了。路径大小写、扩展名（.jpg 和 .jpeg）、中文文件名都是常见坑。</p><p>查四：控制台有没有报错。F12 里红色的一行都不能留，尤其是 404 和 JS 报错。</p><p>查五：草稿版和正式发布版是否一致。这条最容易被忽略。如果两套目录分别发布，一定要比对文件内容，不要只看文件名在不在。</p><p>查六：有没有把内部文件一起传上去。配置草稿、密钥文件、临时台账，这些不该出现在公开目录。</p><p>查七：深色模式下文字还看得清吗。浅色底上写的灰色字，切到深色可能变成隐形。</p></div>
       <div class="pit"><div><b>本地正常，线上 404</b> → 多半是大小写或路径层级。本地 Windows 不区分大小写，服务器区分。全改小写最稳。</div><div><b>线上看到的是旧版本</b> → 浏览器缓存。给资源加版本参数（如 style.css?v=2），或强制刷新 Ctrl+F5 验证。</div></div>
       <p class="free">成本：全部零成本，只是多查十分钟。</p>
+    </article>
+    <article class="item">
+      <h3>中文文件名发出去就 404：encodeURI 这一行怎么加</h3>
+      <p class="hook">你在本机双击能打开的中文网页，传到服务器上就 404。问题不在服务器，在地址里的中文没被编码。</p>
+      <p class="meta">
+        <span>网页</span>
+        <span>零基础</span>
+        <span>2026-11-29</span>
+      </p>
+      <div class="body"><p>复现方法：在文件夹里放一个叫 关于我.html 的文件，再在 index.html 里写一个指向它的链接。本机双击点开一般没事，换成 http 服务访问，地址栏会变成一串带百分号的字符，或者直接 404。</p><p>原因：URL 只允许一小部分 ASCII 字符。中文要按 UTF-8 转成百分号加十六进制的字节序列，浏览器和服务器对「没转过的中文」处理方式不一致，于是同一份文件在本机和线上两个结果。</p><p>第一步，别手写百分号。JS 里用 encodeURI 处理文件名，得到编码后的字符串再拼进链接。注意是 encodeURI 不是 encodeURIComponent：后者会把斜杠也编掉，路径就断了。</p><p>第二步，静态链接在生成时就编码好。如果页面是脚本生成的，把文件名先过一遍 encodeURI 再写进 href，不要等浏览器猜。中文 URL 一律先编码，这是本项目本地预览实测踩过的坑。</p><p>看到什么算成功：点开链接地址栏是带百分号的一串，页面正常打开，F12 网络面板里那条请求状态码是 200。用 200 判断，别用「看起来能点」判断。</p><p>常见报错：404 先查文件名大小写和扩展名，Windows 不区分大小写，服务器区分；乱码先查 HTML 的 meta charset 是不是 utf-8；编码后又 404，多半是把整条路径连域名一起编了，只编文件名那一段。</p></div>
+      <div class="pit"><div><b>编码后点开还是 404</b> → 检查是不是把路径分隔符也编成了百分号形式，分隔符必须保留原样。</div><div><b>本地正常、线上 404</b> → 服务器文件系统区分大小写，核对真实文件名与链接里写的大小写是否完全一致。</div></div>
+      <p class="free">成本：零成本，纯浏览器自带能力，不需要任何库。</p>
     </article></section>
   <footer class="srcnote">
     <p><b>内容来源：</b>本站自有实操记录（非转载、非官方文档翻译）。每条都在本机按文中步骤跑通过，失败与报错原文一并保留。</p>
-    <p><b>核验日期：</b>2026-11-26。教程里的界面与报错文字可能随工具版本变化，遇到不一致以官方文档为准。</p>
+    <p><b>核验日期：</b>2026-11-26、2026-11-29。教程里的界面与报错文字可能随工具版本变化，遇到不一致以官方文档为准。</p>
     <p><b>官方参考：</b>微信小程序查 <a href="https://developers.weixin.qq.com/miniprogram/dev/framework/" target="_blank" rel="noopener noreferrer nofollow">developers.weixin.qq.com</a>；HTML/CSS/JS 查 <a href="https://developer.mozilla.org/zh-CN/" target="_blank" rel="noopener noreferrer nofollow">MDN 中文文档</a>；静态托管查 <a href="https://docs.github.com/zh/pages" target="_blank" rel="noopener noreferrer nofollow">GitHub Pages 官方说明</a>。</p>
     <p><b>数据文件：</b>data/webapp-guides.json（本页由它渲染，数据即真源）。</p>
   </footer>
 </main>
-<script src="/site-nav.js?v=20261125a" defer></script>
-<script src="/module.js?v=20261125a"></script>
-<script src="/ccowork.js?v=20261125a"></script>
+<script src="/site-nav.js?v=20261127b" defer></script>
+<script src="/module.js?v=20261127b"></script>
+<script src="/ccowork.js"></script>
 <script src="/baiju-assistant.js" defer></script>
 </body>
 </html>

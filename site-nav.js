@@ -25,7 +25,7 @@
   /* ======================= 一、站点地图（唯一真源） ======================= */
   var MAP = {
     /* 品牌名只有一个写法：中文名 + 半角空格 + 英文标识。
-       历史上有过「白驹 ccowork」「白驹 ccowork」「白驹 ccowork」三种写法并存，
+       历史上有过「白驹」「白驹」「白驹」三种写法并存，
        现在统一到这里 —— 改这一处，导航、抽屉、页脚三处同步。见 BRAND.md §1。 */
     brand: { name: '白驹 ccowork', home: '/' },
 
@@ -35,11 +35,11 @@
        游戏源码/漫剧/博客降为二级， teaching 类全并入「自学路线」。 */
     primary: [
       { k: 'models',  n: '模型',     ic: 'brain',          href: '/models/',  d: '模型库 · 图谱 · 榜单 · 厂商 · 追踪' },
-      { k: 'toolbox', n: '工具',     ic: 'wrench',         href: '/toolbox/', d: '工具库 · 开源仓库 · 建造馆 · 平台' },
-      { k: 'works',   n: '开源项目', ic: 'layout-grid',    href: '/works/',   d: '代码 · 作品 · 游戏 · 漫剧 · 案例' },
+      { k: 'toolbox', n: '工具',     ic: 'wrench',         href: '/toolbox/', d: '工具库 · 工具上手 · 开源仓库 · 平台' },
+      { k: 'works',   n: '开源项目', ic: 'layout-grid',    href: '/works/',   d: '可运行代码 · 游戏 · 漫剧 · 案例' },
       { k: 'feed',    n: '每日前沿', ic: 'flame',          href: '/feed/',    d: '每天实抓，带出处与配图' },
-      { k: 'learn',   n: '自学路线', ic: 'graduation-cap', href: '/learn/',   d: '从零到做出东西 · 场景化教程 · 题库 · 教材' },
-      { k: 'about',   n: '关于',     ic: 'info',           href: '/about/',   d: '生态库 · 场馆地图 · 更新日志' }
+      { k: 'learn',   n: '自学路线', ic: 'graduation-cap', href: '/learn/',   d: '从零到做出东西 · 场景化教程 · 教材' },
+      { k: 'about',   n: '关于',     ic: 'info',           href: '/about/',   d: '这个站是什么 · 更新日志 · 说明' }
     ],
 
     /* 分区条：每个域 3–8 项，只放本域的页。这是"副导航"，不再有第二个名字。 */
@@ -53,36 +53,30 @@
       ],
       toolbox: [
         { n: '工具库',     href: '/toolbox/library.html',        ic: 'wrench',     d: '工具怎么用，标官网与定价' },
-        { n: '开源仓库',   href: '/toolbox/repos.html',          ic: 'git-branch', d: '国内可直连优先，标维护态' },
-        { n: 'AI 建造馆',  href: '/toolbox/ai-build-hall.html',  ic: 'hammer',     d: '概念 → 工具 → 应用' },
-        { n: '平台',       href: '/toolbox/platforms.html',      ic: 'layers',     d: '去哪拿模型、去哪租卡' },
-        { n: '上手教程',   href: '/learn/software.html',         ic: 'app-window', d: '编程语言与工具怎么学' }
+        { n: '工具上手',   href: '/toolbox/start.html',          ic: 'app-window', d: '逐个教你用 · 官方文档 · 下载直链' },
+        { n: '开源仓库',   href: '/toolbox/repos.html',          ic: 'git-branch', d: '可运行代码，国内可直连优先' },
+        { n: '平台',       href: '/toolbox/platforms.html',      ic: 'layers',     d: '去哪拿模型、去哪租卡' }
       ],
       works: [
-        { n: '项目',     href: '/works/projects.html', ic: 'folder-open', d: '开源作品与来源清单' },
-        { n: '游戏源码', href: '/works/games.html',    ic: 'gamepad-2',   d: '能直接跑的小游戏与源码' },
-        { n: '漫剧',     href: '/works/manju.html',    ic: 'film',        d: 'AI 漫剧案例与制作' },
-        { n: '提示词',   href: '/learn/prompts.html',  ic: 'sparkles',    d: '可直接抄用的提示词' },
-        { n: '案例',     href: '/works/cases.html',    ic: 'briefcase',   d: '别人用 AI 做成了什么' },
-        { n: '博物馆',   href: '/works/museum.html',   ic: 'landmark',    d: 'AI 发展时间线 + 已失效做法' }
+        { n: '可运行代码', href: '/toolbox/repos.html', ic: 'code',        d: '168 个能跑的开源项目' },
+        { n: '游戏源码',   href: '/works/games.html',    ic: 'gamepad-2',   d: '能直接跑的小游戏与源码' },
+        { n: '漫剧',       href: '/works/manju.html',    ic: 'film',        d: 'AI 漫剧案例与制作' },
+        { n: '案例',       href: '/works/cases.html',    ic: 'briefcase',   d: '别人用 AI 做成了什么' }
       ],
       feed: [
-        { n: '今日精选', href: '/feed/picks.html', ic: 'sparkles', d: '每天写透的少数几条' },
-        { n: '每日观察', href: '/feed/',           ic: 'flame',    d: '每日实抓，带出处与配图' },
+        { n: '今日精选', href: '/feed/picks.html', ic: 'sparkles',  d: '每天写透的少数几条' },
+        { n: '每日简报', href: '/feed/daily.html', ic: 'file-text', d: '当日实抓，带出处与配图' },
         { n: '博客',     href: '/blog/',           ic: 'newspaper', d: '带出处的长文与笔记' }
       ],
       learn: [
-        { n: '起点',     href: '/learn/study.html',        ic: 'route',       d: '零基础到做出东西的完整路径' },
-        { n: '场景实战', href: '/learn/subjects.html',     ic: 'atom',        d: '办公/写作/编程/生活，场景化教程' },
-        { n: '教材',     href: '/learn/books-list.html',   ic: 'book-open',   d: '可直接阅读的教材与书稿' },
-        { n: '题库',     href: '/learn/academy/quiz.html', ic: 'list-checks', d: '按知识点自测与练习' },
-        { n: '工具上手', href: '/learn/ai-coding-tools.html', ic: 'wrench',  d: '31 款工具，逐个讲怎么用' }
+        { n: '起点',     href: '/learn/study.html',        ic: 'route',     d: '零基础到做出东西的完整路径' },
+        { n: '场景实战', href: '/learn/subjects.html',     ic: 'atom',      d: '办公/写作/编程/生活，场景化教程' },
+        { n: '教材',     href: '/learn/textbooks.html',    ic: 'book-open', d: '可直接阅读的教材与书稿' },
+        { n: '学习资料', href: '/learn/open-library.html', ic: 'library',   d: '开源资料 · 分阶段书单 · 提示词' }
       ],
       about: [
-        { n: '关于',     href: '/about/index.html',      ic: 'info',    d: '这个站是干什么的' },
-        { n: '生态库',   href: '/about/ecosystem.html',  ic: 'globe',   d: '189 家厂商与收录范围' },
-        { n: '场馆地图', href: '/about/map-guide.html',  ic: 'map-pin', d: '42 处 AI 场馆，22 座城市' },
-        { n: '更新日志', href: '/about/changelog.html',  ic: 'history', d: '每天改了什么，可查' }
+        { n: '关于',     href: '/about/index.html',     ic: 'info',    d: '这个站是干什么的' },
+        { n: '更新日志', href: '/about/changelog.html', ic: 'history', d: '每天改了什么，可查' }
       ]
     },
 
@@ -107,10 +101,9 @@
           n: '资源',
           items: [
             { n: '自学路线', href: '/learn/' },
-            { n: '可直接读的教材', href: '/learn/books-list.html' },
-            { n: '开源仓库', href: '/toolbox/repos.html' },
-            { n: '场馆地图', href: '/about/map-guide.html' },
-            { n: '更新记录', href: '/about/changelog.html' }
+            { n: '教材', href: '/learn/textbooks.html' },
+            { n: '可运行代码', href: '/toolbox/repos.html' },
+            { n: '更新日志', href: '/about/changelog.html' }
           ]
         },
         {
@@ -125,7 +118,7 @@
       note: '内容持续更新，每条事实标注来源与核验日期。',
       /* 免责声明沿用旧页脚那两句，意思一字不改 —— 它说明的是数据流向与
          内容归属，属于用户有权知情的事，不能因为改版就丢掉。 */
-      disclaimer: '本站为个人学习与展示用途，AI 对话由站内服务端代理转发，密钥不下发到浏览器。' +
+      disclaimer: '本站为个人学习与展示用途，内容仅供交流参考。' +
                   '内容以站内实际收录为准，外部链接归原作者所有。'
     }
   };
@@ -323,17 +316,8 @@
     th.addEventListener('click', toggleTheme);
     act.appendChild(th);
 
-    /* 2026-11-12：「讨论 / 对话」不再占一个大按钮，收成和设置一样的小尖角。
-       点击直接唤起全站唯一悬浮助手，不跳第二个对话页、不新开第二套界面。 */
-    var cta = el('button', 'cta cta-tip', icon('message-circle') + '<span class="tx">开始对话</span>');
-    cta.type = 'button';
-    cta.setAttribute('aria-label', '打开助手对话');
-    cta.addEventListener('click', function () {
-      var fab = document.querySelector('.bja-fab');
-      if (fab) fab.click();
-      else location.href = '/agent.html';
-    });
-    act.appendChild(cta);
+    /* 2026-11-27：「开始对话 / 助手 / 工作台」按个人备案口径整体下线，
+       导航不再放对话 CTA，也不唤起悬浮助手。只留搜索与主题两个轻动作。 */
     row.appendChild(act);
 
     var burger = el('button', 'ccnav-burger');
@@ -411,11 +395,11 @@
     /* 按「要做什么」给一条快捷分类带，避开站内黑话。
        只指向已验证存在的页面，不放假入口。 */
     var TAGS = [
-      { n: '资讯',   href: '/feed/' },
-      { n: '教程',   href: '/learn/tutorials/' },
-      { n: '创作',   href: '/works/cases.html' },
-      { n: '本地部署', href: '/learn/deploy.html' },
-      { n: '副业赚钱', href: '/works/manju.html' }
+      { n: '每日前沿', href: '/feed/' },
+      { n: '工具上手', href: '/toolbox/start.html' },
+      { n: '可运行代码', href: '/toolbox/repos.html' },
+      { n: '教材',   href: '/learn/textbooks.html' },
+      { n: '案例',   href: '/works/cases.html' }
     ];
     var tagRow = el('div', 'cctags');
     tagRow.appendChild(el('span', 'cctag-lb', '按需要找'));
@@ -632,7 +616,7 @@
     }
 
     /* 分站老框架条（inject-siteframe.py 注入的 .ccbar，170 页）与全站导航
-       是两套全局导航：叠在一起就是两条顶栏、两套品牌写法（/ 白驹 ccowork）。
+       是两套全局导航：叠在一起就是两条顶栏、两套品牌写法（/ 白驹）。
        按 BRAND.md §6.1「导航全站唯一、页面不得自建导航」收编：
        统一导航已提供「品牌回首页 + 五域 + 分区条 + 面包屑」，老细栏让位。
        必须放在 hasLegacyNav() 之前，旧架构页也不会残留两套。 */
@@ -712,7 +696,7 @@
       document.head.appendChild(s)
     }
     if (!loaded('module.js', function () { return document.getElementById('modSettings') })) {
-      load('/module.js?v=20261125a')
+      load('/module.js?v=20261127b')
     }
     if (!loaded('search.js', function () { return window.ccowSearchOpen })) {
       load('/search.js')

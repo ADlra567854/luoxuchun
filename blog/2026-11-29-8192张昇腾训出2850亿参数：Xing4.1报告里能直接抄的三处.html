@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 与 MindSpore 训完 2850 亿参数 MoE，公开 32 页技术报告。真正值得抄的不是参数表，而是宽浅网络、IndexShare 与 HSDP 这三个针对国产卡短板的取舍。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8192 张昇腾训出 2850 亿参数：Xing4.1 报告里能直接抄的三处 · 白驹 ccowork</title>
+<meta name="description" content="中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 与 MindSpore 训完 2850 亿参数 MoE，公开 32 页技术报告。真正值得抄的不是参数表，而是宽浅网络、IndexShare 与 HSDP 这三个针对国产卡短板的取舍。">
+<meta name="keywords" content="Xing4.1-Preview,中国电信,昇腾910C,昇思MindSpore,国产算力,MoE,百万上下文,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-11-29-8192张昇腾训出2850亿参数：Xing4.1报告里能直接抄的三处.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post h2{font-size:22px;margin:36px 0 14px}
+  .post ul,.post ol{font-size:16px;line-height:1.85;padding-left:22px;margin:0 0 18px}
+  .post li{margin:0 0 8px}
+  .post code{background:rgba(79,140,255,.1);padding:2px 6px;border-radius:6px;font-size:15px}
+  .post pre{background:#101728;color:#E9F0FB;padding:16px;border-radius:14px;overflow:auto;font-size:14px;line-height:1.7;margin:0 0 20px}
+  .post blockquote{border-left:3px solid #4F8CFF;margin:0 0 20px;padding:4px 0 4px 16px;color:var(--muted)}
+  .post table{width:100%;border-collapse:collapse;font-size:15px;margin:0 0 20px}
+  .post th,.post td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post th{background:rgba(79,140,255,.12)}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"8192 张昇腾训出 2850 亿参数：Xing4.1 报告里能直接抄的三处 · 白驹","description":"中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 与 MindSpore 训完 2850 亿参数 MoE，公开 32 页技术报告。","url":"https://ccoworkbaiju.cn/blog/2026-11-29-8192张昇腾训出2850亿参数：Xing4.1报告里能直接抄的三处.html","datePublished":"2026-11-29","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="中国电信 Xing4.1-Preview 用 8192 张昇腾 910C 与 MindSpore 训完 2850 亿参数 MoE，公开 32 页技术报告。真正值得抄的不是参数表，而是宽浅网络、IndexShare 与 HSDP 这三个针对国产卡短板的取舍。">
+<meta property="og:title" content="8192 张昇腾训出 2850 亿参数：Xing4.1 报告里能直接抄的三处 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-11-29-8192%E5%BC%A0%E6%98%87%E8%85%BE%E8%AE%AD%E5%87%BA2850%E4%BA%BF%E5%8F%82%E6%95%B0%EF%BC%9AXing4.1%E6%8A%A5%E5%91%8A%E9%87%8C%E8%83%BD%E7%9B%B4%E6%8E%A5%E6%8A%84%E7%9A%84%E4%B8%89%E5%A4%84.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="8192 张昇腾训出 2850 亿参数：Xing4.1 报告里能直接抄的三处 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>8192 张昇腾训出 2850 亿参数：Xing4.1 报告里能直接抄的三处</h1>
+<p class="meta">2026-11-29 · 约 1900 字 · 事实来源：量子位、ITBear、官方技术报告转述</p>
+<article>
+<svg viewBox="0 0 1200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="8192 张昇腾训出 2850 亿参数" style="width:100%;height:auto;border-radius:16px;margin:0 0 24px;box-shadow:0 10px 28px rgba(0,0,0,.35)">
+  <defs>
+    <linearGradient id="xg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f8cff"/><stop offset=".5" stop-color="#38b6ff"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="240" rx="18" fill="url(#xg)"/>
+  <circle cx="1120" cy="30" r="180" fill="rgba(255,255,255,.12)"/>
+  <circle cx="90" cy="240" r="150" fill="rgba(255,255,255,.08)"/>
+  <text x="56" y="78" font-size="20" font-weight="700" fill="rgba(255,255,255,.92)" font-family="PingFang SC, Microsoft YaHei, sans-serif">白驹 ccowork · 模型深读</text>
+  <text x="56" y="140" font-size="40" font-weight="900" fill="#ffffff" font-family="PingFang SC, Microsoft YaHei, sans-serif">8192 张昇腾，2850 亿参数</text>
+  <text x="56" y="186" font-size="18" fill="rgba(255,255,255,.92)" font-family="PingFang SC, Microsoft YaHei, sans-serif">32 页报告里能直接抄的三处取舍</text>
+  <text x="1116" y="200" font-size="92" text-anchor="middle" fill="rgba(255,255,255,.92)">⚡</text>
+</svg>
+
+<p>8192 张昇腾 910C、2850 亿参数、百万上下文。中国电信把这套数字连同 32 页技术报告一起摊开的时候，国产卡训千亿模型这件事第一次有了可照着施工的图纸。缺的从来不是「跑通了」这三个字，缺的是别人踩过的坑写在哪一页。</p>
+
+<p>模型叫 Xing4.1-Preview，MoE 架构，总参数 2850 亿，单 token 激活 170 亿。它的前作是今年 9 月开源的端侧模型 Xing4.0-29B-A4B。这次主攻代码与长程 Agent，从训练到部署全程跑在昇腾 910C 与昇思 MindSpore 上，权重和 API 都已开放，另外给了 PyTorch 格式。</p>
+
+<h2>先看它为什么把参数压在 3000 亿以内</h2>
+<p>技术报告里写了两条硬约束：总参数低于 3000 亿，单 token 激活低于 200 亿。理由不复杂。任务链越长，越需要参数规模去支撑规划和纠错，也越需要超长上下文装下整段任务历史。但 Agent 要连续多次调用，上下文一路变长，每一步的延迟会在串行执行里累积起来。</p>
+<p>所以 2850 亿 / 170 亿这组数字不是拍出来的，是被两头夹出来的。这个取舍对自建 Agent 的人有直接参考价值：<strong>你的瓶颈往往不在单次回答质量，而在第十次调用的累计延迟。</strong></p>
+
+<h2>三处针对国产卡短板的工程取舍</h2>
+<p>先把卡的脾气说清楚。报告分析昇腾 910C 得出的结论是：矩阵计算强，向量计算和显存带宽相对受限。规模一放大、上下文一拉长，显存占用和数据搬运的压力就上来了，八千卡规模还要面对卡间通信与多卡协同。</p>
+
+<h3>一、网络做宽做浅：45 层宽专家顶掉 60 层窄专家</h3>
+<p>团队比较了两套方案，最终选了更宽更浅的那套。加宽专家之后，矩阵乘法的块更大，更契合昇腾的矩阵算力；减掉的 15 层则降低了归一化、路由、调度这些向量与串行开销。仅这一项调整，大规模训练吞吐提高约 10%。</p>
+<p>这条经验可以搬：<strong>硬件擅长什么，就把形状朝那个方向掰。</strong>层数换吞吐不是玄学，是让每次计算都刚好填满硬件的强项。</p>
+
+<h3>二、MoE、MLA、DSA、IndexShare 串成一条流水线</h3>
+<p>百万上下文靠四个部件分工扛下来。MoE 按需激活控制计算量，MLA 压缩历史 KV 的显存占用，DSA 稀疏筛选历史位置，IndexShare 每 4 层刷新一次索引、中间 3 层直接复用。</p>
+<p>报告给的仿真结果：在 256K 上下文下，这套组合比纯 MLA 基线最高把预填充吞吐提升 4.68 倍。4.68 倍这个数字意义不在好看，在于它把「百万上下文能不能上线」从成本问题变成了工程问题。</p>
+
+<h3>三、用 HSDP 替掉流水线并行</h3>
+<p>八千卡集群最容易死在通信上。团队用 HSDP 替代流水线并行，吞吐再提升 15% 到 30%。对做集群的人，这条比任何跑分都实用：并行策略选错，卡越多越慢，不是线性打折而是反向恶化。</p>
+
+<h2>跑分要看清楚口径</h2>
+<p>SuperCLUE 2026 年 11 月两个核心场景总榜，Xing4.1-Preview 都进了前三。智能体场景 96.2 分，与 Hy3 并列第三，距榜首 0.4 分。代码场景 73.3 分，同样第三，甩开第四名 DeepSeek-V4-Flash-0731 整整 10 分。</p>
+<p>业务侧，它已在中国电信内部 TeleAgent 场景大规模试用。这几个数字全部来自发布方与技术报告，独立复测还没看到。<strong>把厂商自测当参考，把「能不能接到自己业务上」当判据，是这类发布唯一稳妥的读法。</strong></p>
+
+<h2>该不该现在就上手</h2>
+<p>如果你在做国产算力上的训练或微调，这份 32 页报告的价值大于模型本身。架构选型、八千卡集群方案、Agent 后训练方法三段都写了，等于把施工图纸给出来了。先把「宽浅网络」「IndexShare 索引复用」「HSDP 替流水线并行」三条对着自己的集群核一遍，能省掉不少试错。</p>
+<p>如果你只是要一个能调 API 的模型，那就要谨慎一点。权重与 API 都开了，PyTorch 格式也有，但第三方独立评测还没出来，长程 Agent 的真实稳定性得自己拿业务压一遍。所以我的判断是：<strong>先把它当「国产集群的施工参考」读，别当「今天就要换掉主力模型」的信号。</strong>报告抄完，再决定要不要接。</p>
+
+<p><strong>出处：</strong>量子位《刚刚，8192 张昇腾训出 285B 大模型！权重开源，32 页训练手册全公开》（<a href="https://www.qbitai.com/2026/11/513535.html">qbitai.com</a>，2026-11-28）；ITBear《中国电信开源 285B 大模型 8192 张昇腾完成训练》（<a href="https://www.itbear.com.cn/html/2026-11/1602002.html">itbear.com.cn</a>）；参数、吞吐与跑分均为上述来源转述的官方技术报告口径，未经本站独立复测。</p>
+<p class="end">一句话落点：国产卡训千亿模型的门槛，正在从「能不能跑通」变成「并行策略怎么选」。前者靠运气，后者靠图纸 —— 这次图纸是公开的，抄不抄看你自己的集群规模。</p>
+<section class="blog-attribution" style="margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:12px"><h3>出处声明</h3><p>本页事实取自文末所列公开报道与官方技术报告转述，数字与结论以原始来源为准；本站未做独立复测，不构成选型建议。</p></section>
+<hr>
+<p style="color:var(--muted);font-size:12.5px;line-height:1.8">📌 出处声明：本页内容为白驹 ccowork原创整理，已标注引用来源；涉及第三方模型、价格与政策的信息以官方发布为准。</p>
+</article>
+</main>
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

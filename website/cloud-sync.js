@@ -1,4 +1,4 @@
-/* cloud-sync.js · 白驹 ccowork 云服务接入层
+/* cloud-sync.js · 白驹 云服务接入层
  * 复用应用 wbapp_lGbvBmNPqBUVWgPWsRqqyC 的 cloud-service publicConfig（Form B · CDN SDK）。
  * 能力：WorkBuddy 账号登录 + 收藏/偏好/工件/已读跨端云同步 + 评论点赞 + 公开分享链接。
  *       user_prefs（私有，每用户一行 JSONB）存偏好+收藏+工件+已读；

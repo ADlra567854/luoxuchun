@@ -1,46 +1,46 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="keywords" content="System One 模型实战,AI 学院,白驹 ccowork,ccowork,AI 工具,智能体">
-<meta property="og:title" content="System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · AI 学院 · 白驹 ccowork">
+<meta name="keywords" content="System One 模型实战,自学路线,白驹,ccowork,AI 工具,智能体">
+<meta property="og:title" content="System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · 自学路线 · 白驹 ccowork">
 <meta charset="UTF-8">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · AI 学院 · 白驹 ccowork</title>
-<meta name="description" content="热点背景与命名由来 2026年9月14日，前OpenAI研究员、ChatGPT指令跟随技术核心研究者Diogo Almeida创立的TypeSafe AI正式发布首款System One系列模型Jev，早期访问通道已同步…">
-<meta property="og:description" content="热点背景与命名由来 2026年9月14日，前OpenAI研究员、ChatGPT指令跟随技术核心研究者Diogo Almeida创立的TypeSafe AI正式发布首款System One系列模型Jev，早期访问通道已同步…">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · AI 学院 · 白驹 ccowork","description":"本章将带你掌握2026年9月刚发布的全新AI模型范式——TypeSafe Jev，学完你将跳出「LLM只能生成文本」的固化思维，理解如何用类型安全的决策模型把AI变成软件里可直接调用的、毫秒级响应、零类型错误的「智能if语句」，搭建…","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
-<link rel="stylesheet" href="/theme-cloud.css?v=20261125a">
-<link rel="stylesheet" href="/site-redesign.css?v=20261125a">
+<title>System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · 自学路线 · 白驹 ccowork</title>
+<meta name="description" content="System One 模型实战：理解 Jev 的 Choice、Score、Noul 三类决策原语，对比传统 LLM 的输出方式，并用置信度阈值设计快慢双系统工作流。官方性能数据与局限均单独标注。">
+<meta property="og:description" content="System One 模型实战：理解 Jev 的 Choice、Score、Noul 三类决策原语，对比传统 LLM 的输出方式，并用置信度阈值设计快慢双系统工作流。官方性能数据与局限均单独标注。">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · 自学路线 · 白驹","description":"System One 模型实战：理解 Jev 的 Choice、Score、Noul 三类决策原语，对比传统 LLM 的输出方式，并用置信度阈值设计快慢双系统工作流。官方性能数据与局限均单独标注。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
+<link rel="stylesheet" href="/theme-cloud.css?v=20261207a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261207a">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
-<meta name="twitter:description" content="热点背景与命名由来 2026年9月14日，前OpenAI研究员、ChatGPT指令跟随技术核心研究者Diogo Almeida创立的TypeSafe AI正式发布首款System One系列模型Jev，早期访问通道已同步…">
+<meta name="twitter:description" content="System One 模型实战：理解 Jev 的 Choice、Score、Noul 三类决策原语，对比传统 LLM 的输出方式，并用置信度阈值设计快慢双系统工作流。官方性能数据与局限均单独标注。">
 <link rel="canonical" href="https://ccoworkbaiju.cn/website/ai-academy/chapter-43.html">
 <meta property="og:image" content="/assets/img/og-cover.png">
 <meta property="og:url" content="https://ccoworkbaiju.cn/website/ai-academy/chapter-43.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · AI 学院 · 白驹 ccowork">
+<meta name="twitter:title" content="System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」 · 自学路线 · 白驹 ccowork">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 </head>
 <body data-ccnav="learn" data-theme="cloud">
 <article>
 <h1>System One 模型实战：TypeSafe Jev 让 AI 变成「函数调用」</h1>
 <div class="blog-open">
-  <div class="blog-badge">白驹 ccowork · AI 学院 第43章</div>
+  <div class="blog-badge">白驹 · 自学路线 第43章</div>
   <div class="blog-meta"><span>📅 2026-10-27</span><span>⏱ 60 分钟</span><span class="blog-tag">教程</span><span class="blog-tag" style="background:rgba(250,204,21,.14);color:#d97706;border:1px dashed rgba(217,119,6,.4)">🤖 AI 生成 · 以官方为准</span></div>
   <div class="blog-divider"></div>
 </div>
-<p>本章将带你掌握2026年9月刚发布的全新AI模型范式——TypeSafe Jev，学完你将跳出「LLM只能生成文本」的固化思维，理解如何用类型安全的决策模型把AI变成软件里可直接调用的、毫秒级响应、零类型错误的「智能if语句」，搭建比纯LLM方案快百倍、成本低百倍的生产级AI工作流。</p>
+<p>本章介绍 TypeSafe Jev 的 System One 决策模型：它面向分类、路由、打分等快速判断场景，输出符合预定义 Schema 的结构化结果。你将理解 Choice、Score、Noul 三个原语，以及如何用置信度阈值把 Jev 与负责复杂推理的 LLM 组合成快慢双系统。文中性能与成本数据均来自官方自评，尚需第三方复核。</p>
 <h2 id="ch43-热点背景与命名由来">热点背景与命名由来</h2>
 <p>2026年9月14日，前OpenAI研究员、ChatGPT指令跟随技术核心研究者Diogo Almeida创立的TypeSafe AI正式发布首款System One系列模型Jev，早期访问通道已同步开放。本次发布的官方信源包括TypeSafe官方博客（typesafe.ai/blog/introducing-system-one-models-and-jev）、官方文档站（docs.typesafe.ai），以及Every.to、AI/TLDR、Runtime Wire在9月14-15日的独立报道，所有功能、定价、性能参数请以官方最新文档为准。</p>
 <p>模型与系列的命名有明确的学术与经济学渊源：System One系列的命名取自卡尼曼《思考，快与慢》中的「系统一」，对应人类无需刻意思考的快速直觉决策；而模型名Jev取自经济学家William Stanley Jevons，呼应经典的「杰文斯悖论」——当AI决策的效率提升、成本降到足够低时，市场对AI能力的需求会出现爆发式增长，而非被效率提升压缩需求空间。</p>
 <p>你可以直接访问官方博客地址验证发布信息，所有公开报道的链接均已收录在官方博客的引用区。</p>
 <h2 id="ch43-为什么Jev代表AI范式的转折点">为什么Jev代表AI范式的转折点</h2>
 <p>在此前的课程章节中，我们接触的所有LLM都遵循统一范式：输入文本序列，输出逐token生成的文本，本质是「会说话的概率模型」。而Jev代表的System One类别是完全不同的模型设计：输入是任意非结构化的上下文状态，输出是类型安全的结构化决策值，不需要额外解析、不会出现格式错误，是AI从「聊天机器人界面」走向「软件内置原生智能」的关键转折点。</p>
-<p>本章内容和课程其他Agent核心章节形成明确的能力互补：第27章的MCP协议解决「Agent怎么标准化调用外部工具」的问题，第28章的Harness解决「Agent运行时怎么管理生命周期」的问题，第34章的NOOA解决「Agent怎么用对象导向方式组织能力」的问题，而本章的Jev解决的是「Agent怎么在毫秒级做出可靠、可校准的快速判断」的核心短板——没有快速决策能力的Agent，永远只能停留在Demo阶段，无法进入高并发、低延迟的生产场景。</p>
+<p>本章内容和课程其他 Agent 核心章节形成明确的能力互补：<a href="/website/ai-academy/chapter-27.html">第 27 章的 MCP 协议</a>解决「Agent 怎么标准化调用外部工具」的问题，<a href="/website/ai-academy/chapter-28.html">第 28 章的 Harness</a>解决「Agent 运行时怎么管理生命周期」的问题，<a href="/website/ai-academy/chapter-34.html">第 34 章的 NOOA</a>解决「Agent 怎么用对象导向方式组织能力」的问题，而本章的 Jev 解决的是「Agent 怎么做可靠、可校准的快速判断」。四类能力可以按任务需要组合，而不是相互替代。</p>
 <p>你可以对比之前学过的LLM输出解析流程：哪怕用了Function Calling，你也需要写重试逻辑、格式校验、异常捕获来处理LLM的输出幻觉、类型错误、拒答等问题，而Jev从模型层面直接消除了这些成本。</p>
 <h2 id="ch43-核心范式System-One-vs-传统LLM">核心范式：System One vs 传统LLM</h2>
 <p>根据TypeSafe官方博客发布的对比表，两类模型的核心设计目标、能力边界、成本性能差异非常明确，所有数据为官方公开值，实际表现请以官方最新评测为准：</p>
@@ -107,7 +107,7 @@ print(response.results)</code></pre>
 <h2 id="ch43-生产落地快慢双系统协作架构">生产落地：快慢双系统协作架构</h2>
 <p>Jev的定位从来不是替代LLM，而是和LLM形成「快慢双系统」的协作架构，这也是未来生产级AI应用的主流设计模式：LLM承担系统二的慢思考职责，负责复杂推理、内容生成、长周期规划、创意类任务；Jev承担系统一的快思考职责，负责分类路由、打分判断、实时响应、质量校验、安全护栏这类毫秒级决策任务，两者结合可以同时实现低延迟、低成本、高准确率的效果。</p>
 <p>最典型的协作流程是分层决策漏斗：首先用Jev对所有进入的请求做快速初筛和分类，置信度≥0.9的高确定性结果直接自动执行（比如常见问题回复、明确的工单路由），不需要调用LLM；置信度在0.7-0.9之间的请求进入简化规则流程；置信度<0.7的低确定性请求再升级到LLM做深度推理处理；等LLM生成结果后，再用Jev做一轮快速校验，检查输出是否包含敏感内容、是否偏离用户需求、是否符合格式要求，校验通过后再返回给用户。</p>
-<p>这种架构的成本和速度优势非常明显：通常80%以上的常规请求都可以被Jev在毫秒级直接处理，不需要调用昂贵的慢LLM，只有不到20%的复杂请求需要用到LLM能力，整体成本可以降到纯LLM方案的10%以下，端到端延迟也能从秒级降到百毫秒级，满足C端实时产品的体验要求。</p>
+<p>这种架构的收益取决于请求分布与阈值设置：只有高置信度任务才可以直接执行，低置信度或复杂请求仍应升级给 LLM。评估时应在自己的业务样本上记录自动化率、准确率、端到端延迟和每次请求成本，不能直接把官方测试中的速度或成本比例当成业务收益。</p>
 <p>你可以用官方Playground模拟双系统流程，验证不同置信度阈值下的自动化率和准确率变化。</p>
 <h2>小结与练习</h2>
 <h3>核心收获</h3>
@@ -125,14 +125,14 @@ print(response.results)</code></pre>
 <h3>扩展阅读方向</h3>
 <p>请以官方文档为准，阅读TypeSafe官方博客中关于RLCD训练方法的技术详解，以及官方评测站evals.typesafe.ai的公开评测脚本，思考如何为自己的业务场景设计专属的Jev决策任务，对比传统规则引擎、纯LLM方案的成本和准确率差异。</p>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');});
 </script>
-<script src="/site-nav.js?v=20261125a" defer></script>
+<script src="/site-nav.js?v=20261207a" defer></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body>
 </html>

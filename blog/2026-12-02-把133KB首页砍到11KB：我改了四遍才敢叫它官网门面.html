@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="首页从 133596B、1984 行砍到 10921B、149 行。四轮改版里，两轮方向被否：保守覆盖不像新站，黑白终端像死人肤色。记一次真实的返工。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把 133KB 首页砍到 11KB：我改了四遍才敢叫它官网门面 · 白驹 ccowork</title>
+<meta name="description" content="首页从 133596B、1984 行砍到 10921B、149 行。四轮改版里，两轮方向被否：保守覆盖不像新站，黑白终端像死人肤色。记一次真实的返工。">
+<meta name="keywords" content="首页改版,官网门面,前端设计,双主题,移动端,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-02-把133KB首页砍到11KB：我改了四遍才敢叫它官网门面.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把 133KB 首页砍到 11KB：我改了四遍才敢叫它官网门面","description":"首页从 133596B、1984 行砍到 10921B、149 行，四轮改版两次方向被否，记录真实返工过程。","url":"https://ccoworkbaiju.cn/blog/2026-12-02-把133KB首页砍到11KB：我改了四遍才敢叫它官网门面.html","datePublished":"2026-12-02","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="首页从 133596B、1984 行砍到 10921B、149 行。四轮改版里，两轮方向被否：保守覆盖不像新站，黑白终端像死人肤色。记一次真实的返工。">
+<meta property="og:title" content="把 133KB 首页砍到 11KB：我改了四遍才敢叫它官网门面 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-02-%E6%8A%8A133KB%E9%A6%96%E9%A1%B5%E7%A0%8D%E5%88%B011KB%EF%BC%9A%E6%88%91%E6%94%B9%E4%BA%86%E5%9B%9B%E9%81%8D%E6%89%8D%E6%95%A2%E5%8F%AB%E5%AE%83%E5%AE%98%E7%BD%91%E9%97%A8%E9%9D%A2.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把 133KB 首页砍到 11KB：我改了四遍才敢叫它官网门面 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>把 133KB 首页砍到 11KB：我改了四遍才敢叫它官网门面</h1>
+<p class="meta">2026-12-02 · 约 1400 字 · 自有改版复盘，数字来自真实文件与截图核验</p>
+<article>
+<p>改之前，首页是 133596 字节、1984 行。改之后，10921 字节、149 行。中间我推翻过两版，被说得最难听的一句是「像死人肤色」。这不是一段爽文，是一次真实的返工记录。</p>
+<p>第一版走的是保守路线。我想着别动太多，在旧结构上盖一层新样式，导航调一调，卡片圆角统一。预览发过去，反馈是「太乱、不像新站」。我自己打开看，确实：旧的四个区块还挂着 display:none，聊天窗的残骸还在，492 行内联样式压在 head 里。盖上新皮，底下的东西全在。这一版直接作废。</p>
+<p>第二版我换了思路，做纯黑白终端档案风。参考几个归档站，去掉所有彩色，只留字和结构。做完自己觉得挺克制。反馈来得很快：颜色太深，灰暗，像死人肤色，而且没有特点。这个比喻不好听，但准确。整套页面只有灰阶，四个板块长得一模一样，逛完不知道自己刚看了什么。</p>
+<p>第三版把亮度提回来，同时给每个板块一个独立母题。模型用蓝图纸，工具用琥珀点阵，开源项目用绿终端窗，每日前沿用朱砂报刊，自学用紫笔记。骨架仍然统一，性格各归各。主题改成跟随系统，手动主题切换、壁纸、字体选择器一并去掉。这一版终于能看了，但还不像一个站的首页。</p>
+<p>第四版才按官网门面重做。首页只留五段：一句话定位加双按钮、今日前沿卡、真值数据条、四板块矩阵、最新博文，末尾一个行动号召。做了一件事很关键——写生成器。数字读 site-stats.json，前沿读 daily-brief.json，文案读 positioning.json。以后改文案改真源，重跑一次就好，不用再手改那 1984 行。</p>
+<p>同一轮里还补了 /contact/ 和重写了 /about/。联系页放下载、微博、QQ 群二维码、两个技术反馈仓库和一个 mailto 表单。表单不落服务端，不存数据。客服、安卓 APP、小程序只在源码里留隐藏扩展位，没做空壳按钮。关于页砍掉生态库入口和三张自指卡，只留真实的子页链接。一套东西不能有两个名字两个页面，这条我记着。</p>
+<p>缓存这块也踩了一次。首页重生成时把脚本注入的 ?v= 覆盖了，三审 G7 当场亮红：ccowork.js 里是 20261201e，发布页却读不到版本。重跑注入器、三处对齐才修好。指纹不同步的后果不是样式丑，是用户浏览器继续拿旧文件，你看的是新版，他看的是上周的。</p>
+<p>所以我的判断是：首页瘦下来不是目标，想清楚它该干什么才是。133KB 里绝大多数是历史堆砌，删掉它们不需要勇气，需要的是承认那些东西已经没用。四轮里最有价值的不是第四版，是被否掉的前两版——它们把「保守」和「克制」的区别讲清楚了。下一步该做的，是让每个板块页也按各自的性格走一遍，别停在首页好看。</p>
+<p class="end">出处与核验｜机构官方全称：不适用（自有站点改版实践）。canonical：/blog/2026-12-02-把133KB首页砍到11KB：我改了四遍才敢叫它官网门面.html 。许可名+版本：自有源码，未引用第三方素材。采集核验时间：2026-12-02 22:00（UTC+8），字节数与行数取自实际文件，视觉结论取自本地截图核验。结论：四轮改版的被否原因与最终取舍均为真实过程；三审未放行原因是当日内容断更，不是技术问题。失效标记：有效。本文为自有复盘，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

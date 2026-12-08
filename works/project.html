@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<meta name="keywords" content="正在转到项目页,白驹 ccowork,ccowork,AI 工具,智能体">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,follow">
@@ -14,11 +15,18 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f7f
 a{color:#2f5fd0;font-weight:700}
 p{margin:8px 0 0;color:#64748b;font-size:13.5px}
 </style>
+<link rel="canonical" href="https://ccoworkbaiju.cn/works/project.html">
+<meta property="og:title" content="正在转到项目页 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/works/project.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="正在转到项目页 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
 </head>
 <body>
 <div class="b">
   <p style="margin:0 0 6px;font-size:16px;font-weight:800;color:#1e293b">正在转到项目页…</p>
-  <p id="m">如果 3 秒内没有跳转，<a href="/works/projects.html">回到项目库</a>。</p>
+  <p id="m">如果 3 秒内没有跳转，<a href="/toolbox/repos.html">返回开源仓库</a>。</p>
 </div>
 <script>
 /* 2026-11-25：163 个项目详情已升级为真静态页 /works/p/<slug>.html。
@@ -26,18 +34,18 @@ p{margin:8px 0 0;color:#64748b;font-size:13.5px}
    查不到就回项目库，不再渲染空壳。 */
 (function(){
   var key = new URLSearchParams(location.search).get('repo');
-  if (!key) { location.replace('/works/projects.html'); return; }
+  if (!key) { location.replace('/toolbox/repos.html'); return; }
   fetch('/data/project-pages.json', {cache:'no-store'})
     .then(function(r){ return r.ok ? r.json() : null })
     .then(function(d){
       var u = d && d.map && d.map[key];
       if (u) { location.replace(u); return; }
-      document.getElementById('m').innerHTML = '找不到这个项目，<a href="/works/projects.html">回到项目库</a>。';
+      document.getElementById('m').innerHTML = '找不到这个项目，<a href="/toolbox/repos.html">返回开源仓库</a>。';
     })
-    .catch(function(){ location.replace('/works/projects.html'); });
+    .catch(function(){ location.replace('/toolbox/repos.html'); });
 })();
 </script>
-<script src="/ccowork.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
   <script src="/baiju-assistant.js" defer></script>
 </body>
 </html>

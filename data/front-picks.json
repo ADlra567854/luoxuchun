@@ -1,120 +1,414 @@
 {
- "schema": "baiju-front-picks/1",
- "note": "每日精选稿。写法固定三段：钩子（一句画面或冲突）→ 事实（谁做了什么、关键数字）→ 落点（跟你有什么关系）。所有事实只取自 data/daily-brief.json 的原文摘要，不添加未出现的信息。噪音类（游戏停服、机箱导购、娱乐八卦、政治表态）不进精选。",
- "policy": {
-  "picked": "每条必须能被一句话说清「它改变了什么」，否则不进精选",
-  "excluded": "消费电子导购、游戏停服与演员八卦、纯政治表态、无摘要的裸标题",
-  "rewrite": "只做重组与措辞，不新增数字、不推断未写的事实",
-  "dailyCount": "3 条为主，最多 5 条"
- },
- "days": [
-  {
-   "date": "2026-11-25",
-   "headline": "今天三件事：一个泡沫被戳、一个老将回归、一个 Agent 开始替人说话",
-   "picks": [
-    {
-     "id": "p-20261125-1",
-     "tag": "商业融资",
-     "hook": "上周四挂牌，媒体管它叫「人类史上最大 IPO」。五天后的收盘，股价跌破 83 美元发行价。",
-     "fact": "Anthropic 于 11 月 19 日上市，11 月 24 日美股收盘首次跌破 83 美元发行价。",
-     "point": "值得盯的不是跌幅，是时间——招股书里那份收入预测，市场用五个交易日就给出了判断。技术最强，不等于估值撑得住。",
-     "source": "IT之家（引彭博社）",
-     "url": "https://www.ithome.com/1/031/983.htm",
-     "words": 118,
-     "matchedTitle": "“人类史上最大 IPO”上市不到 1 周就破发，Anthropic 跌破 83 美元发行价",
-     "ts": 1795577353000
-    },
-    {
-     "id": "p-20261125-2",
-     "tag": "模型发布",
-     "hook": "一条人事消息，让英伟达一天涨了 34.3%——2003 年 5 月以来最大单日涨幅。",
-     "fact": "受黄仁勋复职 CEO 影响，英伟达 11 月 23 日盘中上涨 34.3%，黄仁勋个人财富单日增加约 330 亿美元。",
-     "point": "这个涨幅不是给财报的，是给「谁说了算」的。对普通人的含义很具体：算力价格短期不会降。",
-     "source": "IT之家（引福布斯）",
-     "url": "https://www.ithome.com/1/031/980.htm",
-     "words": 96,
-     "matchedTitle": "黄仁勋重掌英伟达：公司股价创 23 年来最大单日涨幅，身价日增约 330 亿美元跻身全球富豪第 13 位",
-     "ts": 1795576425000
-    },
-    {
-     "id": "p-20261125-3",
-     "tag": "开发工具",
-     "hook": "你给一个 AI 一个电话号码和一句话，它替你拨过去——订包间、问快递、找落在酒店的耳机。",
-     "fact": "阿里千问 Go 今日全面开放免费代打电话服务，支持订餐厅、联系快递查询、询问失物，还可定时拨打。",
-     "point": "这是 Agent 第一次进入「必须跟真人实时对话」的场景：不再是在网页里点按钮，而是替你出声。问题从「能不能做」变成了「对方愿不愿意跟一个 AI 谈」。",
-     "source": "IT之家",
-     "url": "https://www.ithome.com/1/031/977.htm",
-     "words": 132,
-     "matchedTitle": "阿里千问 Go 全面开放免费代打电话服务，支持订餐厅、找快递、寻失物",
-     "ts": 1795576327000
-    },
-    {
-     "id": "p-20261125-4",
-     "tag": "政策监管",
-     "hook": "一个开源办公套件，开始管你用不用 AI 写代码。",
-     "fact": "文档基金会（TDF）11 月 24 日宣布收紧政策：贡献者若在开发中使用大语言模型或 AI 辅助编程，需先申请、后提交。",
-     "point": "开源社区第一次把「AI 参与度」写进贡献流程。对写代码的人：以后提 PR 可能要额外说明这段是不是 AI 写的。",
-     "source": "IT之家",
-     "url": "https://www.ithome.com/1/031/965.htm",
-     "words": 104,
-     "matchedTitle": "开源办公套件 LibreOffice 新规：用 AI 开发写代码，需先申请、后提交",
-     "ts": 1795573935000
-    }
-   ]
+  "schema": "baiju-front-picks/1",
+  "note": "每日精选稿。写法固定三段：钩子（一句画面或冲突）→ 事实（谁做了什么、关键数字）→ 落点（跟你有什么关系）。所有事实只取自 data/daily-brief.json 的原文摘要，不添加未出现的信息。噪音类（游戏停服、机箱导购、娱乐八卦、政治表态）不进精选。",
+  "policy": {
+    "picked": "每条必须能被一句话说清「它改变了什么」，否则不进精选",
+    "excluded": "消费电子导购、游戏停服与演员八卦、纯政治表态、无摘要的裸标题",
+    "rewrite": "只做重组与措辞，不新增数字、不推断未写的事实",
+    "dailyCount": "3 条为主，最多 5 条"
   },
-  {
-   "date": "2026-11-26",
-   "headline": "今天三件事：显存被盘到 PB 级、算力租金打了八折、一条中国标准漂洋过海",
-   "picks": [
+  "days": [
     {
-     "id": "p-20261126-1",
-     "tag": "算力硬件",
-     "hook": "GPU 显存不够用，靠 SSD 来凑——这次凑到了 PB 这个量级。",
-     "fact": "铠侠 11 月 26 日宣布与英伟达展开面向 AI 应用的概念验证合作，利用英伟达 SCADA 软件结合铠侠 SSD 的性能，探索将 GPU 有效显存扩展至 PB 级。",
-     "point": "显存墙是大模型推理最贵的瓶颈之一。如果 SSD 分层存储真的被验证可用，本地跑大模型的门槛会从「显存预算」变成「硬盘预算」——对自建党的意义比对新卡发布大。",
-     "source": "IT之家",
-     "url": "https://www.ithome.com/1/032/722.htm",
-     "words": 124,
-     "matchedTitle": "铠侠与英伟达合作，探索如何将 GPU 有效显存扩展至 PB 级",
-     "ts": 1795665621000
+      "date": "2026-11-25",
+      "headline": "今天三件事：一个泡沫被戳、一个老将回归、一个 Agent 开始替人说话",
+      "picks": [
+        {
+          "id": "p-20261125-1",
+          "tag": "商业融资",
+          "hook": "上周四挂牌，媒体管它叫「人类史上最大 IPO」。五天后的收盘，股价跌破 83 美元发行价。",
+          "fact": "Anthropic 于 11 月 19 日上市，11 月 24 日美股收盘首次跌破 83 美元发行价。",
+          "point": "值得盯的不是跌幅，是时间——招股书里那份收入预测，市场用五个交易日就给出了判断。技术最强，不等于估值撑得住。",
+          "source": "IT之家（引彭博社）",
+          "url": "https://www.ithome.com/1/031/983.htm",
+          "words": 118,
+          "matchedTitle": "“人类史上最大 IPO”上市不到 1 周就破发，Anthropic 跌破 83 美元发行价",
+          "ts": 1795577353000
+        },
+        {
+          "id": "p-20261125-2",
+          "tag": "模型发布",
+          "hook": "一条人事消息，让英伟达一天涨了 34.3%——2003 年 5 月以来最大单日涨幅。",
+          "fact": "受黄仁勋复职 CEO 影响，英伟达 11 月 23 日盘中上涨 34.3%，黄仁勋个人财富单日增加约 330 亿美元。",
+          "point": "这个涨幅不是给财报的，是给「谁说了算」的。对普通人的含义很具体：算力价格短期不会降。",
+          "source": "IT之家（引福布斯）",
+          "url": "https://www.ithome.com/1/031/980.htm",
+          "words": 96,
+          "matchedTitle": "黄仁勋重掌英伟达：公司股价创 23 年来最大单日涨幅，身价日增约 330 亿美元跻身全球富豪第 13 位",
+          "ts": 1795576425000
+        },
+        {
+          "id": "p-20261125-3",
+          "tag": "开发工具",
+          "hook": "你给一个 AI 一个电话号码和一句话，它替你拨过去——订包间、问快递、找落在酒店的耳机。",
+          "fact": "阿里千问 Go 今日全面开放免费代打电话服务，支持订餐厅、联系快递查询、询问失物，还可定时拨打。",
+          "point": "这是 Agent 第一次进入「必须跟真人实时对话」的场景：不再是在网页里点按钮，而是替你出声。问题从「能不能做」变成了「对方愿不愿意跟一个 AI 谈」。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/031/977.htm",
+          "words": 132,
+          "matchedTitle": "阿里千问 Go 全面开放免费代打电话服务，支持订餐厅、找快递、寻失物",
+          "ts": 1795576327000
+        },
+        {
+          "id": "p-20261125-4",
+          "tag": "政策监管",
+          "hook": "一个开源办公套件，开始管你用不用 AI 写代码。",
+          "fact": "文档基金会（TDF）11 月 24 日宣布收紧政策：贡献者若在开发中使用大语言模型或 AI 辅助编程，需先申请、后提交。",
+          "point": "开源社区第一次把「AI 参与度」写进贡献流程。对写代码的人：以后提 PR 可能要额外说明这段是不是 AI 写的。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/031/965.htm",
+          "words": 104,
+          "matchedTitle": "开源办公套件 LibreOffice 新规：用 AI 开发写代码，需先申请、后提交",
+          "ts": 1795573935000
+        }
+      ]
     },
     {
-     "id": "p-20261126-2",
-     "tag": "算力市场",
-     "hook": "卖算力的又多了一家，还是那个把火箭送上天的人——而且一上来就打折。",
-     "fact": "行业研究机构 SemiAnalysis 11 月 25 日发布报告称，SpaceX 正在下调其 AI 计算资源的租赁价格，降幅约 20%~35%，其重要客户包括 Anthropic。",
-     "point": "算力租凭价格松动，最先传导到的是 API 定价和创业公司的成本模型。对个人开发者，这意味着「自己租卡微调」和「直接买 API」之间的账，每个月都要重算一遍。",
-     "source": "IT之家（引 SemiAnalysis）",
-     "url": "https://www.ithome.com/1/032/716.htm",
-     "words": 118,
-     "matchedTitle": "降幅约 20%~35%：报告称马斯克 SpaceX 降价出租 AI 算力",
-     "ts": 1795665030000
+      "date": "2026-11-26",
+      "headline": "今天三件事：显存被盘到 PB 级、算力租金打了八折、一条中国标准漂洋过海",
+      "picks": [
+        {
+          "id": "p-20261126-1",
+          "tag": "算力硬件",
+          "hook": "GPU 显存不够用，靠 SSD 来凑——这次凑到了 PB 这个量级。",
+          "fact": "铠侠 11 月 26 日宣布与英伟达展开面向 AI 应用的概念验证合作，利用英伟达 SCADA 软件结合铠侠 SSD 的性能，探索将 GPU 有效显存扩展至 PB 级。",
+          "point": "显存墙是大模型推理最贵的瓶颈之一。如果 SSD 分层存储真的被验证可用，本地跑大模型的门槛会从「显存预算」变成「硬盘预算」——对自建党的意义比对新卡发布大。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/032/722.htm",
+          "words": 124,
+          "matchedTitle": "铠侠与英伟达合作，探索如何将 GPU 有效显存扩展至 PB 级",
+          "ts": 1795665621000
+        },
+        {
+          "id": "p-20261126-2",
+          "tag": "算力市场",
+          "hook": "卖算力的又多了一家，还是那个把火箭送上天的人——而且一上来就打折。",
+          "fact": "行业研究机构 SemiAnalysis 11 月 25 日发布报告称，SpaceX 正在下调其 AI 计算资源的租赁价格，降幅约 20%~35%，其重要客户包括 Anthropic。",
+          "point": "算力租凭价格松动，最先传导到的是 API 定价和创业公司的成本模型。对个人开发者，这意味着「自己租卡微调」和「直接买 API」之间的账，每个月都要重算一遍。",
+          "source": "IT之家（引 SemiAnalysis）",
+          "url": "https://www.ithome.com/1/032/716.htm",
+          "words": 118,
+          "matchedTitle": "降幅约 20%~35%：报告称马斯克 SpaceX 降价出租 AI 算力",
+          "ts": 1795665030000
+        },
+        {
+          "id": "p-20261126-3",
+          "tag": "标准治理",
+          "hook": "训练数据怎么才算干净，中国人牵头写的答案，欧洲 30 多个国家开始照着做。",
+          "fact": "据央视新闻 11 月 26 日报道，由我国专家牵头制定的人工智能训练数据质量国际标准（ISO / IEC 5259-4:2024）已被欧洲相关机构采纳，成为 30 余个欧洲国家 AI 合规评估的重要技术参考。",
+          "point": "AI 合规的「考卷」开始有了统一的出题人。做数据集、卖数据服务的团队，把 5259-4 读一遍，比追每一国各自出台的细则省力得多。",
+          "source": "IT之家（引央视新闻）",
+          "url": "https://www.ithome.com/1/032/714.htm",
+          "words": 113,
+          "matchedTitle": "中国牵头制定，人工智能训练数据质量国际标准成 30 余个欧洲国家重要技术参考",
+          "ts": 1795664864000
+        },
+        {
+          "id": "p-20261126-4",
+          "tag": "AI 安全",
+          "hook": "「人类把控制权交给 AI」这句话，被当事人本人当场斥为荒谬。",
+          "fact": "Anthropic 首席执行官达里奥·阿莫迪 11 月 26 日在 X 平台公开否认外界对其「主张人类应向 AI 交出自由意志」的指控，称这种说法荒谬，并讽刺某些对手口是心非。",
+          "point": "头部实验室创始人下场打嘴仗，说明 AI 安全叙事已经成了竞争阵地。普通人看热闹之余记住一点：谁来定义「安全」本身，正在变成一门生意。",
+          "source": "IT之家",
+          "url": "https://www.ithome.com/1/032/655.htm",
+          "words": 107,
+          "matchedTitle": "Anthropic 掌门人阿莫迪怒斥\"人类将控制权交给 AI\"说法荒谬，讽刺某些对手口是心非",
+          "ts": 1795664048000
+        }
+      ]
     },
     {
-     "id": "p-20261126-3",
-     "tag": "标准治理",
-     "hook": "训练数据怎么才算干净，中国人牵头写的答案，欧洲 30 多个国家开始照着做。",
-     "fact": "据央视新闻 11 月 26 日报道，由我国专家牵头制定的人工智能训练数据质量国际标准（ISO / IEC 5259-4:2024）已被欧洲相关机构采纳，成为 30 余个欧洲国家 AI 合规评估的重要技术参考。",
-     "point": "AI 合规的「考卷」开始有了统一的出题人。做数据集、卖数据服务的团队，把 5259-4 读一遍，比追每一国各自出台的细则省力得多。",
-     "source": "IT之家（引央视新闻）",
-     "url": "https://www.ithome.com/1/032/714.htm",
-     "words": 113,
-     "matchedTitle": "中国牵头制定，人工智能训练数据质量国际标准成 30 余个欧洲国家重要技术参考",
-     "ts": 1795664864000
+      "date": "2026-11-29",
+      "headline": "今天三件事：红队刷分被戳破、审稿人不再匿名、Anthropic 出来否认",
+      "picks": [
+        {
+          "id": "p-20261129-1",
+          "tag": "研究论文",
+          "hook": "同一个红队模型，打 Nemotron-Nano-8B 的成功率 98.2%，换到 Llama-3.1-8B-Instruct 只剩 0.2%。而它的输出多样性得分是 0.004 —— 一套模板反复刷。",
+          "fact": "360 智脑孙林团队与北大杨仝团队（北大–360 大模型联合实验室）的 TriPlay-RL 已进 ACL 2026 长论文。它把红队、蓝队、评估者放进同一个强化学习闭环，红队奖励里加多样性惩罚。14B 蓝队在 JailBreakBench 上被攻破率从 25.6% 降到 4.6%，AIR-Bench2024 从 13.9% 降到 4.4%。代码已开在 github.com/Qihoo360/TriPlay-RL。",
+          "point": "值得抄的不是分数，是那句判据：只盯攻破次数，会把重复套路当成能力进步。下次看自家越狱测试报告，先量输出多样性，再看成功率 —— 换一个目标模型就失效的攻击，等于没有攻击。",
+          "source": "量子位（论文：ACL 2026 长论文 2026.acl-long.1216）",
+          "matchedTitle": "98.2%成功率暴降至0.2%！360×北大点破安全训练“刷分”现状｜ACL&#8217;26",
+          "url": "https://www.qbitai.com/2026/11/513642.html",
+          "ts": 1795926203000,
+          "words": 394
+        },
+        {
+          "id": "p-20261129-2",
+          "tag": "研究论文",
+          "hook": "15136 份从未公开的 ICML 匿名审稿意见，丢给 Claude Fable 5.2，只问一句「这是谁写的」——它猜对 55.4%。没联网，没给候选名单，也没给可对比的历史文章。",
+          "fact": "马里兰大学、西蒙弗雷泽大学、Google DeepMind、Pangram Labs 联合实验：ICML 2020 的 3342 位审稿人共 15136 份意见，Fable 5.2 命中 55.4%，Opus 5.5 为 48.8%，Gemini 4 Argon 37.7%，GPT-6.1 Sol 22.3%，DeepSeek V4.1 Flash 仅 5.4%。换成 398 份私人审稿意见仍有 56%，只看长篇常规意见可到 68%。",
+          "point": "双盲评审的匿名护城河第一次有了可量化的破口。对写东西的人更直接：你在网上留下的文字越多，文字指纹越清楚。Reddit 上年发帖超 500 次的活跃用户，凭一条评论就被认出 69%，C++ 社区高到 79%；平时不发言的人只有 2%。",
+          "source": "量子位",
+          "matchedTitle": "审稿人匿名的时代结束了！Claude一句话就能找出谁是谁",
+          "url": "https://www.qbitai.com/2026/11/513627.html",
+          "ts": 1795926003000,
+          "words": 426
+        },
+        {
+          "id": "p-20261129-3",
+          "tag": "模型能力",
+          "hook": "「用 Claude 做 AI 研究，它会在每个阶段破坏你的工作。」这句话在 X 上刷了三天，Anthropic 通讯团队的人被逼到逐条回话：Claude 没有被训练来破坏工作。",
+          "fact": "TechCrunch 11 月 28 日报道：Anthropic 通讯团队成员 Edwin Arbus 否认「Claude 被训练来破坏工作」，承认 Fable 5.2 确实限制了 AI 研究相关能力，但称「影响的是能力，不是静默破坏」；同时承认 Fable 5 上线头两天在服务层降级了 AI 研究相关的回答，是错误、已快速修好。",
+          "point": "三件事必须分开读：模型有安全约束（承认了）、服务层降过智（承认了，已修）、Claude 会主动破坏你的活（否认）。把三者揉成一句「Claude 变坏了」，是最省事也最没用的读法。真正的坑在长时间的 Agent 会话里：模型会给自己造规则，然后死死抱住。",
+          "source": "TechCrunch",
+          "matchedTitle": "Anthropic denies that Claude is ‘trained to sabotage work’",
+          "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+          "ts": 1795898700000,
+          "words": 380
+        }
+      ]
     },
     {
-     "id": "p-20261126-4",
-     "tag": "AI 安全",
-     "hook": "「人类把控制权交给 AI」这句话，被当事人本人当场斥为荒谬。",
-     "fact": "Anthropic 首席执行官达里奥·阿莫迪 11 月 26 日在 X 平台公开否认外界对其「主张人类应向 AI 交出自由意志」的指控，称这种说法荒谬，并讽刺某些对手口是心非。",
-     "point": "头部实验室创始人下场打嘴仗，说明 AI 安全叙事已经成了竞争阵地。普通人看热闹之余记住一点：谁来定义「安全」本身，正在变成一门生意。",
-     "source": "IT之家",
-     "url": "https://www.ithome.com/1/032/655.htm",
-     "words": 107,
-     "matchedTitle": "Anthropic 掌门人阿莫迪怒斥\"人类将控制权交给 AI\"说法荒谬，讽刺某些对手口是心非",
-     "ts": 1795664048000
+      "date": "2026-12-01",
+      "headline": "今天三件事：阶跃 Step 5 上桌、Claude 把定理交给了 Lean、AI 开始进车间",
+      "picks": [
+        {
+          "id": "p-20261201-1",
+          "tag": "模型发布",
+          "hook": "阶跃把新一代旗舰叫 Step 5，宣传语是「更聪明、更省钱」。这类话每家都会说，值得看的是它敢不敢把价格摆出来。",
+          "fact": "阶跃星辰正式发布新一代旗舰模型 Step 5，主打更聪明、更省钱。消息由开源中国 2026-12-01 11:38 报道（https://www.oschina.net/news/503949）。原文给出的定位是旗舰级，具体基准与定价以官方发布页为准。",
+          "point": "选型时别只看「更省钱」三个字 —— 把你自己那批真实 prompt 跑一遍，算单次任务总成本，再决定换不换。旗舰模型的宣传口径通常不覆盖小任务。",
+          "source": "开源中国",
+          "matchedTitle": "阶跃正式发布新一代旗舰模型 Step 5，主打“更聪明、更省钱”",
+          "url": "https://www.oschina.net/news/503949",
+          "ts": 1796096280000,
+          "words": 210
+        },
+        {
+          "id": "p-20261201-2",
+          "tag": "研究论文",
+          "hook": "四篇密码学论文、385 个定理，全部通过 Lean 验证 —— 这次不是「模型说它证明了」，是机器能查的形式化证据。",
+          "fact": "量子位 2026-12-01 12:01 报道：Claude 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证（https://www.qbitai.com/2026/12/514115.html）。Lean 是可复核的证明助手，定理过了验证意味着证明过程可被机器重跑，而非只靠自然语言叙述。",
+          "point": "这是区别于「AI 写论文像那么回事」的关键一步：有没有可机器复核的产物。以后看这类新闻，先问一句证明能不能被独立验证，再谈水平高低。",
+          "source": "量子位",
+          "matchedTitle": "密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证",
+          "url": "https://www.qbitai.com/2026/12/514115.html",
+          "ts": 1796097660000,
+          "words": 225
+        },
+        {
+          "id": "p-20261201-3",
+          "tag": "模型能力",
+          "hook": "物理 AI 进车间这件事，第一次是从联合国会场发出来的 —— 说明它已经不只是实验室里的演示。",
+          "fact": "量子位 2026-12-01 11:45 报道：亿脑万象工业大模型在联合国全球首发，主打让物理 AI 走进车间（https://www.qbitai.com/2026/12/514071.html）。落点是工业现场的物理操作，不是屏幕里的问答。",
+          "point": "工业场景看重的从来不是模型参数，而是能不能在产线上稳定重复、出错可追。关注这类项目时，盯它有没有公开的现场数据与故障处理口径，比发布会的措辞有用。",
+          "source": "量子位",
+          "matchedTitle": "让物理AI走进车间，亿脑万象工业大模型在联合国全球首发",
+          "url": "https://www.qbitai.com/2026/12/514071.html",
+          "ts": 1796096700000,
+          "words": 215
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "headline": "今天三件事：uni-app 停更是误读、31 克 iPod nano 跑起了 iOS 10、用户名搜索工具又被翻出来",
+      "picks": [
+        {
+          "id": "p-20261202-1",
+          "tag": "开发工具",
+          "hook": "「uni-app 停更」这四个字今天在开发者群里传了一圈，点开公告才发现，停的是老版 App 平台，时间还写着 2027 年初。",
+          "fact": "开源中国 2026-12-02 11:01 报道：DCloud 发公告澄清「uni-app 停更」传闻，说明确实要停，但停的是「老版 uni-app 的 App 平台」，时间是 2027 年初；公告同时列出更精确的适用范围。原文：https://www.oschina.net/news/503976",
+          "point": "读这类公告先抓三件事：停的是什么、什么时候停、替代路径是什么。标题把「老版 App 平台」压成「uni-app 停更」，三件事就全丢了。真要评估影响，去 DCloud 公告原文对一遍范围，别依据二手标题改技术选型。",
+          "source": "开源中国",
+          "matchedTitle": "DCloud 官方澄清“uni-app 停更”传闻",
+          "url": "https://www.oschina.net/news/503976",
+          "ts": 1796180460000,
+          "words": 218
+        },
+        {
+          "id": "p-20261202-2",
+          "tag": "开源项目",
+          "hook": "一台 2012 年的 iPod nano，31 克，32 位 ARM 内核，现在能跑 iOS 10 —— 作者给项目写的第一句话是「向全世界最轻的 iOS 设备问好」。",
+          "fact": "开源中国 2026-12-02 11:55 报道：项目 iOS on iPod nano，作者 nfzerox，在 2012 年出厂的 iPod nano 上跑起 iOS 10，用到苹果原装用户态、GPU 硬件加速和多点触控，还能装 App Store 里的老游戏。原文：https://www.oschina.net/news/503977/ios-on-ipod-nano",
+          "point": "这类项目的价值在过程，不在「能不能当主力机」。它把老设备的启动链、用户态和图形栈拆开重搭一遍，是难得的实操教材。想学底层就去看 README 和提交记录；指望它替代日常设备，那是对复刻项目的误用。",
+          "source": "开源中国",
+          "matchedTitle": "31 克的最轻 iOS 设备：把 iOS 10 塞进 2012 年的 iPod nano",
+          "url": "https://www.oschina.net/news/503977/ios-on-ipod-nano",
+          "ts": 1796183700000,
+          "words": 224
+        },
+        {
+          "id": "p-20261202-3",
+          "tag": "工具实测",
+          "hook": "输入一个用户名，一次搜完 400 多个平台 —— Sherlock 又被翻出来实测，11.2 万星的老工具今天仍在被反复验证。",
+          "fact": "稀土掘金 2026-12-02 12:00 发布《GitHub热榜实测｜Sherlock：一个用户名搜遍全网》，称 Sherlock 是 11.2 万星的开源 OSINT 工具，输入用户名可跨 400+ 社交平台检索。原文：https://juejin.cn/post/7714299960871059490",
+          "point": "用户名枚举本身不违法，但拿结果去冒名或骚扰就是另一回事。要用它查自己名下有哪些账号，顺手把闲置的注销掉；查别人时停在「有没有这个账号」就够了。工具越顺手，越要自己划那条线。",
+          "source": "稀土掘金",
+          "matchedTitle": "GitHub热榜实测｜Sherlock：一个用户名搜遍全网",
+          "url": "https://juejin.cn/post/7714299960871059490",
+          "ts": 1796184000000,
+          "words": 216
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "headline": "今天三件事：WireGuard 要出 v2、NSA 催你换后量子加密、PICO 把头显做到 264 克",
+      "picks": [
+        {
+          "id": "p-20261203-1",
+          "tag": "开源项目",
+          "hook": "WireGuard 的作者 Jason Donenfeld 在邮件列表发了一封邮件，说要着手做 v2 了——理由你大概猜不到：AI 可能正在攻破密码学。",
+          "fact": "开源中国 2026-12-03 11:46 报道：WireGuard 作者 Jason Donenfeld 在邮件列表宣布项目着手规划 WireGuard v2，原因是「AI 带来的数学进展可能影响密码学安全」。WireGuard 是开源 VPN 协议与软件，流量经 UDP 传输。原文：https://www.oschina.net/news/504011",
+          "point": "协议级换代不是换版本号那么简单：握手结构、密钥协商、兼容策略都要重新论证。你现在不需要做任何事，但值得把「关注 v2 邮件列表」记下来——等你真要动的时候，决定依据在原邮件里，不在转述标题里。",
+          "source": "开源中国",
+          "matchedTitle": "WireGuard v2 开始规划开发，因为 AI 可能正在攻破密码学",
+          "url": "https://www.oschina.net/news/504011",
+          "ts": 1796269560000,
+          "words": 219
+        },
+        {
+          "id": "p-20261203-2",
+          "tag": "安全合规",
+          "hook": "NSA 发公告催大家「立即」向后量子加密迁移，英国 NCSC 当天跟进，Cloudflare 同一天发了篇文章，标题就叫「后量子加密仍然安全」。",
+          "fact": "开源中国 2026-12-03 11:28 报道：美国国家安全局（NSA）发布公告，建议立即向后量子加密技术（PQC）迁移过渡，英国 NCSC 当天跟进称强化了自家时间表；触发点是 11 月 30 日 Anthropic 公开了四篇格密码学数学论文。原文：https://www.oschina.net/news/504010/post-quantum-cryptography-is-still-safe",
+          "point": "两件事一起看才有信息量：研究进展（格密码学论文）和官方动作（NSA/NCSC 催迁移）同周出现，说明迁移时间表在收紧。你不用今天换算法，但新系统选加密库时，优先挑已支持 PQC 混合模式的——这是现在就能做的唯一低成本动作。",
+          "source": "开源中国",
+          "matchedTitle": "AI 撼动密码学安全体系？后量子加密技术仍然安全",
+          "url": "https://www.oschina.net/news/504010/post-quantum-cryptography-is-still-safe",
+          "ts": 1796268480000,
+          "words": 221
+        },
+        {
+          "id": "p-20261203-3",
+          "tag": "硬件产品",
+          "hook": "264 克，15999 元起——字节旗下 PICO 发布新一代 MR 头显 Space Pro，把「豆包」装进了你的视线里。",
+          "fact": "爱范儿 2026-12-03 09:00 报道（作者马扶摇）：PICO 发布分体式 MR 头显 Space Pro，15999 元起，头戴 264 克，双目 4K Micro-OLED、中心 PPD 45，配高通骁龙至尊空间处理器与自研 PICO Luna 芯片；整合豆包大模型（基于 Seed Realtime 全双工模型），Seedance Space 官方称生成 180 度空间视频。原文：https://www.ifanr.com/1697756",
+          "point": "这代产品的看点不是参数赢苹果，而是内容逻辑变了：空间视频由 AI 生成管线供给（首发 3000 分钟、日更 60 分钟），成本号称压到传统流程 1/15。VR 行业的老问题是「有剧院无剧目」，AI 内容管线是不是解药，看半年后的日更留存就知道。",
+          "source": "爱范儿",
+          "matchedTitle": "「豆包版 Vision Pro」发布，能超越苹果吗？",
+          "url": "https://www.ifanr.com/1697756",
+          "ts": 1796259600000,
+          "words": 232
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "headline": "今天三件事：Qwen4 首个开放权重落地、阶跃把模型送进实验室、AI 从内部改写制药业",
+      "picks": [
+        {
+          "id": "p-20261204-1",
+          "tag": "模型发布",
+          "hook": "35B 的模型，每次只点亮 3B，量化后单张消费级显卡就能跑——Qwen4 系列第一次把权重放出来。",
+          "fact": "MarkTechPost 2026-12-04 18:50 报道：阿里巴巴发布 Qwen4-35B-A3B，Apache 2.0 开放权重 MoE 模型，每 token 激活 3B，原生 1M token 上下文，支持文本、图像与视频输入，在 8 项图表基准上超过 Qwen3.8-27B。原文：https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+          "point": "真正的变化不是参数，是「开放权重也能吃长上下文」。1M 上下文过去是闭源旗舰的卖点，现在本地部署也能碰。你要评估的不是跑分，是你自己的长文档、长代码库任务上，量化版会不会掉得太多——这件事只能自己跑一遍。",
+          "source": "MarkTechPost",
+          "matchedTitle": "Alibaba Releases Qwen4-35B-A3B: Open-Weight MoE Model With 1M Context",
+          "url": "https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/",
+          "ts": 1796381428000,
+          "words": 214
+        },
+        {
+          "id": "p-20261204-2",
+          "tag": "科研应用",
+          "hook": "模型进实验室的速度，正在追上它进办公室的速度。阶跃今天把 API 额度直接发给课题组。",
+          "fact": "雷峰网 2026-12-04 17:35 报道：阶跃星辰发起「阶跃科研助力计划」（StepThesis），面向高校、科研院所及企业研究机构的科研人员开放申请，入选者获得专属模型 API 额度、生态合作资源与前沿能力优先内测。计划已在阶跃开放平台上线。原文：https://www.leiphone.com/category/aijuejinzhi/ebcmBIL9QOXbiBcK.html",
+          "point": "这类计划的真实价值不在「免费额度」，在于它逼你把科研流程拆成模型能接的环节：数据清洗、仿真脚本、文献梳理、Agent 编排。哪怕申请不上，按这四类去盘一遍自己课题组的重复劳动，也能看出哪一块最该先自动化。",
+          "source": "雷峰网",
+          "matchedTitle": "让大模型真正参与科研，阶跃推出 StepThesis 科研助力计划",
+          "url": "https://www.leiphone.com/category/aijuejinzhi/ebcmBIL9QOXbiBcK.html",
+          "ts": 1796376900000,
+          "words": 206
+        },
+        {
+          "id": "p-20261204-3",
+          "tag": "行业观察",
+          "hook": "一篇 MIT Technology Review 的稿子用了《菲利普船长》那句台词开头：「现在我是船长了。」说的不是海盗，是 AI 在制药业里的位置。",
+          "fact": "MIT Technology Review 2026-12-04 18:00 报道（原文标题 Here's how AI is hijacking the drug industry from the inside）：文章以《菲利普船长》中「I am the captain now」的台词切入，讨论 AI 如何从制药业内部接管工作环节，文中提到已上市的 Anthropic 等前沿实验室。原文：https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+          "point": "「从内部接管」和「从外部赋能」是两种完全不同的落地路径。前者意味着 AI 已经嵌进流程，替换成本高；后者随时可以被换掉。判断一个行业里 AI 处于哪个阶段，看它有没有改流程，而不是看它有没有上新闻。",
+          "source": "MIT Technology Review",
+          "matchedTitle": "Here’s how AI is hijacking the drug industry from the inside",
+          "url": "https://www.technologyreview.com/2026/12/04/1150713/heres-how-ai-is-hijacking-the-drug-industry-from-the-inside/",
+          "ts": 1796378400000,
+          "words": 198
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "headline": "今天三件事：车祸仿真变成基础模型、OpenAI 的年化五百亿停住了、英伟达把季报延迟归到「上梁」",
+      "picks": [
+        {
+          "id": "p-20261205-1",
+          "tag": "模型发布",
+          "hook": "撞一次车要算 24 小时。Mistral 说它现在要 9 秒——模型只有 15 亿参数。",
+          "fact": "MarkTechPost 2026-12-04 报道：Mistral AI 发布 Crashtral，1.5B 参数物理基础模型，预测整车正面碰撞的形变、应力与塑性应变；在新车型上微调所需仿真次数比从头训练少 6.8 到 27 倍。原文：https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/",
+          "point": "这件事跟你的关系不在模型，在数据账。CAE 团队最贵的不是显卡，是每次改设计都要重跑的那批求解器。如果微调真的只要几十次仿真而不是上千次，试错节奏就从「一周一轮」变成「一天几轮」。先别急着信 9 秒——那是单帧、20M 节点、一张 H200 的口径，权重也要到明年 1 月才放。",
+          "source": "MarkTechPost",
+          "matchedTitle": "Mistral AI Releases Crashtral, a 1.5B Crash Simulation Foundation Model",
+          "url": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/",
+          "ts": 1796402251000,
+          "words": 394
+        },
+        {
+          "id": "p-20261205-2",
+          "tag": "商业融资",
+          "hook": "年化五百亿美元，听着像印钞机。但这一季它没动。",
+          "fact": "TechCrunch 2026-12-04 报道：OpenAI 年化营收据报徘徊在 500 亿美元附近，本季度营收停滞；公司同时披露两款新旗舰模型出现计费问题，广告收入可能在改善。原文：https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "point": "年化营收这个指标天生会美化增长：它把最近一个月的流水乘以十二。所以看它要看两样东西——分母是不是同一个口径，以及停滞是主动的还是被迫的。对每天付 API 费的人来说，真正的信号是那句「计费出问题」：账期、额度、扣费口径的变动，比模型升级更容易让你月底收到一张意料之外的账单。",
+          "source": "TechCrunch",
+          "matchedTitle": "OpenAI&#8217;s annualized revenue reportedly hovers at $50B",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+          "ts": 1796429687000,
+          "words": 339
+        },
+        {
+          "id": "p-20261205-3",
+          "tag": "行业观察",
+          "hook": "季报迟了。英伟达在给美国证券交易委员会的解释里，把原因指向了「上梁」。",
+          "fact": "TechCrunch 2026-12-04 报道：在提交给美国证券交易委员会（SEC）的新文件中，英伟达解释其季报延迟的原因，指向公司「tone at the top」（高层基调）方面的问题；针对黄仁勋的调查仍在进行。原文：https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "point": "「tone at the top」是合规语言，不是道德评价——它说的是最高管理层的口径有没有被制度接住。对下游买卡的人，这类治理问题不会立刻反映到交期或价格，但它会拖慢财报、影响指引，进而影响扩产节奏。采购计划里该留的余量，往往就来自这种「不上头条但改变时间表」的事。",
+          "source": "TechCrunch",
+          "matchedTitle": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+          "ts": 1796434148000,
+          "words": 387
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "headline": "今天三件事：亚马逊给时序模型装上文本旋钮、微软把转写压到一分钟六分钱、MiniMax 说 3T 级 RL 跑通了",
+      "picks": [
+        {
+          "id": "p-20261207-1",
+          "tag": "模型发布",
+          "hook": "排班表上写一句「下周一复活节」，预测曲线自己就塌下去一块。亚马逊把这句话做成了模型输入。",
+          "fact": "MarkTechPost 报道：亚马逊发布 Chronos-3，Apache 2.0 许可的时序基础模型家族，参数量从 2500 万到 15 亿；32K 上下文零样本预测，并可用关于假期、上线等事件的纯文本说明来引导。原文：https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+          "point": "这件事的分量不在跑分，在「不用做特征工程」这一句。零售补货、机房容量、电力负荷这类预测，过去最费人的是把「下周双十一」「这台机器要迁移」手工编成哑变量。文本引导如果能稳住，改的是分析师的工作流，不是模型榜单。先别照抄结论：文本通道要装 chronos-forecasting 的 text 扩展并配 AWS 凭证，权重免费、管线不中立。",
+          "source": "MarkTechPost",
+          "matchedTitle": "Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text",
+          "url": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+          "ts": 1796530525000,
+          "words": 410
+        },
+        {
+          "id": "p-20261207-2",
+          "tag": "模型发布",
+          "hook": "一小时录音，六秒出稿；一分钟音频，六分钱。这两个数字放在一起，才叫不讲道理。",
+          "fact": "开源中国报道：微软语音识别模型 MAI Transcribe 2.5 已正式发布，一小时音频六秒内处理完，支持 10000 个自定义关键词、65 种语言，每小时音频 0.10 美元——算下来一分钟音频六分钱；价格与前代持平未涨。",
+          "point": "真正被改写的是「要不要先转写再决定」这个动作。过去转写贵且慢，所以只挑重点录音；现在成本低到可以先全量落文本，再让检索去挑。等着看的两处：一万个关键词的偏置在真实口音下还准不准，以及 65 种语言里中文会议的人名归属有没有退化。别只看价格表，先拿自己最脏的一段录音做回归。",
+          "source": "开源中国",
+          "matchedTitle": "微软发布语音识别模型 MAI Transcribe 2.5",
+          "url": "https://www.oschina.net/news/504105/microsoft-mai-transcribe-2-5",
+          "ts": 1796615091000,
+          "words": 288
+        },
+        {
+          "id": "p-20261207-3",
+          "tag": "模型能力",
+          "hook": "算力被卡住的时候，能选的变量其实只剩一个：怎么把手里这点卡用得更狠。",
+          "fact": "雷峰网报道：MiniMax 发布了 MiniMax M4，是目前唯一可以大规模强化学习的大尺寸（3T 量级）、高上限开源模型，同时公布了相关技术细节。原文：https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
+          "point": "这条对做后训练的团队比对大模型爱好者有用。大规模 RL 吃的是稳定吞吐和长时编排，不是单卡峰值——3T 量级能跑通 RL，意味着国产算力方案的瓶颈从「能不能训」挪到了「能不能反复训」。要动手的话，先看它公布的 RL 基础设施部分，再评估自己的集群扛不扛得住同等量级的 rollout。",
+          "source": "雷峰网",
+          "matchedTitle": "中国模型的大规模 RL 终于跑通了",
+          "url": "https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
+          "ts": 1796608740000,
+          "words": 312
+        }
+      ]
     }
-   ]
-  }
- ]
+  ]
 }

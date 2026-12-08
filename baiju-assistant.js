@@ -32,7 +32,7 @@
     ['教程 · 43 章', '/learn/tutorials/'],
     ['书稿 · 成书', '/learn/books/'],
     ['前沿流 · 每日更新', '/feed/'],
-    ['作品库 · 项目', '/works/projects.html']
+    ['作品库 · 项目', '/toolbox/repos.html']
   ]
   /* 反馈联系方式：老罗随后给邮箱 / QQ 群号后填入即可生效（留空则不显示联系方式行）。
      仍是纯静态可见入口，不构成服务端工单；给了值就渲染成可点 mailto / 群链接。 */
@@ -92,11 +92,11 @@
       if (!document.querySelector('link[href*="site-nav.css"]')) {
         var l = document.createElement('link')
         l.rel = 'stylesheet'
-        l.href = BJS_BASE + 'site-nav.css?v=20261125a'
+        l.href = BJS_BASE + 'site-nav.css?v=20261207a'
         document.head.appendChild(l)
       }
       var s = document.createElement('script')
-      s.src = BJS_BASE + 'site-nav.js?v=20261125a'
+      s.src = BJS_BASE + 'site-nav.js?v=20261207a'
       s.async = false
       document.head.appendChild(s)
     } catch (e) {}
@@ -218,7 +218,7 @@
   /* 品牌名不在这里另立真源：优先取 brand-one.js 暴露的 BaijuOne.brand，
      独立加载本脚本时才用兜底值。改名只需动 brand-one.js / site.config.json /
      site-nav.js 三处文本，图形资产一律不动。 */
-  var BRAND_NAME = (window.BaijuOne && window.BaijuOne.brand) || '白驹 ccowork'
+  var BRAND_NAME = (window.BaijuOne && window.BaijuOne.brand) || '白驹'
   var HORSE = '<img class="horse" src="' + MARK_SRC + '" alt="" aria-hidden="true">'
   function MARK(cls) {
     return '<img class="bja-mark' + (cls ? ' ' + cls : '') + '" src="' + MARK_SRC + '" alt="" aria-hidden="true">'
@@ -1123,7 +1123,7 @@
   function noteTask(k) { if (k) { loadMem(); mem.tasks[k] = (mem.tasks[k] || 0) + 1; saveMem() } }
   /* 成长画像注入 system：模型在的时候越用越贴合，不在的时候也用于本地措辞。 */
   function memPrompt() {
-    var p = ['你是白驹 ccowork 的站内助手，陪一个人自学 AI。']
+    var p = ['你是白驹 的站内助手，陪一个人自学 AI。']
     if (mem.name) p.push('称呼对方「' + mem.name + '」。')
     var tp = topTopics(3)
     if (tp.length) p.push('他最近常问：' + tp.join('、') + '。')
@@ -1599,7 +1599,7 @@
       'blockquote{border-left:3px solid #8b5cf6;margin:8px 0;padding:4px 12px;background:#faf8ff;color:#475569}' +
       '.ft{margin-top:32px;border-top:1px solid #e2e8f0;padding-top:8px;font-size:11px;color:#94a3b8}' +
       '</style></head><body><h1>' + esc(title) + '</h1>' + body +
-      '<div class="ft">白驹 ccowork · ' + esc(new Date().toLocaleString('zh-CN')) + ' · 导出自对话</div>' +
+      '<div class="ft">白驹 · ' + esc(new Date().toLocaleString('zh-CN')) + ' · 导出自对话</div>' +
       '</body></html>'
   }
   /* PDF 走浏览器「打印 → 另存为 PDF」：纯前端、中文字体不丢、不引入三方库。 */
@@ -2642,7 +2642,7 @@
         'h1{border-bottom:2px solid #4f8cff;padding-bottom:10px}h2{margin-top:32px;color:#1d4ed8;font-size:17px}' +
         'article{border:1px solid #e2e8f0;border-radius:12px;padding:14px 18px;margin:12px 0;white-space:pre-wrap}' +
         'small{color:#94a3b8}</style><h1>' + esc(p.name) + ' · 作品集</h1>' +
-        '<p><small>白驹 ccowork 工作室 · ' + esc(new Date().toLocaleString('zh-CN')) + '</small></p>'
+        '<p><small>白驹 工作室 · ' + esc(new Date().toLocaleString('zh-CN')) + '</small></p>'
       if (items.length) html += '<h2>产出物（' + items.length + ' 版）</h2>' + items.map(function (x) {
         return '<article><b>' + esc(artTitle(x)) + '</b>' +
           (x.tags && x.tags.length ? '<small> · ' + esc(x.tags.join(' / ')) + '</small>' : '') +

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="量子位 12 月 1 日报道：Claude 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证。区别在于证明能不能被机器独立复核，而不是读起来像不像论文。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude 把 385 个定理交给了 Lean：这次的证明能被机器重跑 · 白驹 ccowork</title>
+<meta name="description" content="量子位 12 月 1 日报道：Claude 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证。区别在于证明能不能被机器独立复核，而不是读起来像不像论文。">
+<meta name="keywords" content="Claude,Lean,形式化验证,密码学,定理证明,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-01-Claude把385个定理交给了Lean：这次的证明能被机器重跑.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Claude 把 385 个定理交给了 Lean：这次的证明能被机器重跑","description":"385 个定理通过 Lean 验证，关键在可机器复核，而非自然语言叙述。","url":"https://ccoworkbaiju.cn/blog/2026-12-01-Claude把385个定理交给了Lean：这次的证明能被机器重跑.html","datePublished":"2026-12-01","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="量子位 12 月 1 日报道：Claude 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证。区别在于证明能不能被机器独立复核，而不是读起来像不像论文。">
+<meta property="og:title" content="Claude 把 385 个定理交给了 Lean：这次的证明能被机器重跑 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-01-Claude%E6%8A%8A385%E4%B8%AA%E5%AE%9A%E7%90%86%E4%BA%A4%E7%BB%99%E4%BA%86Lean%EF%BC%9A%E8%BF%99%E6%AC%A1%E7%9A%84%E8%AF%81%E6%98%8E%E8%83%BD%E8%A2%AB%E6%9C%BA%E5%99%A8%E9%87%8D%E8%B7%91.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude 把 385 个定理交给了 Lean：这次的证明能被机器重跑 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>Claude 把 385 个定理交给了 Lean：这次的证明能被机器重跑</h1>
+<p class="meta">2026-12-01 · 约 1400 字 · 事实来源：量子位 12 月 1 日报道转述，未独立复跑证明</p>
+<article>
+<p>12 月 1 日中午刷到一条消息，我停了一下：Claude 的内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证。让我停下来的不是「385」这个数字，是后面那半句——通过 Lean 验证。</p>
+<p>过去两年，「AI 写出论文」这件事看过太多。大多数时候，你读完只觉得像那么回事：术语齐、结构正、引用也像真的。但你没法确认它证明对了没有。自然语言写出来的证明，得靠同领域的人逐行读，成本极高，而且人会看漏。这一次的差别在于，产物不是一段读起来通顺的文字，而是一份能被证明助手重新跑一遍的形式化证明。机器能重跑，结论就不依赖谁的声望。</p>
+<p>先说清楚我看到的是什么。量子位 12 月 1 日 12 时 01 分的报道写的是：Claude 内部模型连发 4 篇密码学论文，385 个定理全部通过 Lean 验证。就这些。我没有这 4 篇论文的原文，也没有 Lean 工程文件，更不能自己再跑一遍验证。所以「全部通过」是报道里的说法，我转述它，但不替它背书。这一点放在前面，免得读者以为我复现过。</p>
+<p>可即便只按转述看，这件事的判据也值得记下来。判断一份数学产出可不可信，有个很朴素的办法：问它有没有可独立复核的产物。论文叙述是一种产物，但复核成本高；形式化证明是另一种产物，复核成本低，因为交给机器。密码学尤其吃这一套——密码学证明一旦有一步靠「显然成立」糊过去，整个方案的安全性就悬了。把定理丢进 Lean，等于是把那些「显然」逼出来逐条交代。</p>
+<p>我为什么对这个方向敏感？因为写技术文章时也会遇到同样的坑。一段话说得漂亮，和一个结论经得起复算，是两回事。我自己在文章里凡涉及数字，尽量写明测试条件、出处和时间，就是给读者留下复核的抓手。看到 Lean 这一步，感觉是同一条原则走到了极致：不留模糊空间，能用机器裁决的就不用人猜。</p>
+<p>当然，别过度解读。定理通过验证，不等于这篇论文就有多高的学术价值。形式化只保证「这些定理的证明步骤是对的」，不保证「选的定理重要」，也不保证「整套方案在真实系统里安全」。选一个简单命题证明一百遍，也能过验证。所以真正要看的是：这 385 个定理是不是这个领域里真正卡脖子的那几步，4 篇论文的问题设定是不是自己提出的。这些报道里没写，我也不知道。不知道就先空着。</p>
+<p>还有一层现实问题：成本和可及性。形式化验证要搭环境、写规格、调证明脚本，门槛不低。今天这条消息说明模型已经能把这一步跑通，但没说普通人要花多少力气才能复用这套流程。如果哪天有开源仓库把「模型产出 → Lean 工程 → 自动验证」这条链接起来，那才是真正能抄的东西。在那之前，它更像一个方向信号，不是一个马上能上手的工具。</p>
+<p>我的结论就一条：以后再看「AI 做出了数学成果」这类新闻，先问一句「有没有可机器复核的产物」，再谈水平。有产物的，值得认真对待；没有的，先看清楚再说。今天这条属于有产物的那一类——前提当然是报道属实，且那些 Lean 工程能被第三方拿到。这一点，等原文出来再补。</p>
+<p class="end">出处与核验｜机构官方全称：报道方为量子位，涉及的模型方为 Anthropic（Claude 内部模型，报道未给出具体型号）。canonical：https://www.qbitai.com/2026/12/514115.html 。许可名+版本：不适用（本文为解读，未托管任何模型或代码）。采集核验时间：2026-12-01 12:01（UTC+8）。结论：385 个定理通过 Lean 验证为媒体转述，本站未独立复跑；可机器复核是区别于自然语言叙述的关键判据。失效标记：有效（链接可达，待原文核验）。本文为自有解读，第三方品牌保留原称，本站不托管第三方权重、安装包，也不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

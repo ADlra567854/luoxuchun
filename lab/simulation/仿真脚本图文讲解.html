@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta name="description" content="本讲解每篇都附 matplotlib 出图版 曲线图，点开即看。全部图片由 plot_all.py 用无头（Agg）后端生成、存于 figs/，重跑 python plot_all.py 即可一键重新出图。">
 <meta property="og:description" content="本讲解每篇都附 matplotlib 出图版 曲线图，点开即看。全部图片由 plot_all.py 用无头（Agg）后端生成、存于 figs/，重跑 python plot_all.py 即可一键重新出图。">
-<meta name="keywords" content="仿真脚本图文讲解,白驹 ccowork,ccowork,AI 工具,智能体">
+<meta name="keywords" content="仿真脚本图文讲解,白驹,ccowork,AI 工具,智能体">
 <meta charset="UTF-8">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,19 +40,19 @@ article img{max-width:100%;border-radius:14px;margin:14px 0}
 <meta property="og:url" content="https://ccoworkbaiju.cn/lab/simulation/%E4%BB%BF%E7%9C%9F%E8%84%9A%E6%9C%AC%E5%9B%BE%E6%96%87%E8%AE%B2%E8%A7%A3.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="仿真脚本图文讲解 · 白驹 ccowork">
-<meta name="twitter:description" content=" 白驹 ccowork · 科学实验室  2026-08-21  35 分钟 实验室 仿真脚本图文讲解（10 篇全解）  本讲解每篇都附 matplotlib 出图版 曲线图，点开即看。">
+<meta name="twitter:description" content=" 白驹 · 科学实验室  2026-08-21  35 分钟 实验室 仿真脚本图文讲解（10 篇全解）  本讲解每篇都附 matplotlib 出图版 曲线图，点开即看。">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 </head>
-<body><!-- ccsiteframe --><div class="ccbar" role="navigation" aria-label="总站"><a class="b" href="/" title="回白驹 ccowork 首页"><i></i>白驹 ccowork</a><span class="dot"></span><a href="/models/">模型</a><a href="/learn/">学习</a><a href="/toolbox/">工具</a><a href="/works/">作品</a><a href="/about/">关于</a><a class="r" href="/">← 回总站</a><span class="sp"></span></div>
-<nav><div class="logo">白驹 ccowork · 离线版</div><a href="../../index.html"><i class="cc-ic cc-back" data-ic="arrow-left"></i> 返回总览</a>  <div class="nav-actions">
+<body><!-- ccsiteframe --><div class="ccbar" role="navigation" aria-label="总站"><a class="b" href="/" title="回白驹 ccowork 首页"><i></i>白驹</a><span class="dot"></span><a href="/models/">模型</a><a href="/learn/">学习</a><a href="/toolbox/">工具</a><a href="/works/">作品</a><a href="/about/">关于</a><a class="r" href="/">← 回总站</a><span class="sp"></span></div>
+<nav><div class="logo">白驹 · 离线版</div><a href="../../index.html"><i class="cc-ic cc-back" data-ic="arrow-left"></i> 返回总览</a>  <div class="nav-actions">
     <button class="theme-btn" id="ccoworkThemeBtn" onclick="ccoworkTheme()" title="切换主题"><span class="cc-theme-ics" aria-hidden="true"><i class="cc-ic cc-ic-moon" data-ic="moon"></i><i class="cc-ic cc-ic-sun" data-ic="sun"></i></span></button>
   </div>
 </nav>
 <article class="lab-article">
 <div class="blog-open">
-  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 ccowork · 科学实验室</div>
+  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 · 科学实验室</div>
   <div class="blog-meta"><span><i class="cc-ic" data-ic="calendar" aria-hidden="true"></i>2026-08-21</span><span><i class="cc-ic" data-ic="timer" aria-hidden="true"></i>35 分钟</span><span class="blog-tag">实验室</span></div>
   <div class="blog-divider"></div>
 </div>
@@ -229,7 +229,7 @@ article img{max-width:100%;border-radius:14px;margin:14px 0}
 </ol>
 <hr>
 <h2>02 · 弹簧-质量-阻尼（二阶系统）</h2>
-<figure class="cc-body-img"><img src="../../assets/body/bb-仿真脚本图文讲解.png" alt="仿真脚本图文讲解 · 白驹 ccowork（离线版） · 02 · 弹簧-质量-阻尼（二阶系统）" loading="lazy"></figure>
+<figure class="cc-body-img"><img src="../../assets/body/bb-仿真脚本图文讲解.png" alt="仿真脚本图文讲解 · 白驹（离线版） · 02 · 弹簧-质量-阻尼（二阶系统）" loading="lazy"></figure>
 <p><img src="figs/02_spring.png" alt="弹簧-质量-阻尼：欠阻尼振荡与理论包络"></p>
 <p><strong>模拟什么</strong>：一个质量块 <code>m</code> 连在弹簧 <code>k</code> 上、泡在阻尼 <code>c</code> 里，初始拉开 <code>y0</code> 后松手，看它怎么振荡衰减。</p>
 <p><strong>原理</strong>：牛顿第二定律 <code>m·ÿ + c·ẏ + k·y = 0</code>，两个核心量：</p>
@@ -982,12 +982,12 @@ dy/dt = c·b·x·y − d·y    （捕食者：吃兔子长肉 − 自然死亡�
 </tbody></table>
 <p>下一步：把这篇和 <code>开源仿真工具-一键安装与第一个案例.md</code>（FreeCAD/KiCad/Gazebo/LTspice/OpenFOAM 五个工业级工具）对照着看——本篇是&quot;用代码理解原理&quot;，那篇是&quot;用专业软件干真活&quot;。</p>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(next==='deep')?'1':'';}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(t==='deep')?'1':'';});
 </script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/module.js?v=20261207a"></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body></html>

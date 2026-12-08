@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="keywords" content="AI 学院,白驹 ccowork,ccowork,AI 工具,智能体">
-<meta property="og:title" content="NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · AI 学院 · 白驹 ccowork">
+<meta name="keywords" content="自学路线,白驹,ccowork,AI 工具,智能体">
+<meta property="og:title" content="NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · 自学路线 · 白驹 ccowork">
 <meta name="description" content="模型定位与发布背景 2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A…">
 <meta property="og:description" content="模型定位与发布背景 2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A…">
 <meta charset="UTF-8">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · AI 学院 · 白驹 ccowork</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · AI 学院 · 白驹 ccowork","description":"模型定位与发布背景 2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A…","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
-<link rel="stylesheet" href="/theme-cloud.css?v=20261125a">
-<link rel="stylesheet" href="/site-redesign.css?v=20261125a">
+<title>NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · 自学路线 · 白驹 ccowork</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · 自学路线 · 白驹","description":"模型定位与发布背景 2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A…","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
+<link rel="stylesheet" href="/theme-cloud.css?v=20261207a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261207a">
 <link rel="canonical" href="https://ccoworkbaiju.cn/website/ai-academy/chapter-37.html">
 <meta property="og:image" content="/assets/img/og-cover.png">
 <meta property="og:url" content="https://ccoworkbaiju.cn/ai-academy/chapter-37.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · AI 学院 · 白驹 ccowork">
+<meta name="twitter:title" content="NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战 · 自学路线 · 白驹 ccowork">
 <meta name="twitter:description" content="模型定位与发布背景 2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A…">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 </head>
@@ -29,14 +29,14 @@
 <article>
 <h1>NVIDIA Nemotron 3.5 Lightning：面向长时 Agent 的混合架构开源模型实战</h1>
 <div class="blog-open">
-  <div class="blog-badge">白驹 ccowork · AI 学院 第37章</div>
+  <div class="blog-badge">白驹 · 自学路线 第37章</div>
   <div class="blog-meta"><span>📅 2026-10-27</span><span>⏱ 65 分钟</span><span class="blog-tag">教程</span><span class="blog-tag" style="background:rgba(250,204,21,.14);color:#d97706;border:1px dashed rgba(217,119,6,.4)">🤖 AI 生成 · 以官方为准</span></div>
   <div class="blog-divider"></div>
 </div>
 <p>本章将带你掌握NVIDIA 2026年8月发布的开源长时Agent专用执行模型Nemotron 3.5 Lightning的核心架构、优化逻辑与全场景部署方法，学完可独立搭建「前沿模型做规划、Lightning做高吞吐执行」的分层Agent系统，落地成本比纯前沿模型方案有明显下降（幅度取决于任务拆分与并发规模，需自测）。</p>
 <h2 id="ch37-模型定位与发布背景">模型定位与发布背景</h2>
 <p>2026年8月11日NVIDIA正式开源Nemotron 3.5 Lightning系列模型，本次发布的核心版本为<code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4</code>，采用OpenMDW-1.1商业友好开源许可，官方技术说明可在NVIDIA开发者博客（developer.nvidia.com/blog/Nvidia-nemotron-3-5-lightning-delivers-fast-accurate-specialized-task-execution-for-long-running-agents）查阅，所有参数请以官方文档为准。该模型为30B总参数、单token仅激活3B参数的MoE架构，核心定位是长时自主Agent的执行层：由 GPT-6 系列、Nemotron 4 Ultra 这类前沿推理模型负责高层任务规划与复杂决策编排，Lightning负责高吞吐、低延迟的工具调用、结果校验、状态回写等高频重复操作。</p>
-<p>本章节是白驹AI学院Agent技术栈的核心拼图：与第34章NVIDIA NOOA对象导向Agent框架构成姊妹篇——一个是Agent框架范式，一个是专为Agent执行层设计的开源模型；同时衔接第20章Ollama私有化部署、第32/33章端侧模型部署、第36章Orchard Agent训练基础设施，完整覆盖「Agent模型+框架+训练+部署」全链路能力。你可以通过Hugging Face模型卡（huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4）核验模型基本信息与许可协议。</p>
+<p>本章节是白驹自学路线Agent技术栈的核心拼图：与第34章NVIDIA NOOA对象导向Agent框架构成姊妹篇——一个是Agent框架范式，一个是专为Agent执行层设计的开源模型；同时衔接第20章Ollama私有化部署、第32/33章端侧模型部署、第36章Orchard Agent训练基础设施，完整覆盖「Agent模型+框架+训练+部署」全链路能力。你可以通过Hugging Face模型卡（huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4）核验模型基本信息与许可协议。</p>
 <h2 id="ch37-核心混合架构拆解">核心混合架构拆解</h2>
 <p>Nemotron 3.5 Lightning没有采用纯Transformer架构，而是使用Mamba-2 + MoE + 稀疏Attention的混合设计，所有架构参数以官方技术说明为准：其中Mamba-2状态空间模型负责处理长序列的线性扫描，将1M上下文的长序列处理开销控制在O(n)级别，避免纯Transformer注意力O(n²)的显存爆炸问题；MoE路由层为每token动态选择最相关的专家子网络，实现30B总参规模下单token仅激活3B参数，兼顾大模型的知识容量与小模型的推理速度；稀疏注意力层仅对任务依赖的关键token（如工具返回结果、系统提示词）做注意力计算，处理跨段关键依赖。</p>
 <p>模型在预训练阶段原生嵌入了Multi-Token Prediction（MTP）层，无需额外微调即可支持投机解码，从架构层面降低推理延迟。官方公布的上下文长度为1M token：单卡H100 80GB可稳定运行256K上下文，满1M上下文需8×H100配置TP8+EP并行，或Blackwell架构的GB200/B200单节点即可承载，具体并行配置请以官方部署文档为准。你可以通过NVIDIA NeMo官方仓库的架构说明文档核验设计细节。</p>
@@ -95,14 +95,14 @@ ollama run nemotron-3.5-lightning:30b-a3b-nvfp4</code></pre>
 <h3>扩展阅读方向</h3>
 <p>可重点阅读NVIDIA官方发布的《Nemotron 3.5 Lightning Agent Deployment Guide》，深入学习Blackwell架构下DFlash投机解码的参数调优方法，以及配合NemoClaw搭建企业级长时Agent安全管控体系的最佳实践，所有内容请以官方最新文档为准。</p>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');});
 </script>
-<script src="/site-nav.js?v=20261125a" defer></script>
+<script src="/site-nav.js?v=20261207a" defer></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body>
 </html>

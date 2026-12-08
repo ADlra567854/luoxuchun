@@ -1,0 +1,722 @@
+/* ==========================================================================
+ * terminal-archive.css · 晨光档案设计系统（P03 → P04 提亮修正）
+ * 2026-12-01 · 白驹 ccowork 全站视觉终态
+ * --------------------------------------------------------------------------
+ * 定位：可核验 · 带出处 · 终端档案（结构不变：网格 / 编号 / 等宽读数）
+ * 风格：明亮、自然、有生气。
+ *   · 底色带一丝冷调的"晨光白"，不是死灰；深色是抬亮的蓝灰夜，不是纯黑。
+ *   · 一处品牌强调色（蓝→青，无紫无粉），只给交互 / 当前态 / 关键读数。
+ *   · 品牌图形标保留原蓝紫渐变；照片恢复彩色（轻微降饱和）。
+ *   · 圆角回归 8px 自然尺度，卡片有柔和投影，不再是刀切直角。
+ * 主题：**纯跟随系统** prefers-color-scheme，不提供任何手动切换。
+ *
+ * 架构纪律：
+ *   1. 本层由 ccowork.js 最后注入，优先级最高；用变量全覆盖旧 token。
+ *   2. 本层同时定义深浅两套（@media），并把它们镜像到 body[data-theme]
+ *      以兼容仍读该属性的旧规则；JS 会删掉所有手动切换入口。
+ *   3. 出问题：删掉 ccowork.js 里 terminal-archive.css 的注入两行即回滚。
+ * ========================================================================== */
+
+/* ---------- ① 字体：等宽只管拉丁/数字，中文回退到黑体（不是宋体！） ---------- */
+:root{
+  --ta-mono:"JetBrains Mono","Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",Menlo,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",monospace;
+  --ta-sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Source Han Sans SC",system-ui,sans-serif;
+  --ta-serif:"Source Han Serif SC","Songti SC","STSong",SimSun,Georgia,serif;
+  --ta-r:8px;
+  --ta-grid-size:32px;
+}
+
+/* 亮色（系统 light）：晨光白 */
+:root,body[data-theme="cloud"]{
+  --bg:#F4F7FB; --bg2:#EDF2F9; --card:#FFFFFF; --panel:#FFFFFF;
+  --text:#0E1A2B; --muted:#52627A; --dim:#8593A8;
+  --line:#D9E2EE; --line-strong:#0E1A2B; --line-soft:#E8EEF6;
+  --grid:rgba(37,99,235,.07); --grid-strong:rgba(37,99,235,.14);
+  --code-bg:#F1F5FB; --quote-bg:#F4F8FD;
+  --ink-inv:#FFFFFF; --bg-inv:#0E1A2B;
+  --acc:#2563EB; --acc-ink:#1D4ED8; --acc-soft:#EAF1FE; --acc-soft2:#E3F6FB;
+  --acc-grad:linear-gradient(120deg,#2563EB,#0891B2);
+  --btn:#2563EB; --btn-hover:#1D4ED8;
+  --brand-grad:linear-gradient(120deg,#4F8CFF,#38B6FF 50%,#8B5CF6);
+  --cover-grad:linear-gradient(135deg,#E8F1FF 0%,#F6F9FF 48%,#E3F6FB 100%);
+  --cover-mark:rgba(37,99,235,.16);
+  --shadow:0 1px 2px rgba(16,24,40,.05); --shadow-pop:0 12px 28px rgba(37,99,235,.14);
+  --sans:var(--ta-sans); --mono:var(--ta-mono); --serif:var(--ta-serif);
+}
+/* 深色（系统 dark）：抬亮的蓝灰夜，不是纯黑 */
+@media (prefers-color-scheme: dark){
+  :root,body[data-theme="cloud"]{
+    --bg:#0F1624; --bg2:#131C2D; --card:#18233A; --panel:#18233A;
+    --text:#E9EFF8; --muted:#A6B4C8; --dim:#7E8DA3;
+    --line:#26344D; --line-strong:#E9EFF8; --line-soft:#1D2A42;
+    --grid:rgba(110,166,255,.09); --grid-strong:rgba(110,166,255,.17);
+    --code-bg:#131C2D; --quote-bg:#18233A;
+    --ink-inv:#0F1624; --bg-inv:#E9EFF8;
+    --acc:#6EA6FF; --acc-ink:#8DB9FF; --acc-soft:rgba(110,166,255,.14); --acc-soft2:rgba(56,225,255,.12);
+    --acc-grad:linear-gradient(120deg,#4F8CFF,#38B6FF);
+    --brand-grad:linear-gradient(120deg,#38E1FF,#5B8CFF 45%,#8B5CF6);
+    --cover-grad:linear-gradient(135deg,#152238 0%,#132A40 55%,#0F2A36 100%);
+    --cover-mark:rgba(110,166,255,.20);
+    --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-pop:0 12px 28px rgba(110,166,255,.18);
+  }
+}
+/* 显式 deep（兼容任何残留 data-theme=deep 的旧规则，值同系统深色） */
+body[data-theme="deep"]{
+  --bg:#0F1624; --bg2:#131C2D; --card:#18233A; --panel:#18233A;
+  --text:#E9EFF8; --muted:#A6B4C8; --dim:#7E8DA3;
+  --line:#26344D; --line-strong:#E9EFF8; --line-soft:#1D2A42;
+  --grid:rgba(110,166,255,.09); --grid-strong:rgba(110,166,255,.17);
+  --code-bg:#131C2D; --quote-bg:#18233A;
+  --ink-inv:#0F1624; --bg-inv:#E9EFF8;
+  --acc:#6EA6FF; --acc-ink:#8DB9FF; --acc-soft:rgba(110,166,255,.14); --acc-soft2:rgba(56,225,255,.12);
+  --acc-grad:linear-gradient(120deg,#4F8CFF,#38B6FF);
+  --btn:#3B82F6; --btn-hover:#60A5FA;
+  --brand-grad:linear-gradient(120deg,#38E1FF,#5B8CFF 45%,#8B5CF6);
+  --cover-grad:linear-gradient(135deg,#152238 0%,#132A40 55%,#0F2A36 100%);
+  --cover-mark:rgba(110,166,255,.20);
+  --shadow:0 1px 2px rgba(0,0,0,.3); --shadow-pop:0 12px 28px rgba(110,166,255,.18);
+  --sans:var(--ta-sans); --mono:var(--ta-mono); --serif:var(--ta-serif);
+}
+
+/* ---------- ①b 旧品牌色 token：恢复为有生气的品牌色（治本） ----------
+   旧规则写 color:var(--blue)/var(--cyan)/var(--grad)，逐条覆盖会漏，
+   直接把这些 token 指向新色板。渐变统一为蓝→青，去掉紫/粉的杂色。 */
+:root,body[data-theme="cloud"],body[data-theme="deep"]{
+  --blue:#2563EB!important; --cyan:#0891B2!important; --purple:#7C3AED!important;
+  --ice:#0891B2!important; --gold:#D97706!important; --err:#DC2626!important;
+  --grad:linear-gradient(120deg,#2563EB,#0891B2)!important;
+  --grad2:linear-gradient(120deg,#2563EB,#0891B2)!important;
+  --hero-grad:linear-gradient(120deg,#2563EB,#0891B2)!important;
+}
+@media (prefers-color-scheme:dark){
+  :root,body[data-theme="cloud"],body[data-theme="deep"]{
+    --blue:#6EA6FF!important; --cyan:#38B6FF!important; --purple:#A78BFA!important;
+    --ice:#38B6FF!important; --gold:#FBBF24!important; --err:#F87171!important;
+    --grad:linear-gradient(120deg,#4F8CFF,#38B6FF)!important;
+    --grad2:linear-gradient(120deg,#4F8CFF,#38B6FF)!important;
+    --hero-grad:linear-gradient(120deg,#38E1FF,#5B8CFF)!important;
+  }
+}
+body[data-theme="deep"]{
+  --blue:#6EA6FF!important; --cyan:#38B6FF!important; --purple:#A78BFA!important;
+  --ice:#38B6FF!important; --gold:#FBBF24!important; --err:#F87171!important;
+  --grad:linear-gradient(120deg,#4F8CFF,#38B6FF)!important;
+  --grad2:linear-gradient(120deg,#4F8CFF,#38B6FF)!important;
+  --hero-grad:linear-gradient(120deg,#38E1FF,#5B8CFF)!important;
+}
+
+/* 页脚链接：补齐被 site-nav.css 高特异性压过的规则 */
+footer.ccfoot .cf-list a{color:var(--muted)!important;font-family:var(--mono)!important}
+footer.ccfoot .cf-list a:hover,footer.ccfoot .cf-list a:focus-visible{color:var(--acc)!important}
+footer.ccfoot .cf-h{color:var(--text)!important;font-family:var(--mono)!important}
+
+/* ---------- ② 全局复位：抹平花哨效果，但保留柔和层次 ---------- */
+html,body{background:var(--bg)!important;color:var(--text)!important}
+body{
+  font-family:var(--sans)!important;
+  background-image:none!important;
+  -webkit-font-smoothing:antialiased;
+}
+body::before,body::after{background-image:none!important}
+body *{transition:background-color .15s linear,color .15s linear,border-color .15s linear!important}
+body.theme-fading::after{display:none!important}
+
+/* 圆角 / 投影回归自然尺度（旧层把全部圆角压成 0） */
+:root,body{
+  --nb-r-sm:6px!important; --nb-r-md:8px!important; --nb-r-lg:12px!important; --nb-r-xl:16px!important;
+  --r-xs:4px!important; --r-sm:6px!important; --r-md:8px!important; --r-lg:12px!important; --r-xl:16px!important; --r-pill:999px!important;
+  --sh-sm:0 1px 2px rgba(16,24,40,.06)!important; --sh-md:0 4px 12px rgba(16,24,40,.08)!important; --sh-lg:0 12px 32px rgba(16,24,40,.12)!important;
+}
+@media (prefers-color-scheme:dark){
+  :root,body{
+    --sh-sm:0 1px 2px rgba(0,0,0,.35)!important; --sh-md:0 4px 12px rgba(0,0,0,.4)!important; --sh-lg:0 12px 32px rgba(0,0,0,.5)!important;
+  }
+}
+
+/* ---------- ③ 导航：扁平、轻描边、等宽读数 ---------- */
+body nav,
+body header.ccnav,
+body .topbar,
+body nav.top{
+  background:var(--card)!important;
+  border-bottom:1px solid var(--line)!important;
+  border-radius:0!important;
+  backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+  box-shadow:none!important;
+}
+/* 二级导航带：旧层在深色下硬编码了紫黑底 rgba(8,5,28,.5)，这里强制归位 */
+body header.ccnav .ccnav-sub{background:var(--bg2)!important;border-bottom:1px solid var(--line)!important}
+body header.ccnav .ccnav-sub-in a:hover{background:var(--acc-soft)!important;color:var(--acc)!important}
+body nav a,body header.ccnav a,body nav.top .links a,
+body .ccnav-link,body .ccnav-act button,body nav .nav-links a{
+  font-family:var(--mono)!important;
+  font-size:12px!important;
+  letter-spacing:.04em!important;
+  color:var(--muted)!important;
+  border-radius:6px!important;
+}
+body nav a:hover,body header.ccnav a:hover,body nav.top .links a:hover{color:var(--acc)!important}
+/* 当前域高亮：品牌淡底 + 蓝字 */
+body header.ccnav a.on,body nav.top .links a.on,body .ccnav-link.active{
+  background:var(--acc-soft)!important;color:var(--acc)!important;padding:4px 9px!important;
+}
+body .brand .nm,body .cc-brand,body nav .logo span:not(.cc-mark){
+  font-family:var(--sans)!important;font-weight:700!important;letter-spacing:-.01em!important;color:var(--text)!important;
+}
+
+/* ---------- ④ 栏目封面：晨光档案板（网格 + 编号 + 品牌色） ---------- */
+body[data-ccnav] .pg-cover,
+body[data-ccnav] .bf-hero{
+  position:relative;isolation:isolate;
+}
+body[data-ccnav] .pg-cover{
+  height:clamp(180px,18vw,222px)!important;
+  border:1px solid var(--line)!important;
+  border-radius:var(--ta-r)!important;
+  background:var(--cover-grad)!important;
+  box-shadow:var(--shadow)!important;
+  overflow:hidden;
+}
+body[data-ccnav] .pg-cover > img{display:none!important}
+/* 网格骨架 */
+body[data-ccnav] .pg-cover::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:var(--ta-grid-size) var(--ta-grid-size);
+}
+/* 大号档案编号水印：必须清掉 cover.css 给 ::after 的黑色压暗渐变（之前就是它把封面变成脏灰板） */
+body[data-ccnav] .pg-cover::after{
+  content:attr(data-vol);
+  position:absolute;inset:auto 20px auto auto;top:-26px;z-index:0;
+  font-family:var(--mono);font-weight:700;font-size:clamp(120px,18vw,210px);
+  line-height:1;color:var(--cover-mark);letter-spacing:-.06em;
+  background:none!important;
+  pointer-events:none;user-select:none;
+}
+body[data-ccnav] .pg-cover .pc-in{
+  left:24px;bottom:20px;right:24px;z-index:2;color:var(--text)!important;
+  border-left:3px solid var(--acc);padding-left:12px;
+}
+body[data-ccnav] .pg-cover .pc-in b{
+  font-family:var(--sans)!important;font-size:clamp(19px,2.2vw,26px)!important;
+  font-weight:700!important;letter-spacing:-.01em!important;text-shadow:none!important;
+}
+body[data-ccnav] .pg-cover .pc-in span{
+  font-family:var(--mono)!important;font-size:11px!important;
+  letter-spacing:.1em!important;color:var(--muted)!important;text-transform:uppercase;
+}
+body[data-ccnav] .pg-wrap{position:relative}
+body[data-ccnav] .pg-wrap::before{
+  content:"白驹档案 / CCWOORK ARCHIVE  ·  " attr(data-none);
+  display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px;
+  text-transform:uppercase;
+}
+
+/* ---------- ⑤ 栏目差异化：编号 / 字体 / 单一强调色 ---------- */
+body[data-ccnav] .pg-hero h1,
+body[data-ccnav] .bf-hero h1{
+  font-family:var(--sans)!important;      /* 中文用黑体，不再回退成瘦宋体 */
+  font-weight:700!important;
+  letter-spacing:-.02em!important;
+  line-height:1.15!important;
+  position:relative;color:var(--text)!important;
+}
+body[data-ccnav] .pg-hero h1::before{
+  content:"";position:absolute;left:-14px;top:.15em;bottom:.15em;width:3px;background:var(--acc);
+}
+body[data-ccnav="feed"] .bf-hero h1{font-family:var(--serif)!important;letter-spacing:.01em!important;font-weight:600!important}
+body[data-ccnav="feed"] .bf-hero h1 em{
+  background:none!important;-webkit-text-fill-color:var(--acc)!important;color:var(--acc)!important;
+  font-style:italic;font-family:var(--serif)!important;
+}
+body[data-ccnav] .pg-hero [data-cccrumb]::before{
+  content:"§ ";font-family:var(--mono);color:var(--acc);
+}
+
+/* 统计条：终端读数 */
+body[data-ccnav] .pg-stats .st b,
+body[data-ccnav] .bf-stats .bf-st b{
+  font-family:var(--mono)!important;
+  font-variant-numeric:tabular-nums;
+  background:none!important;-webkit-text-fill-color:var(--text)!important;color:var(--text)!important;
+  font-size:clamp(22px,2.4vw,30px)!important;font-weight:700!important;
+}
+body[data-ccnav] .pg-stats .st,
+body[data-ccnav] .bf-stats .bf-st{position:relative;padding-left:13px}
+body[data-ccnav] .pg-stats .st::before,
+body[data-ccnav] .bf-stats .bf-st::before{
+  content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:var(--acc);border-radius:2px;
+}
+
+/* ---------- ⑥ 中文正文排版节奏 ---------- */
+.post article,main.post article,article.post,.bf-post .bf-body,.blog-body{
+  font-family:var(--sans)!important;
+  font-size:15.5px!important;line-height:1.95!important;letter-spacing:.015em!important;
+  color:var(--text)!important;text-align:justify;text-justify:inter-ideograph;
+}
+.post article p,main.post article p,.bf-post p{
+  margin:0 0 1.2em!important;hanging-punctuation:first last;
+}
+.post article > p:first-of-type::first-letter,
+.bf-post > p:first-of-type::first-letter{
+  font-family:var(--mono)!important;font-size:1.9em!important;font-weight:700!important;
+  color:var(--acc)!important;line-height:1;
+}
+.post article h2,main.post article h2,.bf-post h2{
+  font-family:var(--sans)!important;font-weight:700!important;
+  font-size:1.28em!important;line-height:1.45!important;
+  margin:2em 0 .8em!important;padding:.35em 0 .35em 12px!important;
+  border-left:3px solid var(--acc)!important;border-bottom:1px solid var(--line)!important;
+  letter-spacing:-.01em!important;color:var(--text)!important;
+}
+.post article h3,.bf-post h3{
+  font-family:var(--sans)!important;font-weight:700!important;font-size:1.08em!important;
+  margin:1.6em 0 .6em!important;color:var(--text)!important;
+}
+.post article strong,.bf-post strong{
+  color:var(--text)!important;background:var(--acc-soft)!important;
+  border-bottom:1px solid transparent!important;padding:0 3px;font-weight:700!important;
+}
+.post article blockquote,.bf-post blockquote{
+  border-left:3px solid var(--acc)!important;background:var(--quote-bg)!important;
+  padding:12px 18px!important;margin:1.4em 0!important;font-family:var(--serif)!important;
+  color:var(--text)!important;border-radius:var(--ta-r)!important;
+}
+.post article pre,article pre,.bf-post pre,
+body pre{
+  font-family:var(--mono)!important;background:var(--code-bg)!important;
+  border:1px solid var(--line)!important;border-radius:var(--ta-r)!important;
+  color:var(--text)!important;
+}
+.post article code,article code{font-family:var(--mono)!important;background:var(--code-bg)!important;color:var(--acc-ink)!important;border-radius:4px!important}
+.post article table,article table,body table{
+  border-collapse:collapse!important;width:100%!important;
+  font-family:var(--mono)!important;font-size:13px!important;
+}
+.post article th,article th{
+  background:var(--acc-soft)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;border-radius:0!important;font-weight:700!important;
+}
+.post article td,article td{border:1px solid var(--line)!important;color:var(--text)!important;background:transparent!important}
+
+/* ---------- ⑦ 脚注 / 出处：档案六件套 ---------- */
+.cite-badge{
+  font-family:var(--mono)!important;border:1px solid var(--line)!important;
+  border-radius:999px!important;background:var(--card)!important;color:var(--muted)!important;
+  font-size:11px!important;letter-spacing:.04em!important;
+}
+.post article p.end,article p.end{
+  font-family:var(--mono)!important;font-size:11.5px!important;line-height:1.9!important;
+  color:var(--muted)!important;background:var(--quote-bg)!important;
+  border:1px solid var(--line)!important;border-left:3px solid var(--acc)!important;
+  border-radius:var(--ta-r)!important;padding:14px 16px!important;margin-top:2em!important;
+  text-align:left!important;
+}
+sup.cite,a.cite,.cite-ref{font-family:var(--mono)!important;font-size:.8em!important;color:var(--acc)!important}
+
+/* ---------- ⑧ 检索入口：终端命令行 ---------- */
+#ccowSearchBtn{
+  font-family:var(--mono)!important;border:1px solid var(--line)!important;
+  border-radius:6px!important;background:var(--card)!important;color:var(--muted)!important;
+  font-size:12px!important;letter-spacing:.02em!important;
+}
+#ccowSearchBtn:hover{border-color:var(--acc)!important;color:var(--acc)!important;background:var(--acc-soft)!important}
+#ccowSearchPanel{
+  border-radius:var(--ta-r)!important;border:1px solid var(--line)!important;
+  background:var(--card)!important;box-shadow:var(--shadow-pop)!important;
+}
+#ccowSearchInput{font-family:var(--mono)!important;color:var(--text)!important}
+#ccowSearchInput::placeholder{font-family:var(--mono)!important;color:var(--dim)!important}
+.ccowSearchItem .t{font-family:var(--mono)!important;color:var(--text)!important}
+.ccowSearchItem .crumb{font-family:var(--mono)!important;color:var(--muted)!important}
+
+/* ---------- ⑨ 卡片 / 按钮 / 胶囊：自然圆角 + 柔和层次 ---------- */
+body .card,body .wcard,body .wcard1,body .bf-post,body .mod-card,
+body .news-card,body .panel,body .ncard,body .bcard,body .pcard,
+body .rpx,body .tool-card,body .mcard{
+  border:1px solid var(--line)!important;
+  border-radius:var(--ta-r)!important;
+  background:var(--card)!important;
+  box-shadow:var(--shadow)!important;
+  color:var(--text)!important;
+}
+body .card:hover,body .wcard:hover,body .bf-post:hover,body .rpx:hover{
+  border-color:var(--acc)!important;
+  box-shadow:var(--shadow-pop)!important;
+  transform:translateY(-2px);
+}
+body .pill,body .blog-tag,body .meta-chip,body .badge,body .tag{
+  border-radius:999px!important;border:1px solid var(--line)!important;
+  background:var(--bg2)!important;color:var(--muted)!important;
+  font-family:var(--mono)!important;font-size:11px!important;
+}
+body .btn,body .cta,body a.cta,body button.primary{
+  border-radius:6px!important;border:1px solid var(--btn)!important;
+  background:var(--btn)!important;color:#fff!important;
+  font-family:var(--mono)!important;font-size:12px!important;
+  box-shadow:0 2px 6px rgba(37,99,235,.22)!important;
+}
+body .btn:hover,body .cta:hover,body a.cta:hover{background:var(--btn-hover)!important;border-color:var(--btn-hover)!important}
+
+/* ---------- ⑩ 页脚：档案落款 ---------- */
+body footer.ccfoot,body .site-footer,body footer{
+  background:var(--bg2)!important;border-top:1px solid var(--line)!important;
+  color:var(--muted)!important;
+}
+body footer a,body .ccfoot a{font-family:var(--mono)!important;color:var(--muted)!important;font-size:12px!important}
+
+/* ---------- ⑪ 移除所有手动主题/壁纸/字体切换入口 ---------- */
+body .theme-btn,body #themeBtn,body .cc-theme-ics,body [aria-label="切换主题"],
+body #modGear,body .nav-gear,body #modNavGear,body #modSettings,
+body #setPanel,body #setBtn,body .theme-toggle,body [data-theme-toggle],
+body .bj-row:has(#bjTheme),body .bj-row:has(#bjWall),
+body .s-row:has(#modWall),body .s-row:has(#modFont),body .s-row:has([data-theme-set]){
+  display:none!important;
+}
+
+/* ---------- ⑫ 首页专项：去掉大 banner，但保留明快与品牌色 ---------- */
+body .cc-pg-cover{display:none!important}
+body .hero,body [class*="hero-"],body .home-hero{
+  background:var(--bg)!important;background-image:none!important;
+}
+/* 渐变文字 → 统一走品牌蓝青渐变（不再各页各色） */
+body h1 span,body h1 em,body .hero h1 span,body .cc-grad,body .gradient-text,
+body [class*="grad-text"],body .bf-hero h1 em{
+  background:none!important;-webkit-text-fill-color:var(--text)!important;
+  color:var(--text)!important;filter:none!important;
+}
+body .hero .stat b,body .hero .st b,body [class*="hero"] [class*="stat"] b{
+  -webkit-text-fill-color:var(--text)!important;color:var(--text)!important;background:none!important;
+}
+/* 卡片照片封面：恢复彩色，只轻微降饱和（之前全灰度是"死气"的主因之一） */
+body .cv-photo img,body .wcard .cv img,body .pg-cover img{
+  filter:saturate(.92) contrast(1.02)!important;
+}
+body[data-ccnav] .pg-cover > img{display:none!important}
+
+/* 内联作用域里的蓝紫变量：指向新品牌色（AI 工具卡等） */
+body .tools-guide-scope,
+body [style*="tg-accent"],body [class*="-scope"]{
+  --tg-accent:#2563EB!important; --tg-accent2:#0891B2!important; --tg-warn:#D97706!important;
+  --grad:linear-gradient(120deg,#2563EB,#0891B2)!important;
+}
+@media (prefers-color-scheme:dark){
+  body .tools-guide-scope,body [style*="tg-accent"],body [class*="-scope"]{
+    --tg-accent:#6EA6FF!important; --tg-accent2:#38B6FF!important; --tg-warn:#FBBF24!important;
+    --grad:linear-gradient(120deg,#4F8CFF,#38B6FF)!important;
+  }
+}
+body[data-theme="deep"] .tools-guide-scope{--tg-accent:#6EA6FF!important;--tg-accent2:#38B6FF!important;--tg-warn:#FBBF24!important}
+body .tools-guide-scope .card,
+body .tools-guide-scope .pill,
+body .tools-guide-scope .ds-table th{
+  box-shadow:var(--shadow)!important;
+}
+
+/* 首页 #gate Hero：晨光渐变底 + 品牌渐变标题 */
+body #gate{
+  background:linear-gradient(180deg,var(--acc-soft) 0%,var(--bg) 100%)!important;
+  border-bottom:1px solid var(--line)!important;
+}
+body #gate::before,body #gate::after,body #gate .orb{display:none!important}
+body #gate h1,body #gate .sub,body #gate .badge,
+body #gate .lede,body #gate p{
+  color:var(--text)!important;
+  background:none!important;-webkit-text-fill-color:var(--text)!important;
+  text-shadow:none!important;filter:none!important;
+}
+body #gate h1{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:-.03em!important}
+/* 第二行标题：全站唯一的品牌渐变字（一处就够，是"生气"的来源） */
+body #gate h1 .g{
+  background:var(--hero-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+  font-family:var(--sans)!important;font-style:normal!important;font-weight:800!important;
+  text-shadow:none!important;filter:none!important;   /* 清掉旧 Hero 的 drop-shadow 光晕 */
+}
+body #gate h1 .g::before,body #gate h1 .g::after{display:none!important}
+body #gate .badge{
+  border:1px solid var(--line)!important;border-radius:999px!important;
+  font-family:var(--mono)!important;background:var(--card)!important;color:var(--muted)!important;
+}
+body #gate [class*="stat"] b,body #gate [class*="stat"] strong,
+body .cc-stat b,body .st-num,body .hero-num{
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+  background:none!important;font-family:var(--mono)!important;
+}
+body #gate [class*="stat"] span,body #gate [class*="stat"] small{color:var(--muted)!important}
+body .ob-open,body .explore-btn,body [class*="explore"]{
+  border:1px solid var(--btn)!important;border-radius:6px!important;
+  color:#fff!important;background:var(--btn)!important;
+  font-family:var(--mono)!important;text-shadow:none!important;
+}
+body .ob-open:hover,body .explore-btn:hover{background:var(--btn-hover)!important;border-color:var(--btn-hover)!important;color:#fff!important}
+body .ccfoot a,body footer a,body .site-footer a{color:var(--muted)!important}
+body .ccfoot a:hover,body footer a:hover{color:var(--acc)!important}
+
+/* 首页内联高危类：精确覆盖（这些在 index.html <style> 里，优先级高） */
+body .trust .t b{
+  color:var(--text)!important;-webkit-text-fill-color:var(--text)!important;
+  text-shadow:none!important;font-family:var(--mono)!important;
+}
+body .trust .t span{color:var(--muted)!important}
+body .trust .t em{color:var(--dim)!important}
+body #fold-toggle{
+  border:1px solid var(--btn)!important;border-radius:6px!important;
+  background:var(--btn)!important;color:#fff!important;
+  font-family:var(--mono)!important;text-shadow:none!important;
+}
+body #fold-toggle:hover{background:var(--btn-hover)!important;border-color:var(--btn-hover)!important;color:#fff!important}
+body footer,body[data-theme="deep"] footer{
+  background:var(--bg2)!important;color:var(--muted)!important;
+  border-top:1px solid var(--line)!important;
+}
+body .foot-brand .logo-row b,body .foot-col b{color:var(--text)!important;font-family:var(--sans)!important}
+body .foot-brand p,body .foot-col a,body .foot-bar{color:var(--muted)!important}
+body .foot-col a:hover{color:var(--acc)!important}
+body .foot-bar{border-top:1px solid var(--line)!important}
+
+/* 品牌图形标：恢复原蓝紫渐变（这是品牌唯一该有紫色的地方） */
+body .cc-mark,body .brand i,body .logo i,body .logo .cc-mark,
+body .foot-brand .logo-row .logo,body nav .logo .cc-mark{
+  background:var(--brand-grad)!important;-webkit-background-clip:border-box!important;
+  color:#fff!important;filter:none!important;border-radius:8px!important;
+}
+body .brand .nm,body .logo .nm,body nav .logo span:not(.cc-mark){color:var(--text)!important}
+/* 任何残留的蓝紫渐变背景一律抹平（含内联 style），品牌图形标除外 */
+body [style*="linear-gradient"]:not(.cc-mark):not(.logo):not(.brand i){
+  background-image:none!important;
+}
+
+/* ---------- ⑬ 克制的入场：一次淡入 ---------- */
+@keyframes taIn{from{opacity:0}to{opacity:1}}
+body[data-ccnav] .pg-cover,body[data-ccnav] .pg-hero,body[data-ccnav] .bf-hero{
+  animation:taIn .35s ease-out both;
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ==========================================================================
+ * ⑭ 板块性格：一个板块一种性格
+ *    骨架统一（网格 / 编号 / 等宽读数 / 跟随系统 / 同一套卡片），
+ *    但每个板块有自己的：强调色 · 封面母题 · 标题气质 · 标志性细节。
+ *    导航"当前板块"的高亮也会随板块变色，用户一眼知道自己在哪一层。
+ * ========================================================================== */
+
+/* ── 模型 · 型号目录 / 规格书 ─────────────────────────────
+   蓝 · 冷静精密 · 读数感 · 封面是带内框的蓝图网格 */
+body[data-ccnav="models"] .pg-wrap::before{
+  content:"SPEC · 型号目录 / CCWOORK ARCHIVE  ·  " attr(data-none);
+}
+body[data-ccnav="models"] .pg-cover{
+  outline:1px solid var(--line);outline-offset:-10px;   /* 规格书内框 */
+  box-shadow:inset 0 0 0 6px var(--card),var(--shadow)!important;
+}
+body[data-ccnav="models"] .pg-cover::before{    /* 蓝图：细网格叠粗网格 + 交点十字点 */
+  background-image:
+    radial-gradient(circle at 0 0,var(--acc) 1.6px,transparent 2.4px),
+    linear-gradient(var(--grid-strong) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-strong) 1px,transparent 1px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,96px 96px,16px 16px,16px 16px;
+}
+body[data-ccnav="models"] .pg-cover .pc-in b::before{
+  content:"MK·";font-family:var(--mono);color:var(--acc);margin-right:8px;font-weight:700;
+}
+body[data-ccnav="models"] .pg-hero [data-cccrumb]::before{content:"⌁ ";color:var(--acc)}
+
+/* ── 工具 · 工坊 / 上手手册 ───────────────────────────────
+   琥珀 · 暖而有劲 · 步骤感 · 封面是点阵工具板，细节全用虚线 */
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]){
+  --acc:#D97706!important; --acc-ink:#B45309!important; --acc-soft:#FFF4E0!important;
+  --acc-grad:linear-gradient(120deg,#F59E0B,#EA580C)!important; --grad:linear-gradient(120deg,#F59E0B,#EA580C)!important;
+  --btn:#C2410C!important; --btn-hover:#9A3412!important;
+  --cover-grad:linear-gradient(135deg,#FFF8EA 0%,#FFF3DC 55%,#FFEFD8 100%)!important;
+  --cover-mark:rgba(217,119,6,.20)!important;
+  --grid:rgba(217,119,6,.13)!important; --grid-strong:rgba(217,119,6,.22)!important;
+}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]){
+    --acc:#FBBF24!important; --acc-ink:#FCD34D!important; --acc-soft:rgba(251,191,36,.15)!important;
+    --acc-grad:linear-gradient(120deg,#F59E0B,#F97316)!important; --grad:linear-gradient(120deg,#F59E0B,#F97316)!important;
+    --btn:#C2410C!important; --btn-hover:#EA580C!important;
+    --cover-grad:linear-gradient(135deg,#2A2317 0%,#262019 55%,#2B2014 100%)!important;
+    --cover-mark:rgba(251,191,36,.22)!important;
+    --grid:rgba(251,191,36,.11)!important; --grid-strong:rgba(251,191,36,.2)!important;
+  }
+}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-wrap::before{
+  content:"HOW-TO · 工具上手 / CCWOORK ARCHIVE  ·  " attr(data-none);
+}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-cover::before{   /* 点阵工具板 */
+  background-image:radial-gradient(var(--grid-strong) 1.3px,transparent 1.6px);
+  background-size:18px 18px;
+}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-cover{        /* 裁切虚线框：像一页待下料的说明书 */
+  outline:1px dashed rgba(217,119,6,.5);outline-offset:-12px;
+}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-cover .pc-in{border-left:3px dashed var(--acc)!important}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-cover .pc-in b::before{
+  content:"▸ ";color:var(--acc);
+}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-hero h1{font-weight:800!important}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-hero h1::before{width:3px;background:repeating-linear-gradient(180deg,var(--acc) 0 6px,transparent 6px 11px)}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pill,
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .tag,
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .badge{border-style:dashed!important}
+body[data-ccnav="toolbox"]:not([data-cctitle="开源仓库"]) .pg-hero [data-cccrumb]::before{content:"01 › ";color:var(--acc)}
+
+/* ── 开源项目 · 仓库 / 终端 ───────────────────────────────
+   终端绿 · 代码感 · 许可证/星标 · 封面就是一扇终端窗（深浅主题下都是深色窗） */
+body[data-ccnav="works"],
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"]{
+  --acc:#059669!important; --acc-ink:#047857!important; --acc-soft:#E6F7EF!important;
+  --acc-grad:linear-gradient(120deg,#059669,#0D9488)!important; --grad:linear-gradient(120deg,#059669,#0D9488)!important;
+  --btn:#047857!important; --btn-hover:#065F46!important;
+  --cover-grad:linear-gradient(135deg,#0F1C17 0%,#0B1512 60%,#101E18 100%)!important;
+  --cover-mark:rgba(52,211,153,.24)!important;
+  --grid:rgba(16,185,129,.10)!important; --grid-strong:rgba(16,185,129,.18)!important;
+}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="works"],
+  body[data-ccnav="toolbox"][data-cctitle="开源仓库"]{
+    --acc:#34D399!important; --acc-ink:#6EE7B7!important; --acc-soft:rgba(52,211,153,.15)!important;
+    --acc-grad:linear-gradient(120deg,#10B981,#2DD4BF)!important; --grad:linear-gradient(120deg,#10B981,#2DD4BF)!important;
+    --btn:#047857!important; --btn-hover:#059669!important;
+    --cover-grad:linear-gradient(135deg,#13241E 0%,#0F1A16 60%,#14261F 100%)!important;
+    --cover-mark:rgba(52,211,153,.26)!important;
+    --grid:rgba(52,211,153,.10)!important; --grid-strong:rgba(52,211,153,.18)!important;
+  }
+}
+body[data-ccnav="works"] .pg-wrap::before,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-wrap::before{
+  content:"REPO · 开源项目 / CCWOORK ARCHIVE  ·  " attr(data-none);
+  color:var(--acc);
+}
+body[data-ccnav="works"] .pg-cover,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover{
+  border-color:#1E3A30!important;box-shadow:0 8px 24px rgba(6,40,30,.18)!important;
+}
+body[data-ccnav="works"] .pg-cover::before,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover::before{   /* 终端窗：左上三颗窗控点 + 网格 */
+  background-image:
+    radial-gradient(circle at 20px 20px,rgba(255,255,255,.30) 4.5px,transparent 5.5px),
+    radial-gradient(circle at 38px 20px,rgba(255,255,255,.22) 4.5px,transparent 5.5px),
+    radial-gradient(circle at 56px 20px,rgba(255,255,255,.14) 4.5px,transparent 5.5px),
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,100% 100%,32px 32px,32px 32px;
+  background-position:0 0,0 0,0 0,0 44px,0 44px;
+}
+body[data-ccnav="works"] .pg-cover .pc-in,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover .pc-in{
+  border-left:none!important;padding-left:0!important;
+}
+body[data-ccnav="works"] .pg-cover .pc-in b,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover .pc-in b{
+  color:#EAFFF6!important;font-family:var(--mono)!important;
+}
+body[data-ccnav="works"] .pg-cover .pc-in b::before,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover .pc-in b::before{
+  content:"$ git clone · ";color:#34D399;font-family:var(--mono);font-weight:600;margin-right:6px;
+}
+body[data-ccnav="works"] .pg-cover .pc-in span::after,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover .pc-in span::after{
+  content:"▍";margin-left:6px;color:#34D399;animation:taBlink 1.1s steps(1) infinite;   /* 终端光标 */
+}
+@keyframes taBlink{50%{opacity:0}}
+body[data-ccnav="works"] .pg-cover .pc-in span,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-cover .pc-in span{color:rgba(234,255,246,.65)!important}
+body[data-ccnav="works"] .pg-hero h1,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-hero h1{font-family:var(--mono)!important;letter-spacing:-.03em!important}
+body[data-ccnav="works"] .pg-hero [data-cccrumb]::before,
+body[data-ccnav="toolbox"][data-cctitle="开源仓库"] .pg-hero [data-cccrumb]::before{content:"~/ ";color:var(--acc)}
+
+/* ── 每日前沿 · 报刊 ──────────────────────────────────────
+   朱砂 · 编辑气质 · 日期戳 · 纸感底 + 报头双线 + 衬线大标题 */
+body[data-ccnav="feed"]{
+  --acc:#DC2626!important; --acc-ink:#B91C1C!important; --acc-soft:#FDECEC!important;
+  --acc-grad:linear-gradient(120deg,#E11D48,#DC2626)!important; --grad:linear-gradient(120deg,#E11D48,#DC2626)!important;
+  --btn:#B91C1C!important; --btn-hover:#991B1B!important;
+  background:#FFFAF4!important;             /* 纸感底 */
+  --card:#FFFDF9!important; --bg2:#FBF3EA!important;
+}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="feed"]{
+    --acc:#FF8A7A!important; --acc-ink:#FFB4A8!important; --acc-soft:rgba(255,138,122,.14)!important;
+    --acc-grad:linear-gradient(120deg,#FB7185,#F87171)!important; --grad:linear-gradient(120deg,#FB7185,#F87171)!important;
+    --btn:#B91C1C!important; --btn-hover:#DC2626!important;
+    background:#171311!important; --card:#1E1815!important; --bg2:#1C1613!important;
+  }
+}
+body[data-ccnav="feed"] .bf-hero{
+  position:relative;border-bottom:1px solid var(--acc)!important;
+  box-shadow:0 4px 0 -3px var(--acc);         /* 报头：粗线 + 细线 */
+}
+body[data-ccnav="feed"] .bf-hero::before{
+  content:"BAIJU DAILY  ·  每日前沿";
+  display:block;font-family:var(--mono);font-weight:700;font-size:11px;letter-spacing:.3em;
+  color:var(--acc);margin-bottom:14px;
+}
+body[data-ccnav="feed"] .bf-hero h1{
+  font-family:var(--serif)!important;font-weight:900!important;letter-spacing:.02em!important;
+}
+body[data-ccnav="feed"] .bf-hero h1 em{
+  background:none!important;-webkit-text-fill-color:var(--acc)!important;color:var(--acc)!important;
+  font-style:italic!important;font-family:var(--serif)!important;
+}
+body[data-ccnav="feed"] .bf-date{                 /* 日期戳：原来是紫色胶囊，改成朱砂方戳 */
+  background:var(--acc)!important;color:#fff!important;border-color:var(--acc)!important;
+  border-radius:2px!important;font-family:var(--mono)!important;letter-spacing:.08em;
+}
+body[data-ccnav="feed"] .bf-post{
+  background:var(--card)!important;border-color:#F0E4D6!important;
+}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="feed"] .bf-post{border-color:#2E2520!important}
+}
+body[data-ccnav="feed"] .bf-post h2,body[data-ccnav="feed"] .bf-post h3{font-family:var(--serif)!important}
+body[data-ccnav="feed"] .bf-post:hover{border-color:var(--acc)!important}
+body[data-ccnav="feed"] .bf-post .bf-body,body[data-ccnav="feed"] .bf-post p{font-family:var(--serif)!important}
+/* 报刊气质：文章标题用墨色（悬停才变朱砂），首卡左边线用朱砂，链接不再蓝 */
+body[data-ccnav="feed"]{--blue:#B91C1C!important}
+body[data-ccnav="feed"] .bf-post h2 a,body[data-ccnav="feed"] .bf-post h2,body[data-ccnav="feed"] .bf-post h3 a{
+  color:var(--text)!important;background:none!important;-webkit-text-fill-color:var(--text)!important;
+}
+body[data-ccnav="feed"] .bf-post h2 a:hover,body[data-ccnav="feed"] .bf-post h3 a:hover{color:var(--acc)!important;-webkit-text-fill-color:var(--acc)!important}
+body[data-ccnav="feed"] .bf-post:first-of-type{border-left:3px solid var(--acc)!important}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="feed"]{--blue:#FF8A7A!important}
+}
+
+/* ── 自学路线 · 笔记 ──────────────────────────────────────
+   紫罗兰 · 只换色相，克制（该板块已收缩，不做大母题） */
+body[data-ccnav="learn"]{
+  --acc:#7C3AED!important; --acc-ink:#6D28D9!important; --acc-soft:#F3EEFF!important;
+  --acc-grad:linear-gradient(120deg,#7C3AED,#A855F7)!important; --grad:linear-gradient(120deg,#7C3AED,#A855F7)!important;
+  --btn:#6D28D9!important; --btn-hover:#5B21B6!important;
+}
+@media (prefers-color-scheme:dark){
+  body[data-ccnav="learn"]{
+    --acc:#A78BFA!important; --acc-ink:#C4B5FD!important; --acc-soft:rgba(167,139,250,.15)!important;
+    --acc-grad:linear-gradient(120deg,#A78BFA,#C084FC)!important; --grad:linear-gradient(120deg,#A78BFA,#C084FC)!important;
+    --btn:#6D28D9!important; --btn-hover:#7C3AED!important;
+  }
+}
+/* 报刊页收口：日期条底色归位（旧层深色下是紫黑条）、报头小胶囊改朱砂淡底、首卡左线压过旧规则 */
+body[data-ccnav="feed"] :is(div,nav,ul,section,aside):has(> a[href^="#d-20"]){background:var(--bg2)!important;border-radius:8px!important}
+body[data-ccnav="feed"] a[href^="#d-20"]{border-color:var(--line)!important;background:var(--card)!important;color:var(--muted)!important;border-radius:6px!important}
+/* 面包屑只改字色不加底（加底会变成一条通栏色带）；只有真正的胶囊才给朱砂淡底 */
+body[data-ccnav="feed"] .bf-hero a,body[data-ccnav="feed"] .bf-hero [class*="kicker"],body[data-ccnav="feed"] .bf-hero [class*="crumb"]{
+  color:var(--acc)!important;-webkit-text-fill-color:var(--acc)!important;
+}
+body[data-ccnav="feed"] .bf-hero [class*="chip"]{
+  color:var(--acc)!important;background:var(--acc-soft)!important;border-color:var(--acc-soft)!important;
+  -webkit-text-fill-color:var(--acc)!important;display:inline-block;
+}
+body[data-ccnav="feed"] article.bf-post::before{background:var(--acc)!important}
+body[data-ccnav="feed"] article.bf-post:first-of-type{border-left:3px solid var(--acc)!important}

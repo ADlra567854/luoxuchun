@@ -1,36 +1,36 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="keywords" content="DeepSeek Harness,插件化智能体运行时实战  · AI 学院,AI 学院,白驹 ccowork,ccowork,AI 工具,智能体">
-<meta property="og:title" content="DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白驹 ccowork">
+<meta name="keywords" content="DeepSeek Harness,插件化智能体运行时实战  · 自学路线,自学路线,白驹,ccowork,AI 工具,智能体">
+<meta property="og:title" content="DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白驹 ccowork">
 <meta name="description" content="本章将带你掌握 DeepSeek Harness 这一开源智能体运行时的核心逻辑与实战用法，学完后你可独立完成多工具调度任务、接入任意主流大模型、开发自定义技能插件，搭建可落地的本地智能体工作流，无需从零搭建Agent 执行链路。">
 <meta property="og:description" content="本章将带你掌握 DeepSeek Harness 这一开源智能体运行时的核心逻辑与实战用法，学完后你可独立完成多工具调度任务、接入任意主流大模型、开发自定义技能插件，搭建可落地的本地智能体工作流，无需从零搭建Agent 执行链路。">
 <meta charset="UTF-8">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白驹 ccowork</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白驹 ccowork","description":"本章将带你掌握 DeepSeek Harness 这一开源智能体运行时的核心逻辑与实战用法，学完后你可独立完成多工具调度任务、接入任意主流大模型、开发自定义技能插件，搭建可落地的本地智能体工作流，无需从零搭建Agent 执行链路。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
-<link rel="stylesheet" href="/theme-cloud.css?v=20261125a">
-<link rel="stylesheet" href="/site-redesign.css?v=20261125a">
+<title>DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白驹 ccowork</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白驹","description":"本章将带你掌握 DeepSeek Harness 这一开源智能体运行时的核心逻辑与实战用法，学完后你可独立完成多工具调度任务、接入任意主流大模型、开发自定义技能插件，搭建可落地的本地智能体工作流，无需从零搭建Agent 执行链路。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
+<link rel="stylesheet" href="/theme-cloud.css?v=20261207a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261207a">
 <link rel="canonical" href="https://ccoworkbaiju.cn/website/ai-academy/chapter-28.html">
 <meta property="og:image" content="/assets/img/og-cover.png">
 <meta property="og:url" content="https://ccoworkbaiju.cn/ai-academy/chapter-28.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白驹 ccowork">
+<meta name="twitter:title" content="DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白驹 ccowork">
 <meta name="twitter:description" content="本章将带你掌握 DeepSeek Harness 这一开源智能体运行时的核心逻辑与实战用法，学完后你可独立完成多工具调度任务、接入任意主流大模型、开发自定义技能插件，搭建可落地的本地智能体工作流，无需从零搭建Agent 执行链路。">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 </head>
 <body data-ccnav="learn" data-theme="cloud">
 <article>
-<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="../../assets/pg/pg-website-ai-academy-chapter-28.png" alt="DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白驹 ccowork" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
+<figure class="cc-pg-cover" style="margin:0 0 22px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.10);background:linear-gradient(120deg,#4f8cff22,#8b5cf622);"><img src="../../assets/pg/pg-website-ai-academy-chapter-28.png" alt="DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白驹" loading="lazy" style="display:block;width:100%;height:clamp(180px,32vw,340px);object-fit:cover;"></figure>
 <h1>DeepSeek Harness：插件化智能体运行时实战</h1>
 <div class="blog-open">
-  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 ccowork · AI 学院 第28章</div>
+  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 · 自学路线 第28章</div>
   <div class="blog-meta"><span><i class="cc-ic" data-ic="calendar" aria-hidden="true"></i>2026-10-27</span><span><i class="cc-ic" data-ic="timer" aria-hidden="true"></i>60 分钟</span><span class="blog-tag">教程</span><span class="blog-tag" style="background:rgba(250,204,21,.14);color:#d97706;border:1px dashed rgba(217,119,6,.4)"><i class="cc-ic" data-ic="bot" aria-hidden="true"></i>AI 生成 · 以官方为准</span></div>
   <div class="blog-divider"></div>
 </div>
@@ -39,7 +39,7 @@
 <p>DeepSeek Harness 是深度求索团队于 2026-08-13 开源的 v0.1 开发者预览版智能体运行时框架，采用 MIT 开源协议，官方 GitHub 仓库可查（信息请以官方最新发布为准）。官方明确给出核心公式：<strong>Model + Harness = Agent</strong>，它本身不包含任何大模型权重，定位是连接大模型与真实环境的中介执行层，负责把模型输出的推理决策转化为可落地的真实动作。</p>
 <p>和模型本身的推理能力不同，Harness 解决的是“模型想做但做不了”的问题：比如模型判断需要读取本地文件、执行Python代码、检索网页信息，这些动作本身无法由模型直接完成，必须由运行时层调度对应能力执行后，再把结果返回给模型继续推理。你可以通过官方仓库的 README 查看完整定位说明，运行<code>git clone https://github.com/deepseek-ai/DeepSeek-Harness.git</code>即可拉取官方源码核验。</p>
 <h2 id="ch28-为什么需要独立的智能体执行层">为什么需要独立的智能体执行层</h2>
-<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-28.png" alt="DeepSeek Harness：插件化智能体运行时实战 · AI 学院 · 白 · 为什么需要独立的智能体执行层" loading="lazy"></figure>
+<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-28.png" alt="DeepSeek Harness：插件化智能体运行时实战 · 自学路线 · 白 · 为什么需要独立的智能体执行层" loading="lazy"></figure>
 <p>大模型本身仅具备文本推理与生成能力，所有涉及与真实世界交互的动作——包括本地文件读写、代码沙箱执行、公网网页检索、多工具串行/并行调度、会话状态持久化——都无法通过模型API直接完成，必须由专门的执行层负责动作落地、结果校验、异常处理，否则Agent只能停留在“文本输出”阶段，无法完成真实任务。</p>
 <p>当前AI Agent生态有三类核心组件，定位差异明确可互补：</p>
 <ul>
@@ -146,14 +146,14 @@ module.exports = (ctx) =&gt; {
   </p>
 </div>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(next==='deep')?'1':'';}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(t==='deep')?'1':'';});
 </script>
-<script src="/site-nav.js?v=20261125a" defer></script>
+<script src="/site-nav.js?v=20261207a" defer></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body>
 </html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="阶跃星辰 12 月 1 日发布新一代旗舰模型 Step 5，主打更聪明、更省钱。宣传口径之外，换模型前该算清单任务成本、失败重试和迁移代价三笔账。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 5 上桌：旗舰模型说「更省钱」时该看哪三笔账 · 白驹 ccowork</title>
+<meta name="description" content="阶跃星辰 12 月 1 日发布新一代旗舰模型 Step 5，主打更聪明、更省钱。宣传口径之外，换模型前该算清单任务成本、失败重试和迁移代价三笔账。">
+<meta name="keywords" content="阶跃星辰,Step 5,旗舰模型,推理成本,模型选型,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-01-Step 5上桌：旗舰模型说更省钱时该看哪三笔账.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Step 5 上桌：旗舰模型说更省钱时该看哪三笔账","description":"换模型前算清单任务成本、失败重试与迁移代价三笔账，别只看更省钱的宣传口径。","url":"https://ccoworkbaiju.cn/blog/2026-12-01-Step 5上桌：旗舰模型说更省钱时该看哪三笔账.html","datePublished":"2026-12-01","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="阶跃星辰 12 月 1 日发布新一代旗舰模型 Step 5，主打更聪明、更省钱。宣传口径之外，换模型前该算清单任务成本、失败重试和迁移代价三笔账。">
+<meta property="og:title" content="Step 5 上桌：旗舰模型说「更省钱」时该看哪三笔账 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-01-Step%205%E4%B8%8A%E6%A1%8C%EF%BC%9A%E6%97%97%E8%88%B0%E6%A8%A1%E5%9E%8B%E8%AF%B4%E6%9B%B4%E7%9C%81%E9%92%B1%E6%97%B6%E8%AF%A5%E7%9C%8B%E5%93%AA%E4%B8%89%E7%AC%94%E8%B4%A6.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Step 5 上桌：旗舰模型说「更省钱」时该看哪三笔账 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>Step 5 上桌：旗舰模型说「更省钱」时该看哪三笔账</h1>
+<p class="meta">2026-12-01 · 约 1400 字 · 事实来源：开源中国 12 月 1 日报道转述，未独立实测</p>
+<article>
+<p>12 月 1 日上午，阶跃星辰发布新一代旗舰模型 Step 5。开源中国 11 时 38 分的报道用的两个词是「更聪明、更省钱」。我没测过这个模型，也不打算凭一句话就换掉手头在用的东西。但「更省钱」这三个字值得拆一拆，因为它经常被算错。</p>
+<p>先把事实边界划清楚。我能确认的只有：阶跃正式发布新一代旗舰模型 Step 5，定位是旗舰级，主打更聪明和更省钱，消息由开源中国 12 月 1 日报道。具体的基准分数、上下文长度、输入输出定价，这篇报道转述里没有完整给出，官方发布页我也不替它补。缺的部分就留白，这比编一组漂亮数字有用。</p>
+<p>第一笔账是单任务成本，不是单价。模型报价通常按每百万 token 算，看着便宜不一定真省。同一件事，A 模型用 2000 token 一次做完，B 模型用 500 token 也做完，单价差一倍时，总成本可能反过来。更麻烦的是任务类型：短问答、长文档总结、多轮工具调用，各自的 token 分布完全不一样。Price 页面上的数字对谁都没错，但对你的任务未必成立。办法很笨但有效——挑自己真实场景里二三十条 prompt，两个模型各跑一遍，记下总 token 和成功率，算每条任务花了多少钱。这一步没做，后面的比较都是空谈。</p>
+<p>第二笔账是失败重试。旗舰模型的宣传口径一般建立在「一次答对」的假设上，可真实流程里失败是会反复发生的。格式没按要求的 JSON 出来，调用工具时参数漏了，遇到长上下文就丢前文——每一次失败都要重跑，重跑就要再付一遍钱。一个单价便宜 30% 但失败率高一截的模型，算上重试之后可能更贵。我的习惯是把失败单独记账：跑一批任务，数一数各有几次返工，把返工的成本加回去，再比较。这个数不好看，但比宣传口径诚实。</p>
+<p>第三笔账是迁移代价，最容易被漏掉。换模型不是改一行 model 名字就完事。提示词要重调，输出格式要重新对齐，评测集要重跑一遍，团队里每个人还得重新熟悉它的脾气。这些工时不会出现在账单上，但都是真金白银。特别是你已经围绕某个模型攒了一批稳定的提示词和工具调用约定，迁一次的隐性成本可能顶得上几个月的 API 差价。所以更合理的问法是：新模型省下的钱，多久能把迁移成本挣回来？算得出这个回收期，换才有依据。</p>
+<p>再说「更聪明」。这个词比「更省钱」更难验。旗舰模型发布时常用的做法，是挑几项对自己有利的基准给出高分。基准高当然有意义，但它和你手上的任务之间隔着一层。我的顺序是先看公开基准有个大概印象，然后立刻回到自己的评测集——就是那批你反复跑、知道正确答案的题。只有在这批题上稳定变好，才算真的更聪明。否则可能只是换了个更会讨好基准的写法。</p>
+<p>还有一个现实约束：今天这条消息来自媒体转述，不是我拿到的官方发布页或 API 实测。所以上面的三笔账是方法，不是对 Step 5 的结论。我没有证据说它省钱，也没有证据说它不省钱。等官方把价格和基准摆出来，再拿自己的任务去对账，才是该做的事。把「还没验证」说成「已经验证」，是这类文章最容易犯的错，我不写这种。</p>
+<p>所以我的判断是：Step 5 发布本身是一条值得记下的消息，国产旗舰又多了一个选择。但「更省钱」三个字不能替你做决定。拿真实 prompt 算单任务成本，把失败重试加回去，再扣掉迁移代价，三笔账算完，换不换自然清楚。下次再看到旗舰发布，先别急着改配置，先问自己这三笔账算了没有。</p>
+<p class="end">出处与核验｜机构官方全称：阶跃星辰（Step 5 发布方），报道方为开源中国。canonical：https://www.oschina.net/news/503949 。许可名+版本：不适用（模型未托管，本站仅解读）。采集核验时间：2026-12-01 11:38（UTC+8）。结论：Step 5 发布与「更聪明、更省钱」定位为媒体转述，具体基准与定价未获官方页核实；文中三笔账为选型方法，非对该模型的实测评价。失效标记：有效（链接可达，待官方页核验）。本文为自有解读，第三方品牌保留原称，本站不托管第三方权重、安装包，也不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

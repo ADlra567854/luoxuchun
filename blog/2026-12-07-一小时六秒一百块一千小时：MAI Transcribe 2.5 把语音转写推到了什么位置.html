@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="微软 12 月 3 日发布 MAI Transcribe 2.5：65 种语言、1 万关键词偏置、FLEURS 平均词错率 4.5%、每小时音频 0.10 美元。这篇拆它的指标口径、把媒体算错的账算回来，并给出迁移前该做的一次回归。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一小时六秒、一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置 · 白驹 ccowork</title>
+<meta name="description" content="微软 12 月 3 日发布 MAI Transcribe 2.5：65 种语言、1 万关键词偏置、FLEURS 平均词错率 4.5%、每小时音频 0.10 美元。这篇拆它的指标口径、把媒体算错的账算回来，并给出迁移前该做的一次回归。">
+<meta name="keywords" content="MAI Transcribe 2.5,微软语音识别,FLEURS,词错率,说话人分离,cpWER,关键词偏置,语音转写,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-07-一小时六秒一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一小时六秒、一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置","description":"MAI Transcribe 2.5 的看点不是 4.5% 的词错率，是一万词的关键词偏置加上每小时 0.10 美元的定价，把「全量转写」变成了默认动作。","url":"https://ccoworkbaiju.cn/blog/2026-12-07-一小时六秒一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置.html","datePublished":"2026-12-07","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="微软 12 月 3 日发布 MAI Transcribe 2.5：65 种语言、1 万关键词偏置、FLEURS 平均词错率 4.5%、每小时音频 0.10 美元。这篇拆它的指标口径、把媒体算错的账算回来，并给出迁移前该做的一次回归。">
+<meta property="og:title" content="一小时六秒、一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-07-%E4%B8%80%E5%B0%8F%E6%97%B6%E5%85%AD%E7%A7%92%E4%B8%80%E7%99%BE%E5%9D%97%E4%B8%80%E5%8D%83%E5%B0%8F%E6%97%B6%EF%BC%9AMAI%20Transcribe%202.5%20%E6%8A%8A%E8%AF%AD%E9%9F%B3%E8%BD%AC%E5%86%99%E6%8E%A8%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88%E4%BD%8D%E7%BD%AE.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一小时六秒、一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>一小时六秒、一百块一千小时：MAI Transcribe 2.5 把语音转写推到了什么位置</h1>
+<p class="meta">2026-12-07 · 约 1600 字 · 事实来源：微软 AI 官方博文与 Azure AI Foundry 技术博客（2026-12-03）、MAI Transcribe 2.5 模型页，未做本地实测</p>
+<article>
+<p>一小时录音，六秒出稿。每小时音频收 0.10 美元。这两个数字放在一起，才是这次发布真正想说的话——不是「我们更准了」，是「你可以不用挑了」。</p>
+<p>先把身份交代清楚。模型叫 MAI Transcribe 2.5，微软 AI（Microsoft AI，MAI）出品，12 月 3 日发布，目前是公开预览（public preview），走 Microsoft Foundry / Azure Speech、OpenRouter、Microsoft Labs、Vercel 四个口子上线。它不是一个能下载的权重，是托管服务。这一点决定了后面所有讨论的性质：你买的不是模型，是一个按小时计费的接口。</p>
+<p>它的上一代 MAI Transcribe 2 是 9 月 3 日发的。再往前，4 月的初代支持 25 种语言、词错率 3.9%；6 月的 1.5 版扩到 43 种语言并首次引入关键词偏置。三代半下来，路线很清晰：语种数量、成本、说话人归属三条线一起推，精度只做微调。</p>
+<p>这次升级的四个数字，值得逐个掰开看。</p>
+<p>第一，65 种语言，自动语种检测。FLEURS 基准上 64 种语言平均词错率 4.5%，官方说这是第一，排在 ElevenLabs Scribe v3、Gemini 3.5 Transcribe、GPT-Transcribe 和 Whisper v3 Large 之前。注意塞尔维亚语被排除在平均之外，因为各家输出的正字法不同（西里尔与拉丁），没法直接比——这种把不可比项剔出去再报平均的做法，比硬凑一个更好看的总分要诚实。</p>
+<p>第二，原有 60 种语言的词错率相对下降 23%。「相对」两个字很重要：从 5.8% 降到 4.5% 是相对降 22%，从 4.5% 降到 3.5% 是相对降 22%，体感完全不同。厂商报相对值是因为它更好看，你评估时得换算回绝对值。</p>
+<p>第三，一万个自定义关键词。官方说这是多数竞品的十倍量级。这句话的实际含义是：你可以把整本产品目录、药品清单、CRM 联系人表、法律术语表一次性塞进去。对那些「听错一个字就白转」的场景——药名、库存编码、股票代码、街道名——这才是真正省钱的地方。转写错了再回头找人校对，成本比转写本身高一个数量级。</p>
+<p>第四，说话人分离。复杂会议场景下，词级说话人错误率（WDER）比上代降 66%；衡量「转写加归属」合起来的 cpWER 指标上，中文会议排第一，英文会议排第二，仅次于英伟达 Nemotron。</p>
+<p>速度对比用的是 Artificial Analysis 的速度系数：比 Scribe v3 快 7.5 倍，比 GPT-Transcribe 快 8.7 倍，比 Gemini 3.5 Transcribe 快 3.7 倍，比自家上代快 2 倍。这些是外部第三方口径，比厂商内测可信一档。至于「一小时六秒」，那是内部测量值，看趋势可以，别当 SLA 写进合同。</p>
+<p>到这儿得插一句算账的事。</p>
+<p>有中文稿子写「每小时 0.10 美元，算下来一分钟音频六分钱」。这个换算不对。0.10 美元一小时，除 60 是一分钟 0.00167 美元；按 7.2 的汇率，一小时约合七毛二，一分钟约合一分二。六分钱高估了五倍。这不是小数点级别的口误——你拿它去跟别家报价对比，差五倍足以让决策走反。</p>
+<p>换个算法更直观：一千小时音频一百美元。一个十人团队每周十小时会议，一年约五千小时，五百美元。这个量级下，「要不要转写」这个问题本身就消失了。过去大家只挑重点录音转，是因为单价不友好；现在成本低到可以先全量落文本，再让检索去挑。变的不是转录质量，是工作流顺序。</p>
+<p>但现阶段的边界必须说清，否则容易踩坑。</p>
+<p>一是预览状态。public preview 不等于 GA，接口、配额、定价都可能调整。要接生产，得先问清楚预览期的限流和 SLA，以及 GA 之后价格是否重报。</p>
+<p>二是评测集的性质。FLEURS 是朗读式、干净的多语种语料，能说明语言覆盖，说明不了你那间开放式办公室里空调轰鸣的会议。WildASR 那个基准是官方为暴露失败而建的合成数据集，专门测环境噪音、口音、语言多样性三项，MAI Transcribe 2.5 在上面错误率最低——但数据集是合成的，与真实录音的分布仍有距离。DavidAI 的榜是独立第三方，覆盖 21 种语言的真实无脚本对话，这一条相对硬，可惜只报了排名没给完整分布。</p>
+<p>三是所有跑分都是厂商自报口径，第三方复现还没出来。等两周再看更稳。</p>
+<p>那到底该不该迁？给一个可执行的判断法。</p>
+<p>别按价格表迁，按你自己的脏数据迁。挑三段音频：一段有口音、一段多人抢话、一段塞满专有名词。用现用方案和 MAI Transcribe 2.5 各跑一遍，只对比两个指标——专有名词的正确率、说话人归属的错位次数。前者决定你要不要雇人校对，后者决定会议纪要能不能直接发。这两个数字如果都改善，迁移划算；只要有一个没改善，省下的钱会被返工吃掉。</p>
+<p>还有个细节值得留意：官方推荐把它当语音 Agent 的「耳朵」用，配自家 MAI-Voice 组成语音进出的闭环，延迟比上代低一半。如果你的场景是实时对话而不是事后转写，这一项比词错率更值得测。</p>
+<p>最后是我的判断。这次发布最值钱的不是 4.5% 这个数字——那个数字半年后一定会被超过。最值钱的是一万词的关键词偏置：它把「转写」从通用能力变成了可以按行业定制的接口。通用精度的军备竞赛边际收益在递减，能塞进多少领域知识才是下一段竞争。对使用者来说，这意味着选型逻辑要改：别再问「谁最准」，要问「谁能吃下我这套黑话」。</p>
+<p class="end">出处与核验｜机构官方全称：Microsoft AI（微软人工智能，Microsoft Corporation 旗下）。canonical：https://microsoft.ai/ （MAI Transcribe 2.5 发布页）；技术细节 https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/mai-transcribe-2-5-1-on-multilingual-accuracy-and-speed-at-0-10-per-hour-of-audi/4578746 。许可名+版本：托管 API 服务，不开放权重；模型版本 MAI Transcribe 2.5，公开预览（public preview），经 Microsoft Foundry / Azure Speech、OpenRouter、Microsoft Labs、Vercel 提供。采集核验时间：2026-12-07（UTC+8，官方博文与模型页原文比对；中文转述稿的「一分钟六分钱」换算经本站重算后判定为误，正文已给出正确口径）。结论：语种数、关键词数、词错率、速度倍数、定价为微软官方口径；「一分钟约合一分二」为本站按 0.10 美元/小时与 7.2 汇率换算；「按脏数据做回归而非按价格表迁移」为本站分析。失效标记：公开预览阶段，转正式可用（GA）后定价、配额与基准分需复核。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

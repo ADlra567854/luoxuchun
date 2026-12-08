@@ -25,60 +25,58 @@
   /* ======================= 一、站点地图（唯一真源） ======================= */
   var MAP = {
     /* 品牌名只有一个写法：中文名 + 半角空格 + 英文标识。
-       历史上有过「白驹 ccowork」「白驹 ccowork」「白驹 ccowork」三种写法并存，
+       历史上有过「白驹」「白驹」「白驹」三种写法并存，
        现在统一到这里 —— 改这一处，导航、抽屉、页脚三处同步。见 BRAND.md §1。 */
     brand: { name: '白驹 ccowork', home: '/' },
 
-    /* 主导航：固定 5 项。增删域请在这里改，全站同步，不需要动任何页面。 */
+    /* 主导航：四大主干 + 自学路线 + 关于。
+       2026-11-26 老罗拍板 IA：四大主干 = 模型 · 工具 · 开源项目 · 每日前沿。
+       开源项目统一收口代码 + 漫剧 + 提示词作品，不再各自抢占一级入口。
+       游戏源码/漫剧/博客降为二级， teaching 类全并入「自学路线」。 */
     primary: [
-      { k: 'models', n: '模型图谱', ic: 'brain',         href: '/models/', d: '图谱 · 模型库 · 榜单 · 厂商 · 前沿流' },
-      { k: 'learn',  n: '学习路径', ic: 'graduation-cap', href: '/learn/',  d: '自学路线 · 教程 · 题库 · 提示词 · 学科×AI' },
-      { k: 'toolbox', n: '工具工坊', ic: 'wrench',         href: '/toolbox/', d: '开源仓库 · AI 建造馆 · 平台 · 工具库' },
-      { k: 'works',  n: '作品展厅', ic: 'layout-grid',    href: '/works/',  d: '开源项目 · 游戏源码 · 案例 · 漫剧' },
-      { k: 'about',  n: '关于本站', ic: 'info',           href: '/about/',  d: '生态库 · 场馆地图 · 更新日志' }
+      { k: 'models',  n: '模型',     ic: 'brain',          href: '/models/',  d: '模型库 · 图谱 · 榜单 · 厂商 · 追踪' },
+      { k: 'toolbox', n: '工具',     ic: 'wrench',         href: '/toolbox/', d: '工具库 · 工具上手 · 开源仓库 · 平台' },
+      { k: 'works',   n: '开源项目', ic: 'layout-grid',    href: '/works/',   d: '可运行代码 · 游戏 · 漫剧 · 案例' },
+      { k: 'feed',    n: '每日前沿', ic: 'flame',          href: '/feed/',    d: '每天实抓，带出处与配图' },
+      { k: 'learn',   n: '自学路线', ic: 'graduation-cap', href: '/learn/',   d: '从零到做出东西 · 场景化教程 · 教材' },
+      { k: 'about',   n: '关于',     ic: 'info',           href: '/about/',   d: '这个站是什么 · 更新日志 · 说明' }
     ],
 
     /* 分区条：每个域 3–8 项，只放本域的页。这是"副导航"，不再有第二个名字。 */
     sections: {
       models: [
+        { n: '模型库', href: '/models/library.html',      ic: 'database',   d: '具名模型可查，带核验态' },
         { n: '图谱',   href: '/models/atlas.html',        ic: 'grid-2x2',   d: '模型关系一张图看懂' },
-        { n: '模型库', href: '/models/library.html',      ic: 'database',   d: '241 个具名模型可查' },
         { n: '榜单',   href: '/models/leaderboards.html', ic: 'trophy',     d: '按能力排个高下' },
         { n: '厂商',   href: '/models/vendors.html',      ic: 'building-2', d: '谁做的、国内能不能用' },
-        { n: '追踪',   href: '/models/tracking.html',     ic: 'activity',   d: '新模型上线时间线' },
-        { n: '前沿流', href: '/feed/',                    ic: 'flame',      d: '每日实抓，带出处与配图' }
-      ],
-      learn: [
-        { n: '概览',     href: '/learn/',                  ic: 'school',      d: '学习路径首页，先定起点' },
-        { n: '自学路线', href: '/learn/study.html',        ic: 'route',       d: '零基础到能做出东西的完整路径' },
-        { n: '教程',     href: '/learn/tutorials/',        ic: 'book-open',   d: '43 章从零到能做出东西' },
-        { n: '题库',     href: '/learn/academy/quiz.html', ic: 'list-checks', d: '按知识点自测与练习' },
-        { n: '提示词库', href: '/learn/prompts.html',      ic: 'sparkles',    d: '可直接抄用的提示词，每天加' },
-        { n: '学科×AI',  href: '/learn/subjects.html',     ic: 'atom',        d: '物理 / 化学 / 数学 + AI，高中也能用' },
-        { n: '软件学院', href: '/learn/software.html',     ic: 'app-window',  d: '编程语言与工具怎么学' },
-        { n: '书单',     href: '/learn/books-list.html',   ic: 'book-marked', d: '55 本书按阶段分组，标了必读' },
-        { n: '阅读',     href: '/read/',                   ic: 'book-open',  d: '书稿 33 + 博文 55 + 开源书 3 本' }
+        { n: '追踪',   href: '/models/tracking.html',     ic: 'activity',   d: '新模型上线时间线' }
       ],
       toolbox: [
-        { n: '开源仓库', href: '/toolbox/repos.html',          ic: 'git-branch', d: '国内可直连优先，标维护状态' },
-        { n: 'AI 建造馆', href: '/toolbox/ai-build-hall.html',  ic: 'hammer',     d: '概念 → 工具 → 应用 → 园区' },
-        { n: '平台',     href: '/toolbox/platforms.html',      ic: 'layers',     d: '33 家去哪拿模型、去哪租卡' },
-        { n: '工具库',   href: '/toolbox/library.html',        ic: 'wrench',     d: '17 个 AI 工具，标官网与定价' }
+        { n: '工具库',     href: '/toolbox/library.html',        ic: 'wrench',     d: '工具怎么用，标官网与定价' },
+        { n: '工具上手',   href: '/toolbox/start.html',          ic: 'app-window', d: '逐个教你用 · 官方文档 · 下载直链' },
+        { n: '开源仓库',   href: '/toolbox/repos.html',          ic: 'git-branch', d: '可运行代码，国内可直连优先' },
+        { n: '平台',       href: '/toolbox/platforms.html',      ic: 'layers',     d: '去哪拿模型、去哪租卡' }
       ],
       works: [
-        { n: '项目',     href: '/works/projects.html', ic: 'folder-open', d: '开源作品与来源清单' },
-        { n: '游戏源码', href: '/works/games.html',    ic: 'gamepad-2',   d: '能直接跑的小游戏与源码' },
-        { n: '案例',     href: '/works/cases.html',    ic: 'briefcase',   d: '别人用 AI 做成了什么' },
-        { n: '漫剧',     href: '/works/manju.html',    ic: 'film',        d: 'AI 漫剧怎么做，案例与工具' },
-        { n: '博物馆',   href: '/works/museum.html',   ic: 'landmark',    d: 'AI 发展时间线 + 已失效做法' },
-        { n: '博客',     href: '/blog/',               ic: 'newspaper',   d: '带出处的长文与笔记' },
-        { n: '每日观察', href: '/feed/picks.html',      ic: 'sparkles',    d: '每天 3–5 条写透，其余全量可查' }
+        { n: '可运行代码', href: '/toolbox/repos.html', ic: 'code',        d: '168 个能跑的开源项目' },
+        { n: '游戏源码',   href: '/works/games.html',    ic: 'gamepad-2',   d: '能直接跑的小游戏与源码' },
+        { n: '漫剧',       href: '/works/manju.html',    ic: 'film',        d: 'AI 漫剧案例与制作' },
+        { n: '案例',       href: '/works/cases.html',    ic: 'briefcase',   d: '别人用 AI 做成了什么' }
+      ],
+      feed: [
+        { n: '今日精选', href: '/feed/picks.html', ic: 'sparkles',  d: '每天写透的少数几条' },
+        { n: '每日简报', href: '/feed/daily.html', ic: 'file-text', d: '当日实抓，带出处与配图' },
+        { n: '博客',     href: '/blog/',           ic: 'newspaper', d: '带出处的长文与笔记' }
+      ],
+      learn: [
+        { n: '起点',     href: '/learn/study.html',        ic: 'route',     d: '零基础到做出东西的完整路径' },
+        { n: '场景实战', href: '/learn/subjects.html',     ic: 'atom',      d: '办公/写作/编程/生活，场景化教程' },
+        { n: '教材',     href: '/learn/textbooks.html',    ic: 'book-open', d: '可直接阅读的教材与书稿' },
+        { n: '学习资料', href: '/learn/open-library.html', ic: 'library',   d: '开源资料 · 分阶段书单 · 提示词' }
       ],
       about: [
-        { n: '关于',     href: '/about/index.html',      ic: 'info',    d: '这个站是干什么的' },
-        { n: '生态库',   href: '/about/ecosystem.html',  ic: 'globe',   d: '189 家厂商与收录范围' },
-        { n: '场馆地图', href: '/about/map-guide.html',  ic: 'map-pin', d: '42 处 AI 场馆，22 座城市' },
-        { n: '更新日志', href: '/about/changelog.html',  ic: 'history', d: '每天改了什么，可查' }
+        { n: '关于',     href: '/about/index.html',     ic: 'info',    d: '这个站是干什么的' },
+        { n: '更新日志', href: '/about/changelog.html', ic: 'history', d: '每天改了什么，可查' }
       ]
     },
 
@@ -91,24 +89,21 @@
       claim: '每个结论都能点回原文',
       cols: [
         {
-          n: '站点',
+          n: '四大主干',
           items: [
-            { n: '模型图谱', href: '/models/' },
-            { n: '学习路径', href: '/learn/' },
-            { n: '工具工坊', href: '/toolbox/' },
-            { n: '作品展厅', href: '/works/' },
-            { n: '关于本站', href: '/about/' }
+            { n: '模型',     href: '/models/' },
+            { n: '工具',     href: '/toolbox/' },
+            { n: '开源项目', href: '/works/' },
+            { n: '每日前沿', href: '/feed/' }
           ]
         },
         {
           n: '资源',
           items: [
-            { n: '更新记录', href: '/about/changelog.html' },
-            { n: '常见问题', href: '/about/faq.html' },
-            { n: '生态库',   href: '/about/ecosystem.html' },
-            { n: '开源仓库', href: '/toolbox/repos.html' },
-            { n: '工具使用 · 31 款', href: '/learn/ai-coding-tools.html' },
-            { n: '场馆地图', href: '/about/map-guide.html' }
+            { n: '自学路线', href: '/learn/' },
+            { n: '教材', href: '/learn/textbooks.html' },
+            { n: '可运行代码', href: '/toolbox/repos.html' },
+            { n: '更新日志', href: '/about/changelog.html' }
           ]
         },
         {
@@ -123,7 +118,7 @@
       note: '内容持续更新，每条事实标注来源与核验日期。',
       /* 免责声明沿用旧页脚那两句，意思一字不改 —— 它说明的是数据流向与
          内容归属，属于用户有权知情的事，不能因为改版就丢掉。 */
-      disclaimer: '本站为个人学习与展示用途，AI 对话由站内服务端代理转发，密钥不下发到浏览器。' +
+      disclaimer: '本站为个人学习与展示用途，内容仅供交流参考。' +
                   '内容以站内实际收录为准，外部链接归原作者所有。'
     }
   };
@@ -176,10 +171,10 @@
     { p: '/website/ai-academy-',   k: 'learn' },
     { p: '/website/ai-academy/',   k: 'learn' },
     { p: '/website/ai-academy.',   k: 'learn' },  /* ai-academy.html 等派生页 */
-    { p: '/blog/',                 k: 'works' },
-    { p: '/book/',                 k: 'learn' },
+    { p: '/blog/',                 k: 'feed' },    /* 长文归每日前沿域 */
+    { p: '/book/',                 k: 'learn' },   /* 教材归自学路线域 */
     { p: '/novel/',                k: 'works' },   /* 小说分站 */
-    { p: '/feed/',                 k: 'models' },  /* 前沿流挂在模型域分区条 */
+    { p: '/feed/',                 k: 'feed' },    /* 每日前沿是四大主干之一，独立成域 */
     { p: '/lab/',                  k: 'toolbox' }, /* 仿真实验室 */
     { p: '/linguavista/',          k: 'learn' },   /* 环球语堂 · 语言学习分站 */
     { p: '/website/',              k: 'works' },   /* 历史分站 / 知识收纳站 */
@@ -193,7 +188,8 @@
     { re: /^\/(ai-academy|academy|tutorial|quiz|glossary|cert|course|learn|book|reader|chapter|ai-books|ai-edu|ai-jobs|ai-money|ai-war-room)/, k: 'learn' },
     { re: /^\/(ai-tools|toolbox|software|repo|devbase|prompt|compile|ai-build-hall|ai-client|assistant|chat|agent)/, k: 'toolbox' },
     { re: /^\/(model|atlas|leaderboard|vendor|rank|ai-ecosystem)/, k: 'models' },
-    { re: /^\/(works|project|case|blog|covers|cover|gallery|comic|video|ai-projects|biz|chronicle)/, k: 'works' },
+    { re: /^\/(feed|blog|chronicle|daily)/, k: 'feed' },
+    { re: /^\/(works|project|case|covers|cover|gallery|comic|video|ai-projects|biz)/, k: 'works' },
     { re: /^\/(about|brand|changelog|privacy|security|plan|improvement|guide|faq)/, k: 'about' }
   ];
   function detectDomain() {
@@ -320,17 +316,8 @@
     th.addEventListener('click', toggleTheme);
     act.appendChild(th);
 
-    /* 2026-11-12：「讨论 / 对话」不再占一个大按钮，收成和设置一样的小尖角。
-       点击直接唤起全站唯一悬浮助手，不跳第二个对话页、不新开第二套界面。 */
-    var cta = el('button', 'cta cta-tip', icon('message-circle') + '<span class="tx">开始对话</span>');
-    cta.type = 'button';
-    cta.setAttribute('aria-label', '打开助手对话');
-    cta.addEventListener('click', function () {
-      var fab = document.querySelector('.bja-fab');
-      if (fab) fab.click();
-      else location.href = '/agent.html';
-    });
-    act.appendChild(cta);
+    /* 2026-11-27：「开始对话 / 助手 / 工作台」按个人备案口径整体下线，
+       导航不再放对话 CTA，也不唤起悬浮助手。只留搜索与主题两个轻动作。 */
     row.appendChild(act);
 
     var burger = el('button', 'ccnav-burger');
@@ -408,11 +395,11 @@
     /* 按「要做什么」给一条快捷分类带，避开站内黑话。
        只指向已验证存在的页面，不放假入口。 */
     var TAGS = [
-      { n: '资讯',   href: '/feed/' },
-      { n: '教程',   href: '/learn/tutorials/' },
-      { n: '创作',   href: '/works/cases.html' },
-      { n: '本地部署', href: '/learn/deploy.html' },
-      { n: '副业赚钱', href: '/works/manju.html' }
+      { n: '每日前沿', href: '/feed/' },
+      { n: '工具上手', href: '/toolbox/start.html' },
+      { n: '可运行代码', href: '/toolbox/repos.html' },
+      { n: '教材',   href: '/learn/textbooks.html' },
+      { n: '案例',   href: '/works/cases.html' }
     ];
     var tagRow = el('div', 'cctags');
     tagRow.appendChild(el('span', 'cctag-lb', '按需要找'));
@@ -629,12 +616,24 @@
     }
 
     /* 分站老框架条（inject-siteframe.py 注入的 .ccbar，170 页）与全站导航
-       是两套全局导航：叠在一起就是两条顶栏、两套品牌写法（/ 白驹 ccowork）。
+       是两套全局导航：叠在一起就是两条顶栏、两套品牌写法（/ 白驹）。
        按 BRAND.md §6.1「导航全站唯一、页面不得自建导航」收编：
        统一导航已提供「品牌回首页 + 五域 + 分区条 + 面包屑」，老细栏让位。
        必须放在 hasLegacyNav() 之前，旧架构页也不会残留两套。 */
     var legacyBar = document.querySelector('.ccbar');
     if (legacyBar && legacyBar.parentNode) legacyBar.parentNode.removeChild(legacyBar);
+
+    /* 2026-11-26 老罗「同一类东西重复太多次」：页面自带的旧面包屑
+       （.tl-crumb / .breadcrumb / nav[aria-label=面包屑] 等）与下面 buildCrumb()
+       自动生成的 cccrumb 叠成两条，且旧的那条还写着过期域名口径（「作品」而非
+       「开源项目」）。统一导航既然提供面包屑，页面自带的就让位 —— 一处摘，
+       全站同步，不再逐页改。只摘非 cccrumb 的，避免误删本脚本刚建的容器。 */
+    var legacyCrumbs = document.querySelectorAll(
+      '.tl-crumb, .breadcrumb, nav.breadcrumb, nav[aria-label="面包屑"], .cc-crumb'
+    );
+    Array.prototype.forEach.call(legacyCrumbs, function (c) {
+      if (c && c.parentNode) c.parentNode.removeChild(c);
+    });
 
     /* 旧架构首页（/、/404）保留自己的 nav.top，但它的 .logo 容器里的
        .cc-mark 没有任何脚本填充，实际渲染成一个空白渐变方块。
@@ -697,7 +696,7 @@
       document.head.appendChild(s)
     }
     if (!loaded('module.js', function () { return document.getElementById('modSettings') })) {
-      load('/module.js?v=20261125a')
+      load('/module.js?v=20261207a')
     }
     if (!loaded('search.js', function () { return window.ccowSearchOpen })) {
       load('/search.js')

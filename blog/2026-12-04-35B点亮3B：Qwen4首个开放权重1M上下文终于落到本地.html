@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="12 月 4 日阿里开源 Qwen4-35B-A3B：Apache 2.0、总参数 35B、每 token 激活 3B、原生 1M 上下文、支持文本图像视频输入。三件事值得单独拎出来：MoE 激活比、长上下文怎么做到的、单卡能不能真跑。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35B 点亮 3B：Qwen4 首个开放权重，1M 上下文终于落到本地 · 白驹 ccowork</title>
+<meta name="description" content="12 月 4 日阿里开源 Qwen4-35B-A3B：Apache 2.0、总参数 35B、每 token 激活 3B、原生 1M 上下文、支持文本图像视频输入。三件事值得单独拎出来：MoE 激活比、长上下文怎么做到的、单卡能不能真跑。">
+<meta name="keywords" content="Qwen4,Qwen4-35B-A3B,通义千问,开放权重,MoE,1M上下文,Apache 2.0,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-04-35B点亮3B：Qwen4首个开放权重1M上下文终于落到本地.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"35B 点亮 3B：Qwen4 首个开放权重，1M 上下文终于落到本地","description":"Qwen4-35B-A3B 的看点不是跑分，是激活比、长上下文实现方式和单卡部署门槛这三件事。","url":"https://ccoworkbaiju.cn/blog/2026-12-04-35B点亮3B：Qwen4首个开放权重1M上下文终于落到本地.html","datePublished":"2026-12-04","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="12 月 4 日阿里开源 Qwen4-35B-A3B：Apache 2.0、总参数 35B、每 token 激活 3B、原生 1M 上下文、支持文本图像视频输入。三件事值得单独拎出来：MoE 激活比、长上下文怎么做到的、单卡能不能真跑。">
+<meta property="og:title" content="35B 点亮 3B：Qwen4 首个开放权重，1M 上下文终于落到本地 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-04-35B%E7%82%B9%E4%BA%AE3B%EF%BC%9AQwen4%E9%A6%96%E4%B8%AA%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D1M%E4%B8%8A%E4%B8%8B%E6%96%87%E7%BB%88%E4%BA%8E%E8%90%BD%E5%88%B0%E6%9C%AC%E5%9C%B0.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="35B 点亮 3B：Qwen4 首个开放权重，1M 上下文终于落到本地 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>35B 点亮 3B：Qwen4 首个开放权重，1M 上下文终于落到本地</h1>
+<p class="meta">2026-12-04 · 约 1400 字 · 事实来源：MarkTechPost 12 月 4 日报道、艾瑞网 12 月 4 日报道、IT之家 12 月 4 日报道、GitHub 与官方模型卡，未做本地实测</p>
+<article>
+<p>12 月 4 日上午，阿里千问把 Qwen4 系列的第一个开放权重放了出来：Qwen4-35B-A3B，Apache 2.0，总参数 350 亿，每个 token 只激活约 30 亿，原生 1M token 上下文，支持文本、图像、视频输入。这条新闻最容易被写成「又开源了一个模型」，但它真正改变的东西不是排名，是三件具体的工程事实。</p>
+<p>先把边界划清楚：以下参数来自 MarkTechPost、艾瑞网、IT之家三家在 12 月 4 日的报道，以及仓库与模型卡的公开描述。我没有下载权重跑过，所以任何关于「快不快、准不准」的结论，我只说报道里写了什么，不替它背书。</p>
+<p>第一件事，激活比。35B 的总参数里每次只点亮 3B，这不是新概念——MoE 本来就是这么工作的——但 3B 这个量级有具体含义：它意味着推理时的算力开销接近一个 3B 稠密模型，而表达能力来自那 350 亿参数的知识储备。报道里的对照是：它在 8 项图表基准上超过了稠密的 Qwen3.8-27B。换句话说，你付的是小模型的电费，拿到的是大模型的记忆量。这类架构真正的问题是专家路由的命中率——如果路由学不好，稀疏就是白白浪费参数，跑分撑不住。所以看这类模型，别只看总参数，看激活参数和它的实际评测是不是匹配。</p>
+<p>第二件事，1M 上下文怎么来的。艾瑞网的报道里有个容易被跳过的细节：模型卡单独列出了约 205 亿参数的逐层 N-gram Embedding 模块，以及约 20 亿参数的多 Token 预测模块，所以不能把这些附加模块和语言模型主体的 350 亿混为一谈。这个细节重要，因为它说明「35B」不是全部下载量——你实际要往显存里塞的东西比 35B 大。1M 上下文同理：能开不等于能跑得舒服，KV 缓存的显存占用随长度线性涨，真正的门槛在缓存管理策略，不在参数表。</p>
+<p>第三件事，单卡能不能跑。报道里说量化版本可以直接跑在单张消费级显卡上。这句话是对的，但「能跑」和「能用」之间隔着两件事：一是量化后的精度损失在你的任务上掉多少，二是 1M 上下文开着的时候显存还够不够。我建议的验证顺序是：先拿量化版跑你最短的那个真实任务，确认输出可用；再把上下文逐步拉到 32K、128K，看显存曲线和延迟曲线什么时候拐弯；最后才去试 1M。跳过前两步直接拉满，通常只会得到一个「太慢了」的结论，而这个结论没有信息量。</p>
+<p>生态这边，报道提到 Transformers、llama.cpp、vLLM、SGLang 等工具在首日提供支持。首日适配现在已经是国产开源模型的常规动作，它的实际价值是让你少踩版本坑，但适配不等于调优——同一个模型在不同引擎上的吞吐可以差一倍以上，选引擎这件事还是得自己测。</p>
+<p>我的判断是：这条新闻的分量不在「又一个开源模型」，而在「开放权重第一次正经吃下 1M 上下文」。过去长上下文是闭源旗舰的卖点，现在它出现在了可以下载的权重里。这会改变很多本地方案的设计前提——比如你不再必须把长文档切碎再检索，可以直接把整份材料塞进去问。但前提是你愿意为显存和延迟付账，而这笔账只有你自己跑一遍才知道数。</p>
+<p>最后提醒一句容易被忽略的：Apache 2.0 意味着可商用，但不意味着可以直接上线。你仍然要自己做许可合规、数据边界和输出质量的验收——许可只解决法律问题，不解决工程问题。</p>
+<p class="end">出处与核验｜机构官方全称：阿里巴巴通义千问（Qwen Team, Alibaba Group）。canonical：https://www.marktechpost.com/2026/12/04/alibaba-qwen4-35b-a3b-open-weight-moe-1m-context/ ；交叉源 https://news.iresearch.cn/content/202612/575745.shtml 、https://news.qq.com/rain/a/20261204A06XV800 。许可名+版本：Apache License 2.0（模型权重）。采集核验时间：2026-12-04 18:50（UTC+8，RSS 实抓 + 原文抓取核验）。结论：参数为三家报道一致的公开口径，未做本地实测；激活比与长上下文的工程判断为自有分析。失效标记：有效（当日抓取成功）。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

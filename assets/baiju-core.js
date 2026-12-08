@@ -31,7 +31,7 @@
   // 六类身份（与 data/role-map.json 一致，内置副本以免拖 110KB 进前端）
   var ROLES = [
     { id: 'teacher', name: '老师', icon: '🎓', sub: '明天上课就能用', go: 'website/ai-edu.html', goLabel: 'AI 进校园' },
-    { id: 'student', name: '学生', icon: '📚', sub: '作业、选题、搞明白', go: 'website/ai-academy.html', goLabel: 'AI 学院' },
+    { id: 'student', name: '学生', icon: '📚', sub: '作业、选题、搞明白', go: 'website/ai-academy.html', goLabel: '自学路线' },
     { id: 'developer', name: '开发者', icon: '💻', sub: '写代码、接模型、跑起来', go: 'website/ai-tools.html', goLabel: 'AI 工具真库' },
     { id: 'engineer', name: '技术人员', icon: '⚙️', sub: '设备、产线、现场落地', go: 'website/smart-manufacturing.html', goLabel: '智能制造' },
     { id: 'toolbox', name: '工具台', icon: '🧰', sub: '只想要能直接用的', go: 'website/role-entry.html?as=toolbox', goLabel: '工具清单' },
@@ -365,10 +365,10 @@
     teacher: [
       { href: '/website/ai-edu.html', label: 'AI 进校园', why: '先看清边界' },
       { href: '/website/prompts100.html', label: '提示词 100 条', why: '明天上课能直接用' },
-      { href: '/website/ai-academy.html', label: 'AI 学院', why: '系统学一遍' }
+      { href: '/website/ai-academy.html', label: '自学路线', why: '系统学一遍' }
     ],
     student: [
-      { href: '/website/ai-academy.html', label: 'AI 学院', why: '按路线走' },
+      { href: '/website/ai-academy.html', label: '自学路线', why: '按路线走' },
       { href: '/website/ai-academy-quiz.html', label: '题库', why: '学了就测' },
       { href: '/website/majors.html', label: '专业与选方向', why: '少走弯路' }
     ],

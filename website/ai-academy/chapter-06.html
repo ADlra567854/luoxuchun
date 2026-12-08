@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta name="keywords" content="框架开发实践  · AI 学院,AI 学院,白驹 ccowork,ccowork,AI 工具,智能体">
-<meta property="og:title" content="框架开发实践 · AI 学院 · 白驹 ccowork">
+<meta name="keywords" content="框架开发实践  · 自学路线,自学路线,白驹,ccowork,AI 工具,智能体">
+<meta property="og:title" content="框架开发实践 · 自学路线 · 白驹 ccowork">
 <meta name="description" content="在第四章中，我们通过编写原生代码，实现了 ReAct、Plan-and-Solve 和 Reflection 这几种智能体的核心工作流。这个过程让我们对智能体的内在执行逻辑有了理解。">
 <meta property="og:description" content="在第四章中，我们通过编写原生代码，实现了 ReAct、Plan-and-Solve 和 Reflection 这几种智能体的核心工作流。这个过程让我们对智能体的内在执行逻辑有了理解。">
 <meta charset="UTF-8">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>框架开发实践 · AI 学院 · 白驹 ccowork</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"框架开发实践 · AI 学院 · 白驹 ccowork","description":"在第四章中，我们通过编写原生代码，实现了 ReAct、Plan-and-Solve 和 Reflection 这几种智能体的核心工作流。这个过程让我们对智能体的内在执行逻辑有了理解。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
-<link rel="stylesheet" href="/theme-cloud.css?v=20261125a">
-<link rel="stylesheet" href="/site-redesign.css?v=20261125a">
+<title>框架开发实践 · 自学路线 · 白驹 ccowork</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"框架开发实践 · 自学路线 · 白驹","description":"在第四章中，我们通过编写原生代码，实现了 ReAct、Plan-and-Solve 和 Reflection 这几种智能体的核心工作流。这个过程让我们对智能体的内在执行逻辑有了理解。","inLanguage":"zh-CN","dateModified":"2026-10-27"}</script>
+<link rel="stylesheet" href="/theme-cloud.css?v=20261207a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261207a">
 <link rel="canonical" href="https://ccoworkbaiju.cn/website/ai-academy/chapter-06.html">
 <meta property="og:image" content="/assets/img/og-cover.png">
 <meta property="og:url" content="https://ccoworkbaiju.cn/ai-academy/chapter-06.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="框架开发实践 · AI 学院 · 白驹 ccowork">
+<meta name="twitter:title" content="框架开发实践 · 自学路线 · 白驹 ccowork">
 <meta name="twitter:description" content="在第四章中，我们通过编写原生代码，实现了 ReAct、Plan-and-Solve 和 Reflection 这几种智能体的核心工作流。这个过程让我们对智能体的内在执行逻辑有了理解。">
 <meta name="twitter:image" content="/assets/img/og-cover.png">
 <link rel="stylesheet" href="/design-norms.css?v=20261029a">
 <link rel="stylesheet" href="/site-page.css?v=20261029a">
-<link rel="stylesheet" href="/site-nav.css?v=20261125a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
 <link rel="stylesheet" href="/float-dock.css">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 </head>
@@ -29,7 +29,7 @@
 <article>
 <h1>框架开发实践</h1>
 <div class="blog-open">
-  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 ccowork · AI 学院 第6章</div>
+  <div class="blog-badge"><i class="cc-mark" aria-hidden="true"></i>白驹 · 自学路线 第6章</div>
   <div class="blog-meta"><span><i class="cc-ic" data-ic="calendar" aria-hidden="true"></i>2026-10-27</span><span><i class="cc-ic" data-ic="timer" aria-hidden="true"></i>107 分钟</span><span class="blog-tag">教程</span></div>
   <div class="blog-divider"></div>
 </div>
@@ -66,7 +66,7 @@
 </ul>
 <p>在接下来的小节中，我们将对这四个框架，分别通过一个完整的实战案例，来深入体验框架驱动的开发模式。<strong>请注意</strong>，所有演示的项目源文件会放在<code>code</code>文件夹下，正文内只讲解原理部分。</p>
 <h2 id="ch06-62-框架一AutoGen">6.2 框架一：AutoGen</h2>
-<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-06.png" alt="框架开发实践 · AI 学院 · 白驹 ccowork · 6.2 框架一：AutoGen" loading="lazy"></figure>
+<figure class="cc-body-img"><img src="../../assets/body/bb-chapter-06.png" alt="框架开发实践 · 自学路线 · 白驹 · 6.2 框架一：AutoGen" loading="lazy"></figure>
 <p>正如前文所述，AutoGen 的设计哲学根植于"以对话驱动协作"。它巧妙地将复杂的任务解决流程，映射为不同角色的智能体之间的一系列自动化对话。基于这一核心理念，AutoGen 框架持续演进。我们将以 <code>0.7.4</code> 版本为例，因为它是本文写作时选定的示例版本，代表了一次重要的架构重构，从类继承设计转向了更灵活的组合式架构。为了深入理解并应用这一框架，我们首先需要讲解其最核心的构成要素与底层的对话交互机制。</p>
 <h3 id="ch06-621-AutoGen-的核心机制">6.2.1 AutoGen 的核心机制</h3>
 <p><code>0.7.4</code> 版本的发布是 AutoGen 发展的一个重要节点，它标志着框架在底层设计上的一次根本性革新。这次更新并非简单的功能叠加，而是对整体架构的重新思考，旨在提升框架的模块化、并发性能和开发者体验。</p>
@@ -1115,14 +1115,14 @@ def create_search_assistant():
   </p>
 </div>
 </article>
-<script src="/ccowork.js?v=20261125a"></script>
-<script src="/module.js?v=20261125a"></script>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
 <script>
 function ccoworkTheme(){var cur=document.body.getAttribute('data-theme')||'cloud';var next=cur==='cloud'?'deep':'cloud';document.body.setAttribute('data-theme',next);try{localStorage.setItem('ccowork.theme',next)}catch(e){}var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(next==='deep')?'1':'';}
 document.addEventListener('DOMContentLoaded',function(){var t=document.body.getAttribute('data-theme')||'cloud';var b=document.getElementById('ccoworkThemeBtn');if(b)b.dataset.deep=(t==='deep')?'1':'';});
 </script>
-<script src="/site-nav.js?v=20261125a" defer></script>
+<script src="/site-nav.js?v=20261207a" defer></script>
   <script src="/baiju-assistant.js" defer></script>
-<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹 ccowork</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹 ccowork　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
+<footer class="ccfoot-s"><div class="in"><div class="col"><div class="brand">白驹</div><p>把散落的 AI 工具装进一个大脑：模型 · 学习 · 工具 · 作品 · 关于，五个域持续更新。</p></div><div class="col"><h4>继续读</h4><a href="/learn/">学习首页</a><a href="/learn/tutorials/">教程</a><a href="/learn/books/">书稿</a><a href="/blog/">博客</a></div><div class="col"><h4>查模型</h4><a href="/models/">模型域</a><a href="/models/library.html">模型库</a><a href="/models/leaderboards.html">榜单</a><a href="/models/vendors.html">厂商</a></div><div class="col"><h4>本站</h4><a href="/about/">关于</a><a href="/feed/">前沿流</a><a href="/toolbox/">工具库</a><a href="/">首页</a></div></div><div class="bot">© 2026 白驹　内容以站内实际收录为准，外部链接归原作者所有。</div></footer>
 </body>
 </html>

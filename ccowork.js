@@ -74,6 +74,17 @@
           '{display:none !important}'
         ;(document.head || root).appendChild(st2)
       }
+      /* 2026-11-27 老罗定：个人备案下 AI 对话/助手/工作台类一律不发布，
+         悬浮助手球在所有环境（含本地预览）无条件隐藏，不再依赖 data-ai/data-gate 判定。
+         真源文件保留可恢复，这里只做展示层彻底下线。 */
+      var stOff = document.createElement('style')
+      stOff.setAttribute('data-baiju-ai', 'off-forever')
+      stOff.textContent =
+        '.bja-fab,.bja-panel,.bja-root,.bja-dock,.bja-fab-wrap,' +
+        'button.cta-tip,.ai-entry,[data-ai-entry],[data-gate-hide],' +
+        '#setBtn,#setPanel,#compile,.ob-open[data-role="ask"]' +
+        '{display:none !important}'
+      ;(document.head || root).appendChild(stOff)
     } catch (e) {}
   })()
 
@@ -90,11 +101,11 @@
   try {
     var scr = document.currentScript || (function () { var s = document.getElementsByTagName('script'); return s[s.length - 1] })()
     /* ★ base 必须剥掉查询串再取目录。
-       旧写法 src.replace(/[^/]*$/, '') 遇到 '/ccowork.js?v=20261125a' 会算出 '/?v=21'，
+       旧写法 src.replace(/[^/]*$/, '') 遇到 '/ccowork.js?v=20261207a' 会算出 '/?v=21'，
        导致后续所有 base+'xxx' 拼出 '/?v=21/xxx' 而 404。
        这次挂图标系统时实测暴露，按标准 URL 解析重写。 */
     var base = (function () {
-      /* src 可能是 '/ccowork.js?v=20261125a'（要剥掉查询串），也可能拿不到
+      /* src 可能是 '/ccowork.js?v=20261207a'（要剥掉查询串），也可能拿不到
          （异步注入时 currentScript 为空、回退到的 elem 无 src）。
          拿不到时一律按根目录算：ccowork.js 是根级文件，旧写法算出 ''
          会让子目录页面去请求 /website/theme-cloud.css 之类，全是 404。 */
@@ -110,7 +121,7 @@
        site-redesign.css / siteframe.css。手机端无法强刷，换指纹强制取新资源。 */
     /* 2026-11-10 晚：全站统一层（brand-one.css / brand-one.js）——
        唯一助手、一套设置、正式品牌标识。换指纹让手机端也取到新资源。 */
-    var V = '20261125a'   /* 2026-11-24 页脚公示 ICP 备案号 赣ICP备2026031925号；两侧指纹必须同步 */
+    var V = '20261207a'   /* 2026-12-07 全量更新：首页数字对齐真值(204/75/938)、sitemap 剔除隐藏层/退役/虚拟死链(689条全可达)；指纹三处同步 */
     var q = function (f) { return base + f + '?v=' + V }
 
     /* 朋友门锁：状态层脚本尽早注入（CSS 由它自注入，避免重复 link）。
@@ -142,11 +153,7 @@
     link2.rel = 'stylesheet'
     link2.href = q('site-redesign.css')
     document.head.appendChild(link2)
-    // 工业美学层（工程图纸 × 精密仪表 · 全站追加）
-    var link3 = document.createElement('link')
-    link3.rel = 'stylesheet'
-    link3.href = q('site-industrial.css')
-    document.head.appendChild(link3)
+    // P03：site-industrial.css 花哨工业层已停用（黑白终端系统取代）
     // 全站内核：角色导入 / 登录体系 / 评论与提醒 / 版心骨架
     try {
       var link4 = document.createElement('link')
@@ -159,37 +166,30 @@
       document.head.appendChild(s4)
     } catch (e) {}
 
-    /* 星云视觉皮肤层：放在最后加载，优先级最高。
-       只做覆盖、不改上面那几个文件，出问题删掉这两行即可回到原样。 */
+    /* ====================================================================
+       P03 黑白终端档案系统（2026-12-01 推倒重来，老罗定稿）
+       --------------------------------------------------------------------
+       摒弃：蓝紫渐变 / 毛玻璃 / 星云皮肤 / 3D 特效 / 大圆角 / 手动主题切换。
+       启用：纯黑白灰 + 等宽字体 + 网格线 + 直角 + 档案编号，主题纯跟随系统。
+       这两个文件必须最后加载（覆盖上面所有旧视觉层）。
+       出问题：删除本段即可回到改版前。
+       ==================================================================== */
     try {
-      var link5 = document.createElement('link')
-      link5.rel = 'stylesheet'
-      link5.href = q('nebula-skin.css')
-      document.head.appendChild(link5)
-      // 动效层：粒子背景 / 光标光晕 / 滚动视差 / 卡片微倾斜 / 点击音效
-      var s5 = document.createElement('script')
-      s5.src = q('nebula-fx.js')
-      s5.async = true
-      document.head.appendChild(s5)
+      var linkTA = document.createElement('link')
+      linkTA.rel = 'stylesheet'
+      linkTA.href = q('terminal-archive.css')
+      document.head.appendChild(linkTA)
+      var sTA = document.createElement('script')
+      sTA.src = q('terminal-archive.js')
+      sTA.async = false
+      document.head.appendChild(sTA)
 
-      /* 3D 交互层：景深卡片 / 指针视差高光 / 弹簧回弹 / 3D 弹窗 / 触屏手势。
-         自带设备分级与帧率守卫，低端设备自动降档。 */
-      var link6 = document.createElement('link')
-      link6.rel = 'stylesheet'
-      link6.href = q('nebula-3d.css')
-      document.head.appendChild(link6)
-      var s6 = document.createElement('script')
-      s6.src = q('nebula-3d.js')
-      s6.async = true
-      document.head.appendChild(s6)
-
-      /* 统一规范层：必须最后加载。它把 theme-cloud / site-redesign / nebula-skin
-         三套不一致的圆角与阴影收敛成一套，并统一胶囊与图标钮规格。
-         放在这里是为了让它排在所有视觉层之后，后续调尺度只改这一个文件。 */
-      var link7 = document.createElement('link')
-      link7.rel = 'stylesheet'
-      link7.href = q('design-norms.css')
-      document.head.appendChild(link7)
+      /* 官网门面层（2026-12-01 P05）：首页 / 联系页 / 关于页共用的简约组件层。
+         放在终端层之后，只作用 .sp-root 作用域，不污染板块页。 */
+      var linkSP = document.createElement('link')
+      linkSP.rel = 'stylesheet'
+      linkSP.href = q('site-pages.css')
+      document.head.appendChild(linkSP)
 
       /* 内容时效与出处层：读 /data/content-cite.json，按路径给书稿/教程/博文
          自动挂「核验至 YYYY-MM-DD · 出处 N 条」徽章与底部参考来源区。
@@ -260,18 +260,13 @@
     }
   } catch (e) {}
   try {
-    if (!document.body.getAttribute('data-theme')) {
-      var savedTheme = ''
-      try { savedTheme = localStorage.getItem('ccowork.theme') || '' } catch (e) {}
-      /* 品牌细节兼容：首次访问没有本地偏好时跟随系统 prefers-color-scheme。
-         否则系统深色用户会先看到浅色 LOGO / 浅色面板，再被脚本切走（闪白），
-         在脚本未执行或加载失败时更是永久停留在错误的浅色版标识。 */
-      var sysTheme = 'cloud'
-      try {
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) sysTheme = 'deep'
-      } catch (e) {}
-      document.body.setAttribute('data-theme', savedTheme || sysTheme)
-    }
+    /* P03：主题纯跟随系统，不再读取任何手动偏好（老罗 2026-12-01 定稿）。
+       早期设置避免系统深色用户闪白。运行时跟随由 terminal-archive.js 接管。 */
+    var sysTheme = 'cloud'
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) sysTheme = 'deep'
+    } catch (e) {}
+    document.body.setAttribute('data-theme', sysTheme)
   } catch (e) {}
 
   // 每页底部注入「今日鼓励语」（每日轮换 · 全站每页可见）
@@ -344,7 +339,7 @@
               '<a href="/models/">模型</a>' +
               '<a href="/learn/">学习</a>' +
               '<a href="/toolbox/">工具</a>' +
-              '<a href="/works/projects.html">作品</a>' +
+              '<a href="/toolbox/repos.html">作品</a>' +
             '</div>' +
             '<div class="foot-col"><b>站点</b>' +
               '<a href="/about/index.html">关于</a>' +
@@ -356,7 +351,7 @@
           '<div class="foot-bar">' +
             '<span>© 2026 白驹 ccowork</span>' +
             '<span>MIT License · 内容取自站内实际数据</span>' +
-            '<span class="foot-legal">本站为个人学习与展示用途，AI 对话由站内服务端代理转发，密钥不下发到浏览器。 · ICP备案号：赣ICP备2026031925号</span>' +
+            '<span class="foot-legal">本站为个人学习与展示用途，内容仅供交流参考。 · ICP备案号：赣ICP备2026031925号</span>' +
           '</div>' +
         '</footer>';
       var oldFoot = document.querySelector('footer');
@@ -378,62 +373,139 @@
     }catch(e){}
   })();
 
-  /* ---------- ICP 备案号全站兜底公示（2026-11-24 立） ----------
-     赣ICP备2026031925号 已下证，属于法定公示信息，必须每个公开页可见。
-     上面的 siteFooter 检测到页面自带 footer（footer.ccfoot / .site-footer 等）会直接 return，
-     不再注入品牌页脚 —— 实测首页 /models/ /about/changelog.html 等 500+ 页因此看不到备案号。
-     这里独立兜底：只要整页文本里还没有这个号，就往该页最后一个 footer 末尾补一条 .foot-legal。
-     幂等：先查 body 文本，已存在即跳过；load 后再补一次，兼容 JS 后渲染的页脚。 */
-  (function ensureICP(){
+  /* ---------- 全站页底「法务 + 技术反馈」统一条（2026-11-27 重构） ----------
+     老罗定：①备案号每个公开页都要明显显示；②技术反馈（两个仓库 + 两个二维码）
+     统一放页面最下面，全站都有，不要只在几个首页的概览卡里藏着。
+     旧实现两个 bug：
+       a) ensureICP 只要页面任何地方已有备案号就整个 return，导致 repos/feed 等
+          页有备案号却没反馈条；models/guide.html 无 footer 直接漏。
+       b) 技术反馈挂在 pageBrief 卡里，而 pageBrief 只在 5 个主域首页注入，子页全无。
+     新实现：一个独立模块，运行时 fetch /data/page-brief.json 读 feedback 配置，
+     在 body 末尾挂唯一一条 #bj-legal-feedback（含备案号 + 仓库 + 二维码）。
+     - 备案号：静态先写进 HTML，不等 fetch；fetch 后补反馈链接。
+     - 幂等：按 id 判重，与页面自带 footer 无关，无 footer 也能挂。
+     - iframe 内不挂（工作台内嵌页会重影）；BLOCKED 页本就不加载本脚本。
+     - 两处 fetch 都失败时至少保留备案号（法定信息绝不缺）。 */
+  (function legalFeedback(){
     var ICP = '赣ICP备2026031925号'
-    /* 2026-11-25 加强（老罗："备案号一点都不明显"）：
-       原来是 12px + opacity .72 的灰小字，几乎看不见。
-       现在改成独立法务条 + 蓝色胶囊徽章（带边框、加粗、可点进工信部查询），
-       并给深浅两套主题各自的配色，保证任何页面都能一眼看到。 */
-    function run(){
+    var ID = 'bj-legal-feedback'
+    var esc = function(s){
+      return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+        return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]
+      })
+    }
+    function style(){
+      if (document.getElementById('bj-legal-fb-style')) return
+      var st = document.createElement('style')
+      st.id = 'bj-legal-fb-style'
+      st.textContent = [
+        '#' + ID + '{max-width:1120px;margin:24px auto 8px;padding:16px 20px 18px;box-sizing:border-box;',
+        'border-top:1px solid rgba(120,150,200,.28);text-align:center;font-size:13px;line-height:1.9}',
+        '#' + ID + ' .bj-lf-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}',
+        '#' + ID + ' .bj-icp{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;',
+        'background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.40);color:#2f5fd0!important;',
+        'font-weight:800;font-size:13.5px;text-decoration:none!important;letter-spacing:.2px;transition:.18s;white-space:nowrap}',
+        '#' + ID + ' .bj-icp:hover{background:rgba(79,140,255,.22);transform:translateY(-1px)}',
+        '#' + ID + ' .bj-icp::before{content:"🛡";font-size:13px;line-height:1}',
+        '#' + ID + ' .bj-lf-fb{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(120,150,200,.28)}',
+        '#' + ID + ' .bj-lf-fb b{font-weight:700;opacity:.8;margin-right:6px}',
+        '#' + ID + ' .bj-lf-fb a{color:#2f5fd0;text-decoration:none;padding:3px 9px;border-radius:8px;',
+        'background:rgba(79,140,255,.07);font-size:12.5px}',
+        '#' + ID + ' .bj-lf-fb a:hover{background:rgba(79,140,255,.15)}',
+        '#' + ID + ' .bj-qr{display:inline-flex;flex-direction:column;align-items:center;gap:5px;',
+        'padding:9px;border-radius:14px;border:1px solid rgba(120,150,200,.24);background:rgba(79,140,255,.04);',
+        'text-decoration:none;transition:.18s;width:112px;margin:6px 5px 0;vertical-align:top}',
+        '#' + ID + ' .bj-qr:hover{transform:translateY(-2px);border-color:rgba(79,140,255,.42)}',
+        '#' + ID + ' .bj-qr img{width:92px;height:92px;object-fit:cover;object-position:center 30%;',
+        'border-radius:8px;display:block;background:#fff}',
+        '#' + ID + ' .bj-qr b{font-size:12.5px;color:#2f5fd0;font-weight:700;margin:0}',
+        '#' + ID + ' .bj-qr i{font-style:normal;font-size:11.5px;opacity:.72;line-height:1.4}',
+        '[data-theme="deep"] #' + ID + '{border-top-color:rgba(120,160,255,.30)}',
+        '[data-theme="deep"] #' + ID + ' .bj-icp{background:rgba(56,225,255,.12);border-color:rgba(56,225,255,.42);color:#7fe4ff!important}',
+        '[data-theme="deep"] #' + ID + ' .bj-lf-fb a{color:#9dc4ff;background:rgba(56,225,255,.08)}',
+        '[data-theme="deep"] #' + ID + ' .bj-qr{border-color:rgba(56,225,255,.22);background:rgba(56,225,255,.06)}',
+        '[data-theme="deep"] #' + ID + ' .bj-qr b{color:#9dc4ff}',
+        '@media(max-width:640px){#' + ID + '{padding:14px 12px;font-size:12.5px}',
+        '#' + ID + ' .bj-qr{width:100px}}'
+      ].join('')
+      document.head.appendChild(st)
+    }
+    function host(){
+      var el = document.getElementById(ID)
+      if (el) return el
+      el = document.createElement('div')
+      el.id = ID
+      el.className = 'foot-legal'
+      ;(document.body || document.documentElement).appendChild(el)
+      return el
+    }
+    /* 备案号：法定信息，先静态落一条，绝不依赖网络 */
+    function ensureLegal(){
+      style()
+      var el = host()
+      if (el.querySelector('.bj-lf-legal')) return
+      var legal = document.createElement('div')
+      legal.className = 'bj-lf-legal'
+      legal.innerHTML =
+        '<span>本站为个人学习与展示用途，内容仅供交流参考。</span>' +
+        '<a class="bj-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" title="点击到工信部政务服务平台查询该备案号">' + ICP + '</a>'
+      el.appendChild(legal)
+    }
+    /* 技术反馈：两个仓库 + QQ群/微博两个二维码，数据来自 page-brief.json */
+    function ensureFeedback(d){
+      var fb = d && d.feedback
+      if (!fb) return
+      style()
+      var el = host()
+      if (el.querySelector('.bj-lf-fb')) return
+      var items = []
+      if (fb.email) items.push('<a href="mailto:' + esc(fb.email) + '">✉ 邮箱</a>')
+      if (fb.cnb) items.push('<a href="' + esc(fb.cnb) + '" target="_blank" rel="noopener">CNB 仓库</a>')
+      if (fb.github) items.push('<a href="' + esc(fb.github) + '" target="_blank" rel="noopener">GitHub 仓库</a>')
+      var qrs = []
+      ;[['QQ 群', fb.qqGroup], ['微博', fb.weibo]].forEach(function(pair){
+        var v = pair[1]
+        if (!v || !v.qr) return
+        qrs.push(
+          '<a class="bj-qr" href="' + esc(v.qr) + '" target="_blank" rel="noopener" title="' + esc(v.tip || '扫码') + '">' +
+            '<img src="' + esc(v.qr) + '" alt="' + esc(pair[0]) + ' · ' + esc(v.name || '') + '" loading="lazy">' +
+            '<b>' + esc(pair[0]) + '</b><i>' + esc(v.name || '') + '</i>' +
+          '</a>'
+        )
+      })
+      if (!items.length && !qrs.length) return
+      var wrap = document.createElement('div')
+      wrap.className = 'bj-lf-fb'
+      wrap.innerHTML = '<b>技术反馈</b>' + items.join('') + (qrs.length ? '<div>' + qrs.join('') + '</div>' : '')
+      el.appendChild(wrap)
+    }
+    /* 2026-12-01 修正（老罗反馈「技术反馈放下面不要放上面」）：
+       本脚本在 <head> 同步执行，此时 document.body 可能尚未解析完（首页/模型页尤其明显），
+       host() 首次 appendChild 会把反馈条挂在「当时」的 body 末尾，后续 footer 又解析到它后面，
+       结果反馈条卡在页面中部（实测首页 DOM 索引 14/37、footer 在 31）。
+       修法：DOM 完全就绪后把反馈条重新 appendChild 到 body 末尾——已存在节点会被移动到最后，
+       保证每个页面它都排在 footer 之后（页面最下面）。同时保留法定备案信息不依赖网络。 */
+    function pinToBottom(){
+      var el = document.getElementById(ID)
+      if (el && el.parentNode === document.body && document.body.lastElementChild !== el) {
+        document.body.appendChild(el)   // 移动节点到末尾，不重建、不丢内容
+      }
+    }
+    function boot(){
+      if (window.self !== window.top) return   // iframe 内不挂
+      ensureLegal()
       try{
-        if (!document.body) return
-        if (document.body.innerText.indexOf(ICP) !== -1) return
-        var foots = document.getElementsByTagName('footer')
-        var host = foots.length ? foots[foots.length - 1] : null
-        if (!host){
-          host = document.createElement('footer')
-          host.className = 'site-footer foot-fallback'
-          document.body.appendChild(host)
-        }
-        if (!document.getElementById('bj-icp-style')) {
-          var st = document.createElement('style')
-          st.id = 'bj-icp-style'
-          st.textContent = [
-            '.bj-legal-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;',
-            'margin:16px 0 0;padding:14px 12px 4px;border-top:1px solid rgba(120,150,200,.28);',
-            'font-size:13px;line-height:1.9;text-align:center}',
-            '.bj-legal-bar .bj-legal-txt{opacity:.8;max-width:640px}',
-            '.bj-icp{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;',
-            'background:rgba(79,140,255,.12);border:1px solid rgba(79,140,255,.40);color:#2f5fd0!important;',
-            'font-weight:800;font-size:13.5px;text-decoration:none!important;letter-spacing:.2px;',
-            'transition:.18s;white-space:nowrap}',
-            '.bj-icp:hover{background:rgba(79,140,255,.22);transform:translateY(-1px)}',
-            '.bj-icp::before{content:"🛡";font-size:13px;line-height:1}',
-            '[data-theme="deep"] .bj-legal-bar{border-top-color:rgba(120,160,255,.30)}',
-            '[data-theme="deep"] .bj-icp{background:rgba(56,225,255,.12);border-color:rgba(56,225,255,.42);color:#7fe4ff!important}',
-            '[data-theme="deep"] .bj-icp:hover{background:rgba(56,225,255,.22)}',
-            '@media(max-width:640px){.bj-legal-bar{flex-direction:column;gap:8px;font-size:12.5px;padding:12px 10px 4px}',
-            '.bj-legal-bar .bj-legal-txt{font-size:12px}.bj-icp{font-size:13px;padding:6px 12px}}'
-          ].join('')
-          document.head.appendChild(st)
-        }
-        var bar = document.createElement('div')
-        bar.className = 'bj-legal-bar foot-legal'
-        bar.innerHTML =
-          '<span class="bj-legal-txt">本站为个人学习与展示用途，AI 对话由站内服务端代理转发，密钥不下发到浏览器。</span>' +
-          '<a class="bj-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" title="点击到工信部政务服务平台查询该备案号">' + ICP + '</a>'
-        host.appendChild(bar)
+        fetch(base + 'data/page-brief.json', { cache: 'no-cache' })
+          .then(function(r){ return r.ok ? r.json() : null })
+          .then(function(d){ if (d) ensureFeedback(d); pinToBottom() })
+          .catch(function(){})
       }catch(e){}
     }
-    run()
+    boot()
     if (document.readyState !== 'complete') {
-      window.addEventListener('load', run, { once: true })
+      window.addEventListener('load', function(){ ensureLegal(); pinToBottom() }, { once: true })
+    } else {
+      pinToBottom()
     }
   })();
 
@@ -522,7 +594,7 @@
           var pick = function(key, idx){ var s = (b[key] && b[key].stats) || []; return s[idx] || null }
           var MAP = [
             ['explore', pick('models', 0), '/models/', '去模型库'],
-            ['works', pick('works', 0), '/works/projects.html', '去作品库'],
+            ['works', pick('works', 0), '/toolbox/repos.html', '去作品库'],
             ['news', pick('feed', 1) || pick('feed', 0), '/feed/', '去前沿流'],
             ['hot', pick('blog', 0), '/blog/', '去博客'],
             ['content', pick('learn', 0), '/learn/', '去学习域'],
@@ -569,41 +641,16 @@
         var lk = (b.links || []).map(function(l){
           return '<a href="' + esc(l.href) + '">' + esc(l.title) + ' →</a>'
         }).join('')
-        var fb = d.feedback || {}
-        var fbItems = []
-        if (fb.email) fbItems.push('<a href="mailto:' + esc(fb.email) + '">✉ 邮箱 ' + esc(fb.email) + '</a>')
-        if (fb.cnb) fbItems.push('<a href="' + esc(fb.cnb) + '" target="_blank" rel="noopener">CNB 仓库</a>')
-        if (fb.github) fbItems.push('<a href="' + esc(fb.github) + '" target="_blank" rel="noopener">GitHub</a>')
-        // QQ 群 / 微博：支持 { name, qr, tip } 对象，点击二维码看大图；没配就整块不渲染
-        var qrItems = []
-        ;[['QQ 群', fb.qqGroup], ['微博', fb.weibo]].forEach(function(pair){
-          var label = pair[0], v = pair[1]
-          if (!v) return
-          if (typeof v === 'string') {
-            if (/^https?:/.test(v)) qrItems.push('<a href="' + esc(v) + '" target="_blank" rel="noopener">' + label + '</a>')
-            return
-          }
-          if (!v.qr) return
-          qrItems.push(
-            '<a class="bj-qr" href="' + esc(v.qr) + '" target="_blank" rel="noopener" title="' + esc(v.tip || '扫码') + '">' +
-              '<img src="' + esc(v.qr) + '" alt="' + esc(label) + ' · ' + esc(v.name || '') + '" loading="lazy">' +
-              '<b>' + esc(label) + '</b><i>' + esc(v.name || '') + '</i>' +
-            '</a>'
-          )
-        })
-        var fbHtml = ''
-        if (fbItems.length || qrItems.length) {
-          fbHtml = '<div class="bj-brief-fb"><b>技术反馈</b>' + fbItems.join('') + '</div>'
-          if (qrItems.length) fbHtml += '<div class="bj-brief-qr">' + qrItems.join('') + '</div>'
-        }
+        /* 2026-11-27：技术反馈（仓库+二维码+备案号）已统一由全站页底
+           #bj-legal-feedback 提供，这里不再重复渲染，避免一处内容两处出现。
+           本卡只保留「本页概览」本体（统计 + 直达链接）。 */
         mount(
           '<div class="bj-brief-in">' +
-            '<span class="bj-brief-badge">白驹 ccowork · ' + esc(b.title) + '</span>' +
+            '<span class="bj-brief-badge">白驹 ccowork · 全局大脑 · ' + esc(b.title) + '</span>' +
             '<h2 class="bj-brief-title">本页概览</h2>' +
             '<p class="bj-brief-lead">' + esc(b.lead) + '</p>' +
             (st ? '<div class="bj-brief-stats">' + st + '</div>' : '') +
             (lk ? '<div class="bj-brief-links">' + lk + '</div>' : '') +
-            fbHtml +
           '</div>'
         )
       }
@@ -666,8 +713,8 @@
                       ['AI 漫剧怎么做','/works/manju.html'],
                       ['读带出处的长文','/blog/']] },
         about:   { t:'还想了解',
-                   l:[['这个站收录了什么','/about/ecosystem.html'],
-                      ['附近有哪些 AI 场馆','/about/map-guide.html'],
+                   l:[['这个站怎么运作','/about/'],
+                      ['联系与下载','/contact/'],
                       ['最近改了什么','/about/changelog.html'],
                       ['回到学习起点','/learn/study.html']] }
       }
@@ -989,7 +1036,7 @@
   C.panel.innerHTML =
     '<button id="ccowork-close" type="button"><i class="cc-ic" data-ic="x" aria-hidden="true"></i></button>' +
     '<h3><i class="cc-mark" aria-hidden="true"></i> ccowork</h3>' +
-    '<div class="sub">AI 全能工作台 · 面板内直接对话 · 生文生图都有<br>AI 对话由站内服务端代理转发 · 密钥不下发到浏览器</div>' +
+    '<div class="sub">AI 全能工作台 · 面板内直接对话 · 生文生图都有<br>本站为个人学习与展示用途</div>' +
     '<div id="ccowork-chat">' +
       '<div id="ccowork-session-bar">' +
         '<div id="ccowork-session-title"><b>新会话</b></div>' +

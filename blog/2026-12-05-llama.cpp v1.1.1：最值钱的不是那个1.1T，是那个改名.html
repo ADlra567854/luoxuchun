@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="12 月 4 日 llama.cpp 发 v1.1.1：一次点版本塞进五个模型家族，含 Amazon Ergo 1.1T MoE 与 MXFP4 转换；真正的工程变化是 batch API 改名与 llama-server 的后台 shell 任务。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llama.cpp v1.1.1：最值钱的不是 1.1T，是那个改名 · 白驹 ccowork</title>
+<meta name="description" content="12 月 4 日 llama.cpp 发 v1.1.1：一次点版本塞进五个模型家族，含 Amazon Ergo 1.1T MoE 与 MXFP4 转换；真正的工程变化是 batch API 改名与 llama-server 的后台 shell 任务。">
+<meta name="keywords" content="llama.cpp,ggml,Qwen4-35B-A3B,Amazon Ergo,1.1T MoE,MiniCPM5,batch API,llama-server,MCP,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-05-llama.cpp v1.1.1：最值钱的不是那个1.1T，是那个改名.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"llama.cpp v1.1.1：最值钱的不是 1.1T，是那个改名","description":"v1.1.1 一次塞进五个模型家族，但下游会痛的是 batch API 的破坏性改名，以及 llama-server 往 agent runtime 走的那一步。","url":"https://ccoworkbaiju.cn/blog/2026-12-05-llama.cpp v1.1.1：最值钱的不是那个1.1T，是那个改名.html","datePublished":"2026-12-05","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="12 月 4 日 llama.cpp 发 v1.1.1：一次点版本塞进五个模型家族，含 Amazon Ergo 1.1T MoE 与 MXFP4 转换；真正的工程变化是 batch API 改名与 llama-server 的后台 shell 任务。">
+<meta property="og:title" content="llama.cpp v1.1.1：最值钱的不是 1.1T，是那个改名 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-05-llama.cpp%20v1.1.1%EF%BC%9A%E6%9C%80%E5%80%BC%E9%92%B1%E7%9A%84%E4%B8%8D%E6%98%AF%E9%82%A3%E4%B8%AA1.1T%EF%BC%8C%E6%98%AF%E9%82%A3%E4%B8%AA%E6%94%B9%E5%90%8D.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="llama.cpp v1.1.1：最值钱的不是 1.1T，是那个改名 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>llama.cpp v1.1.1：最值钱的不是 1.1T，是那个改名</h1>
+<p class="meta">2026-12-05 · 约 1400 字 · 事实来源：GitHub ggml-org/llama.cpp release v1.1.1（tag 1579b02，12 月 4 日发布）、release notes 原文，未做本地实测</p>
+<article>
+<p>llama.cpp 在 12 月 4 日发了 v1.1.1，tag 是 1579b02。这类点版本通常没人转，但这次的 release notes 值得读一遍——它一个版本塞进了五个模型家族，还顺手把一个下游天天链接的头文件给改了名。</p>
+<p>先看模型那块。Qwen4-35B-A3B 的 chat template、词表和 parser 挂在了 Qwen4-Exp 图上；Amazon-FMR/Ergo，一个 1.1 万亿参数的 MoE，带 MXFP4 转换；clef-omni，Cloudflare 的决策模型，跑在 Qwen3-Omni-MoE 骨架上；Apertus v1.5 的 8B 与 70B 文本支持，含缩减后的输出词表；MiniCPM5 MoE，带 gated GQA、前置稠密 FFN 层与 routed/shared 专家。另有 Inkling-2-Mini 的 DFlash2 草稿头。</p>
+<p>1.1T 这个数字最容易上头条，但它其实是最不该先看的。release notes 只说了两件事：这是 1.1T 的 MoE，带 MXFP4 转换。激活参数多少、上下文多长、什么硬件能跑到可用速度，一个字没写。而这三样才是你决定要不要试的全部依据。一条 changelog 能告诉你的，是权重被设计成可以压到大约 4 bit，以及转换管线认得这套结构——仅此而已。</p>
+<p>真正会让人痛的是 API 改动。llama-ext.h 里，llama_batch_ext_set_decision_order() 改名成 llama_batch_ext_set_pool_span_type()，同时新增 llama_batch_ext_set_pool_span()、llama_get_embeddings_pool_span()、llama_batch_ext_set_attn_scope()，原来的 decision order 与 group batch 字段直接删掉，换成 pool span 与 attention scope。这是破坏性变更，下游所有链这个头的项目都要跟着改。</p>
+<p>为什么值得单拎出来说：改名本身是信号。把「决策顺序」换成「池跨度」和「注意力作用域」，说明维护者在把「多个请求怎么共享注意力状态」这件事正式建模。这件事直接决定一个进程能稳稳服务几路并发对话，而过去它是靠约定和隐式行为维持的。如果你在自建推理服务，这条比多支持一个模型重要得多。</p>
+<p>第二条主线在 server 端。llama-server 的内置 shell 工具这次拿到了后台任务能力，配 X-Conversation-Id 请求头和 /tools/tasks 路由，正在跑的 shell 命令可以挪到后台、读输出、再停掉，Llama Chat 那边配了对应的任务列表和停止按钮。同一个版本里，GET /tools 开始暴露 mcp_server 名字，Anthropic 的 /v1/messages 响应加上了 timings。</p>
+<p>把这四条摆一起看，方向很清楚：llama-server 在变成一个 agent 运行时，不只是一个模型端点。后台 shell 执行、按会话追踪任务、暴露 MCP 服务器、说 Anthropic 的消息格式——每一件都在往「让 agent 框架直接跟它对话」上靠。</p>
+<p>另外还有几处小的兼容改动容易漏：server 接受 repetition_penalty 作为 repeat_penalty 的别名，audio 作为 files 的别名。看着是顺手做的，实际是给不同客户端的方言擦屁股。</p>
+<p>修的东西也列得实在：共享 SWA 单元在掩码后被所有序列复用、KV 缓存轮转的节点预算、温度 0 时的 checkpoint 重放、多源 CORS。还有 ggml 升到 v1.2.0。CORS 那条对自建网页端的人尤其相关——之前多来源配置出错，症状是浏览器里能连上但请求被挡，很难往推理层想。</p>
+<p>我的判断：这个版本的分量不在「又支持了几个模型」，而在 llama.cpp 开始认真承担「服务」的责任。模型适配是跟进速度问题，谁都能跟；batch API 的语义和 server 的会话管理才是基建，一旦定了，下游几年的写法就跟着定。</p>
+<p>给两类人的具体建议。如果你只是本地跑模型，直接升，注意模型名和量化格式有没有变。如果你在别人的代码上链接 llama-ext.h，先别升，把 set_decision_order 与 group batch 字段的调用点全部找出来，评估完再动——这类破坏性改名不会给你兼容层。至于 1.1T，等有人把激活参数和实际吞吐跑出来再说，现在讨论它能不能跑，属于讨论一个没有数据的问题。</p>
+<p class="end">出处与核验｜机构官方全称：ggml-org（llama.cpp 项目维护组织，上游仓库 ggml-org/llama.cpp）。canonical：https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1 。许可名+版本：MIT License（llama.cpp 仓库），本次发布 tag v1.1.1 / commit 1579b02。采集核验时间：2026-12-05（UTC+8，GitHub release 页原文抓取）。结论：模型家族、API 改名、server 改动与修复项均为 release notes 原文；「server 正在变成 agent runtime」与升级建议为本站分析。失效标记：有效（当前最新稳定版本）。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

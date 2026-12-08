@@ -527,7 +527,7 @@
           + '</div>'
           + '<div class="cta-links">'
           + '<a href="/blog/index.html"><i class="cc-ic" data-ic="library-big" aria-hidden="true"></i> 更多深度长文</a>'
-          + '<a href="/learn/tutorials/index.html"><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true"></i> AI 学院 30 章</a>'
+          + '<a href="/learn/tutorials/index.html"><i class="cc-ic" data-ic="graduation-cap" aria-hidden="true"></i> 自学路线 30 章</a>'
           + '<a href="/"><i class="cc-ic" data-ic="house" aria-hidden="true"></i> ← 回总站</a>'
           + '</div>'
           + '<div class="cta-tip" id="ctaTip"></div>'

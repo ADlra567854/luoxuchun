@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="12 月 4 日 Mistral 发布 Crashtral：1.5B 参数的碰撞仿真基础模型，训练用了 55049 次整车仿真、约 1200 万 CPU 核时；新车型微调只需几十次仿真而非上千次。权重要到 1 月才开放。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一次假车祸 9 秒算完：Mistral 把碰撞仿真做成了基础模型 · 白驹 ccowork</title>
+<meta name="description" content="12 月 4 日 Mistral 发布 Crashtral：1.5B 参数的碰撞仿真基础模型，训练用了 55049 次整车仿真、约 1200 万 CPU 核时；新车型微调只需几十次仿真而非上千次。权重要到 1 月才开放。">
+<meta name="keywords" content="Crashtral,Mistral AI,Armadillo,碰撞仿真,CAE,OpenRadioss,基础模型,物理仿真,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-05-一次假车祸9秒算完：Mistral把碰撞仿真做成基础模型.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一次假车祸 9 秒算完：Mistral 把碰撞仿真做成了基础模型","description":"Crashtral 的看点是数据效率而不是跑分：55049 次仿真喂出来的 1.5B 模型，让新车型微调从上千次仿真降到几十次。","url":"https://ccoworkbaiju.cn/blog/2026-12-05-一次假车祸9秒算完：Mistral把碰撞仿真做成基础模型.html","datePublished":"2026-12-05","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="12 月 4 日 Mistral 发布 Crashtral：1.5B 参数的碰撞仿真基础模型，训练用了 55049 次整车仿真、约 1200 万 CPU 核时；新车型微调只需几十次仿真而非上千次。权重要到 1 月才开放。">
+<meta property="og:title" content="一次假车祸 9 秒算完：Mistral 把碰撞仿真做成了基础模型 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-05-%E4%B8%80%E6%AC%A1%E5%81%87%E8%BD%A6%E7%A5%B89%E7%A7%92%E7%AE%97%E5%AE%8C%EF%BC%9AMistral%E6%8A%8A%E7%A2%B0%E6%92%9E%E4%BB%BF%E7%9C%9F%E5%81%9A%E6%88%90%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一次假车祸 9 秒算完：Mistral 把碰撞仿真做成了基础模型 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>一次假车祸 9 秒算完：Mistral 把碰撞仿真做成了基础模型</h1>
+<p class="meta">2026-12-05 · 约 1450 字 · 事实来源：MarkTechPost 12 月 4 日报道、Mistral 官方发布页、论文 arXiv:2612.04257，未做本地实测</p>
+<article>
+<p>一次整车正面碰撞仿真，传统求解器要跑到次日早上。Mistral 12 月 4 日放出的 Crashtral 给的说法是：20M 节点的网格，单帧 9 秒，一张 H200。整场 200 毫秒的碰撞拆成 40 帧，六分钟出完。</p>
+<p>先把容易误读的地方说清楚。这个模型叫 Crashtral，官方名 Mistral Crash Dynamics，是 Mistral 第一个物理基础模型，和 Timestral、Clipstral 同属 Forged 系列。它有 S、M、L 三个尺寸，29M、358M、1.5B 参数，被讨论最多的是 1.5B 那个。权重现在没放，官方说 1 月进 Hugging Face，所以下面每一个数字都来自论文和发布页，我没有跑过。</p>
+<p>它解决的问题很具体：给一个整车的有限元网格、零件与连接关系、撞击速度和一个查询时刻，输出每个可变形壳单元的节点位移，以及 von Mises 应力和塑性应变。一次前向就给出任意时刻的碰撞状态，不需要一步步往下推。这一点比参数重要——自回归式的时序模型误差会累积，而它把整段过程当成一个映射学。</p>
+<p>架构叫 Armadillo，思路是照抄有限元的层级。零件沿着网格测地线切成小块，每块不超过 128 个单元，大约 100 万个单元变成 1 万个 token。点焊、螺栓、接头、胶这些连接件单独变成 token，和块互相做注意力。解码器从粗到细：先给每个零件一个刚体运动，再给每块刚体加二次修正，最后落到节点残差。训练显存随网格规模线性涨，所以 4 张 H200 能顶 60M 节点。</p>
+<p>真正的成本在数据。训练语料是 55049 次整车仿真，覆盖 CCSA 与 NHTSA 的 10 款公开车型，预训练实际用了其中 39824 次、8 款车。生成这些数据花了约 1200 万 CPU 核时，求解器是开源的 OpenRadioss。所有算例都是同一个工况：56.3 km/h 的全正面刚性墙撞击。这句话得记住，它是一个很窄的入口。</p>
+<p>精度上，128 组留出仿真里，乘员载荷准则（OLC）平均绝对误差 0.56 g，R² 0.96；峰值减速度 2.1 g，R² 0.97；速度变化量 0.35 km/h；防火墙最大侵入 5.2 mm，R² 0.98。单车型对比里，L 尺寸的位移误差 7.11 mm，最强基线 SMART 是 8.48 mm，低 15% 到 17%。</p>
+<p>但这些都不是我最想让你看的数字。真正决定这东西能不能用的，是下面两组：</p>
+<p>第一组，泛化。拿一款训练时没见过的皮卡做零样本预测，位移误差 106.2 mm；用 100 次仿真微调后，降到 16.9 mm。差了六倍多。这说明「基础模型」的定位不是替代求解器，是替代「从零训练」这个起点。它把冷启动的问题从「需要一千次仿真」压到「需要一百次」。</p>
+<p>第二组，数据效率倍数。在 11.6M 节点的大网格上，相对误差做到 3% 只需要 10 次仿真，从头训练要约 180 次，至少 18 倍。换到未见过的车型上，Pickup 3 做到 4% 误差需要 44 次，Small 2 需要 21 次，从头训练分别是约 1200 次和 140 次，也就是 27 倍和 6.8 倍。这些倍数会随车型和网格密度大幅波动，原文也是分车型给的，没有统一口径。</p>
+<p>还有个反直觉的结论：预训练车型越多，迁移越好。用 3 款车预训练的版本，排名低于用 8 款车的 Crashtral。对做这件事的团队来说，这句话的分量比架构细节重——数据广度本身就是模型能力的一部分，而且这部分没法靠调参补。</p>
+<p>把它和同行放在一起看会更清楚。CrashSolver / CarCrashNet 用了 825 次全车仿真、3 款车；Luminary 的 SHIFT-Crash 约 5000 次、1 款车；PhysicsNeMo 系的代理模型是 150 次 LS-DYNA、白车身单一结构。Crashtral 的 55049 次、10 款车是这里面规模最大的，也因此它是唯一把「跨车型迁移」当成主结论来报的。</p>
+<p>我的判断是：这条新闻值得记的地方不在 9 秒，而在那 1200 万 CPU 核时。它把 CAE 的门槛从「你有没有求解器许可」改成了「你有没有一个能等 1200 万核时的预算」。对整车厂，这笔钱本来就花；对 Tier 1 供应商和高校课题组，这是新的分水岭。反过来说，如果你一年只跑几十次碰撞，微调带来的 6.8 倍省不下来多少，直接买算力更划算。</p>
+<p>最后提两个刻意没被强调的边界。一是工况：论文口径只有 56.3 km/h 全正面刚性墙，偏置碰撞、侧碰、柱碰都没在公开材料里给结果，别默认它通用。二是权重：1 月开放是承诺，不是既成事实，许可证也没公布。现在能做的只有读论文、对着自己的网格判断值不值得排期。</p>
+<p class="end">出处与核验｜机构官方全称：Mistral AI（Mistral AI SAS）。canonical：https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/ ；原始发布 https://mistral.ai/news/mistral-crash-dynamics/ ；论文 https://arxiv.org/abs/2612.04257 。许可名+版本：权重许可未公布，官方称 1 月开放于 Hugging Face。采集核验时间：2026-12-05（UTC+8，RSS 实抓 + 原文与论文摘要比对）。结论：参数、仿真次数、误差指标为 MarkTechPost 与论文公开口径；「基础模型是微调起点而非替代求解器」与工况边界为本站分析。失效标记：权重未发布，属预发布状态，1 月开放后需复核。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

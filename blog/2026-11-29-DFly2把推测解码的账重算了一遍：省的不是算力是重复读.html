@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="腾讯混元 AI 基础设施团队在 AngelSpec 项目下开放 DFly2 的模型权重、训练代码与技术报告。草稿模型直接复用目标模型的 KV 缓存与稀疏位置，长上下文吞吐的数字要连并发一起看。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFly2 把推测解码的账重算了一遍：省的不是算力是重复读 · 白驹 ccowork</title>
+<meta name="description" content="腾讯混元 AI 基础设施团队在 AngelSpec 项目下开放 DFly2 的模型权重、训练代码与技术报告。草稿模型直接复用目标模型的 KV 缓存与稀疏位置，长上下文吞吐的数字要连并发一起看。">
+<meta name="keywords" content="DFly2,AngelSpec,推测解码,KV缓存,长上下文,腾讯混元,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-11-29-DFly2把推测解码的账重算了一遍：省的不是算力是重复读.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261207a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"DFly2 把推测解码的账重算了一遍：省的不是算力是重复读","description":"DFly2 复用目标模型 KV 缓存与稀疏位置，长上下文吞吐数字需连并发一起看。","url":"https://ccoworkbaiju.cn/blog/2026-11-29-DFly2把推测解码的账重算了一遍：省的不是算力是重复读.html","datePublished":"2026-11-29","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="腾讯混元 AI 基础设施团队在 AngelSpec 项目下开放 DFly2 的模型权重、训练代码与技术报告。草稿模型直接复用目标模型的 KV 缓存与稀疏位置，长上下文吞吐的数字要连并发一起看。">
+<meta property="og:title" content="DFly2 把推测解码的账重算了一遍：省的不是算力是重复读 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-11-29-DFly2%E6%8A%8A%E6%8E%A8%E6%B5%8B%E8%A7%A3%E7%A0%81%E7%9A%84%E8%B4%A6%E9%87%8D%E7%AE%97%E4%BA%86%E4%B8%80%E9%81%8D%EF%BC%9A%E7%9C%81%E7%9A%84%E4%B8%8D%E6%98%AF%E7%AE%97%E5%8A%9B%E6%98%AF%E9%87%8D%E5%A4%8D%E8%AF%BB.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DFly2 把推测解码的账重算了一遍：省的不是算力是重复读 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>DFly2 把推测解码的账重算了一遍</h1>
+<p class="meta">2026-11-29 · 约 1500 字 · 事实来源：腾讯新闻 11 月 29 日硬科技早报转述，未独立复测</p>
+<article>
+<p>11 月 29 日的硬科技早报里，腾讯混元 AI 基础设施团队把 AngelSpec 项目的 DFly2 整套放了出来：模型权重、训练代码、技术报告。同一篇报道给出的数字是，在 DeepSeek-V4.1-Flash 的 64K 长上下文测试中，长上下文任务吞吐增加 62%，智能体任务吞吐增加 81%。这两个数我盯了很久。因为它们不是靠换更大的卡换来的。</p>
+<p>推测解码说白了，是让小模型先猜几个词，大模型一次验完。猜对了就省掉几次串行的逐词生成。猜错了退回来重算。老方案有个隐藏开销：草稿模型要自己维护一份 KV 缓存。上下文越长，这份缓存越占显存，也越要重新算一遍该读哪些位置。长任务里，省下的生成次数可能被这份重复劳动吃回去。账不能只记一边。</p>
+<p>DFly2 改的就是这一处。草稿模型直接复用目标模型已经算好的 KV 缓存，连稀疏注意力挑出来的上下文位置也一起复用。它不再单独养一份随长度增长的缓存。腾讯同时给了 Hy4 flash、DeepSeek-4.1 Flash、GLM-5.3-Flash 的 MoE 草稿模型。这说明复用是按目标模型的稀疏结构对齐做的，不是挂个通用外挂就能用。第三方品牌在这里保留原称，本文只做解读，不托管任何权重或安装包。</p>
+<p>为什么偏偏在 64K 上下文上收益明显？因为串行解码的瓶颈会随上下文长度往上走。上下文一长，每一步要读的历史就多。数据搬运和显存带宽开始跟算术计算抢资源。智能体任务更典型：一轮里模型要连续调很多次，每次都带着越来越长的历史。所以 81% 落在智能体任务上，比 62% 落在通用长上下文上更合理。这不是模型变聪明了，是重复读变少了。</p>
+<p>同一篇早报里还有个可对照的口径。英伟达披露 Nemotron 3.5 Parse 的 DFlash2，在单张 H200、BF16、同样 2078 页文档的条件下，单并发吞吐提高 7.62 倍，512 并发时只提高 1.52 倍，约每秒 20.44 页。并发一上来，收益就从 7.62 掉到 1.52。这个衰减比绝对倍数更有信息量：推测解码吃的是空闲的串行时间，不是凭空多出来的算力。把并发数藏起来只报 7.62 倍，等于没报测试条件。</p>
+<p>这几个数字都来自发布方自述和媒体转述。我没有本机复测条件，也不该把 62%、81%、7.62 倍直接写进选型结论。测试条件差一点，结果就能差一大截：上下文长度、并发数、批处理策略、草稿模型与目标模型的对齐程度，每一项都会动结果。今天能确认的只有事实层面——DFly2 的权重、训练代码和技术报告已由腾讯混元 AI 基础设施团队在 AngelSpec 项目下开放，草稿模型覆盖三款 Flash 模型。数字先记着，别急着当结论。</p>
+<p>许可这一栏我暂时留白。早报只写了「完整开放模型权重、训练代码和技术报告」，没写清是 Apache-2.0、MIT 还是自定义许可。按本站的规矩，许可名和版本没核到就不填。也不把「开源」两个字自动翻译成可商用。采集与核验时间是 2026 年 11 月 29 日 16 时 45 分，北京时间。来源是腾讯新闻 11 月 29 日硬科技早报转述，原文链接放在文末，链接状态标为有效、未失效。等官方仓库把 LICENSE 挂出来，这一栏再补。留白比猜一个名字诚实。</p>
+<p>所以我的判断是：这轮值得学的不是「又出了一个更快的解码器」，而是把「已经算过的东西别再算一遍」当成一条独立的优化路线。你自己的长上下文服务也照这个思路查一遍：有没有两份 KV 缓存，有没有重复的位置选择，有没有每轮都重读的历史。先量出重复读占了多少时间，再决定要不要上推测解码。别只看发布方给的倍数，把并发数一起记下来，才算真的对过账。</p>
+<p class="end">出处与核验｜机构官方全称：腾讯混元 AI 基础设施团队（AngelSpec 项目）。canonical：https://news.qq.com/rain/a/20261129A05IE700 。许可名+版本：未披露，待官方仓库 LICENSE 补齐，不代为推定。采集核验时间：2026-11-29 16:45（UTC+8）。结论：复用目标模型 KV 缓存与稀疏注意力位置是 DFly2 的核心改动；62%、81%、7.62 倍、1.52 倍、20.44 页/秒均为发布方自述与媒体转述，未独立复测。失效标记：有效（链接可达，待复测）。本文为自有解读，第三方品牌保留原称，本站不托管第三方权重、安装包，也不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261207a"></script>
+<script src="/module.js?v=20261207a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

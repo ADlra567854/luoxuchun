@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="MiniMax 12 月 7 日晚间开源 MFlashKV（MIT）：解码侧 KV Cache 下沉到远端 NVMe SSD，M4 实测每输出 token 耗时与全显存持平，容量单价降 99.4%，已适配昇腾 950DT。这篇拆清楚 99.4% 到底降的是什么、不降什么。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把 KV Cache 搬进 SSD：MiniMax MFlashKV 那句 99.4% 该怎么读 · 白驹 ccowork</title>
+<meta name="description" content="MiniMax 12 月 7 日晚间开源 MFlashKV（MIT）：解码侧 KV Cache 下沉到远端 NVMe SSD，M4 实测每输出 token 耗时与全显存持平，容量单价降 99.4%，已适配昇腾 950DT。这篇拆清楚 99.4% 到底降的是什么、不降什么。">
+<meta name="keywords" content="MFlashKV,MiniMax,KV Cache,SSD,PD 分离,稀疏注意力,昇腾 950DT,长上下文推理,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-08-把KV Cache搬进SSD：99.4%这个降幅该怎么读.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261211a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把 KV Cache 搬进 SSD：MiniMax MFlashKV 那句 99.4% 该怎么读","description":"99.4% 是容量单价降幅，不是每 token 成本降幅。MFlashKV 真正动的是长上下文推理的扩容维度。","url":"https://ccoworkbaiju.cn/blog/2026-12-08-把KV Cache搬进SSD：99.4%这个降幅该怎么读.html","datePublished":"2026-12-08","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="MiniMax 12 月 7 日晚间开源 MFlashKV（MIT）：解码侧 KV Cache 下沉到远端 NVMe SSD，M4 实测每输出 token 耗时与全显存持平，容量单价降 99.4%，已适配昇腾 950DT。这篇拆清楚 99.4% 到底降的是什么、不降什么。">
+<meta property="og:title" content="把 KV Cache 搬进 SSD：MiniMax MFlashKV 那句 99.4% 该怎么读 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-08-%E6%8A%8AKV%20Cache%E6%90%AC%E8%BF%9BSSD%EF%BC%9A99.4%25%E8%BF%99%E4%B8%AA%E9%99%8D%E5%B9%85%E8%AF%A5%E6%80%8E%E4%B9%88%E8%AF%BB.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="把 KV Cache 搬进 SSD：MiniMax MFlashKV 那句 99.4% 该怎么读 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>把 KV Cache 搬进 SSD：MiniMax MFlashKV 那句 99.4% 该怎么读</h1>
+<p class="meta">2026-12-08 · 约 1600 字 · 事实来源：MiniMax 官方发布稿（2026-12-07 晚间）、财联社/腾讯新闻 2026-12-08 报道、MFlashKV 论文（仓库 docs 下 PDF），未做本地实测</p>
+<article>
+<p>显存不够的时候，第一反应是买卡。MiniMax 给的答案是买硬盘。</p>
+<p>12 月 7 日晚间，MiniMax 把 MFlashKV 开源了，MIT 许可，仓库在 github.com/MiniMax-AI/MFlashKV，论文 PDF 一并放在仓库 docs 下。官方说法是：这是 MiniMax M4 依赖的高性能加速基础组件，让加速器能直接发起对远端 NVMe SSD 中 KVBlock 的异步读写。</p>
+<p>先把它解决的那个问题说清楚。</p>
+<p>大模型推理时，KV Cache 缓存注意力计算里的 Key 和 Value，避免每一步重算。上下文越长、并发越多、层数越深，这份缓存就越大。传统做法是全放 HBM，图的是低时延。麻烦在于 HBM 容量有限、单价高，而且和算力芯片绑死——对智算中心来说，它既是性能保障，也是采购成本和供应链风险的主要来源。</p>
+<p>稀疏注意力改变了这件事的性质。它让 KV 有了冷热之分：高频访问的热块留在显存，低频的冷块就有机会下沉。MFlashKV 抓的是这个结构性的口子，而且它不是简单地「把 HBM 换成 SSD」——如果是那样，时延早就崩了。</p>
+<p>它的工程关键在两个字：预取。</p>
+<p>在 PD 分离（预填充与解码拆开）的架构下，解码侧可以独立扩 KV 容量。MFlashKV 利用 MSA2 提前两层选出的 KV 块，在模型继续计算的同时，由加速器从 SSD 池里批量把数据取回来。取和算重叠，时延才藏得住。官方的说法是，在 M4 的实验里，SSD 方案和全显存方案的每输出 token 耗时已经做到一致；配图里给的中位数是 14.2 ms，复现条件是 768 并发会话。</p>
+<p>还有一条容易被忽略但很关键：它已经适配华为昇腾 950DT，开源实现支持昇腾 AIV 通过 UDMA 直接发起本机 NVMe SSD 的批量读写。这句话的技术含量在于「直接」——数据通路绕开了 CPU 和常规内核栈，加速器自己把 IO 发出去。国产算力卡加国产 SSD 能在系统级上协同，是这次发布里比跑分更实的部分。</p>
+<p>现在说那个 99.4%。</p>
+<p>官方口径是「全国产 SSD 的方案可以降低约 99.4% 的成本」，括号里注明「单价以 2026 年 11 月均价计算」。配图给的容量单价是三档：HBM 约 220 美元/GB，DRAM 约 10 到 34 美元/GB，SSD 约 1.25 美元/GB。1 减去 1.25 除以 220，正好是 99.43%。</p>
+<p>所以这个数字降的是<strong>容量单价</strong>：同样一块钱，HBM 买 1 GB，SSD 买 176 GB。它降的不是每 token 成本，也不是推理总成本。这两者之间隔着预取命中率、SSD 带宽、并发形态、以及运维复杂度。把 99.4% 当成「推理成本打零点六折」写进汇报，是要出事的。</p>
+<p>换个说法更准：它改变的是「你能装下多少 KV」这件事的价格，而「装下多少 KV」决定你能做多长的上下文、多高的并发。</p>
+<p>那谁该认真看这个仓库？</p>
+<p>第一类是自建长上下文推理的团队。几十轮工具调用的 Agent、要反复回看长文档的 RAG、多轮不改主干的客服会话，这些场景的瓶颈常常不是算力不够，是 KV 装不下、只能限并发或砍上下文。对他们来说，扩容维度从「加卡」变成「加卡加分层存储」，这是结构性的。</p>
+<p>第二类是做智算中心容量规划的。资源模型里多了一维存储，采购结构会变。</p>
+<p>不该动的是谁？只调 API 的人。你感受不到这一层，最多在未来某天看到长上下文价格往下走一档。</p>
+<p>边界也必须讲清楚，三条。</p>
+<p>一是预取猜错的代价。MSA2 提前两层挑块，挑对了是重叠，挑错了就是一次慢等待。官方报的「耗时一致」是在 M4 加特定并发下测的；换模型、换上下文分布、换 SSD 型号，命中率会变。这套东西的收益高度依赖「KV 访问有明显冷热」这个前提，如果你的负载访问模式很均匀，SSD 反而变成拖累。</p>
+<p>二是写放大和寿命。KV 是高频写入的数据，量产环境里 SSD 的 DWPD 会变成一个新的运维指标。论文里如果没给磨损数据，上生产前得自己压。</p>
+<p>三是它不适用于短上下文、小 batch。KV 本来就装得下显存的时候，绕一圈去 SSD 纯属自找麻烦。</p>
+<p>还有一条前置条件容易漏：这套东西的收益建立在 PD 分离之上。预填充和解码拆成不同节点部署，解码侧才有资格单独扩 KV 容量。如果你的服务是单机单进程、两段混着跑，MFlashKV 的架构假设就对不上，硬接进去只会多一层 IO 而没有收益。</p>
+<p>最后是我的判断。这次发布值得记的不是那个百分比——介质价差是物理事实，迟早有人去做。值得记的是 MiniMax 把「模型架构和存储基础设施协同设计」当成一条正经路线摆上台面，而且开源了实现、适配了国产硬件。过去两年大家在架构上卷稀疏、卷 MoE，在硬件上卷 HBM 采购，很少有人认真问一句：KV 一定要住在显存里吗。这个问题一旦被问出来，答案会往哪边走，就不太受某一家的控制了。</p>
+<p>给一个可执行的下一步：如果你在跑自建推理，别急着换存储层。先量一件事——你那套负载的 KV 复用率是多少，长尾请求的上下文长度分布是什么形状。这两个数出来，你自己就知道该不该看 MFlashKV 的代码。</p>
+<p class="end">出处与核验｜机构官方全称：MiniMax（上海稀宇科技有限公司，MiniMax-AI）。canonical：https://github.com/MiniMax-AI/MFlashKV （开源仓库，含 docs/MFlashKV-MiniMax.pdf 论文）；发布稿经财联社 2026-12-08 报道转述（news.qq.com/rain/a/20261208A04TXF00）。许可名+版本：MIT，仓库 MiniMax-AI/MFlashKV，发布日 2026-12-07（UTC+8 晚间），GitHub API 实测 2026-12-08 星数 1809、主语言 C++。采集核验时间：2026-12-08 12:40（UTC+8；发布稿与仓库元数据双向比对，99.4% 由 1-1.25/220 复算一致）。结论：「每输出 token 中位耗时 14.2 ms」「768 并发会话」「容量单价 220 / 10-34 / 1.25 美元每 GB」「降幅 99.4%」「适配昇腾 950DT 经 UDMA 直发 NVMe」均为 MiniMax 官方口径；「99.4% 是容量单价降幅而非每 token 成本降幅」为本站据其括号注与配图推算，「预取命中率决定收益」为本站分析。失效标记：开源首日，星数与适配清单会变；正式版性能数字与 SSD 磨损数据尚未公开，待论文补全后复核。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261211a"></script>
+<script src="/module.js?v=20261211a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

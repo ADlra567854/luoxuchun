@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="Ideogram 4.6 Dev 在北京时间 12 月 10 日 00:59 放出开放权重：9.3B 参数、34 层单流扩散 Transformer、Qwen3-VL-8B 做文本编码器，nf4 版 14GB 能塞进单张 24GB 显卡。但权重是 Non-Commercial 许可、年收入含关联方不到 100 万美元才可商用、不许当 API 转卖。这篇把显存、许可、离线三笔账分开算。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24GB 单卡能跑，年入千万就别跑：Ideogram 4.6 Dev 的三层账 · 白驹 ccowork</title>
+<meta name="description" content="Ideogram 4.6 Dev 在北京时间 12 月 10 日 00:59 放出开放权重：9.3B 参数、34 层单流扩散 Transformer、Qwen3-VL-8B 做文本编码器，nf4 版 14GB 能塞进单张 24GB 显卡。但权重是 Non-Commercial 许可、年收入含关联方不到 100 万美元才可商用、不许当 API 转卖。这篇把显存、许可、离线三笔账分开算。">
+<meta name="keywords" content="Ideogram 4.6 Dev,开放权重,Non-Commercial,扩散模型,Qwen3-VL,magic prompt,单卡 24GB,许可门槛,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-10-24GB单卡能跑年入千万就别跑：Ideogram 4.6 Dev 的三层账.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261211a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"24GB 单卡能跑，年入千万就别跑：Ideogram 4.6 Dev 的三层账","description":"9.3B 参数的开放权重图像编辑模型，nf4 版 14GB 单卡可跑；但许可卡年收入、卡 API 转售、默认提示词改写还要一个 LLM。","url":"https://ccoworkbaiju.cn/blog/2026-12-10-24GB单卡能跑年入千万就别跑：Ideogram 4.6 Dev 的三层账.html","datePublished":"2026-12-10","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="Ideogram 4.6 Dev 在北京时间 12 月 10 日 00:59 放出开放权重：9.3B 参数、34 层单流扩散 Transformer、Qwen3-VL-8B 做文本编码器，nf4 版 14GB 能塞进单张 24GB 显卡。但权重是 Non-Commercial 许可、年收入含关联方不到 100 万美元才可商用、不许当 API 转卖。这篇把显存、许可、离线三笔账分开算。">
+<meta property="og:title" content="24GB 单卡能跑，年入千万就别跑：Ideogram 4.6 Dev 的三层账 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-10-24GB%E5%8D%95%E5%8D%A1%E8%83%BD%E8%B7%91%E5%B9%B4%E5%85%A5%E5%8D%83%E4%B8%87%E5%B0%B1%E5%88%AB%E8%B7%91%EF%BC%9AIdeogram%204.6%20Dev%20%E7%9A%84%E4%B8%89%E5%B1%82%E8%B4%A6.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="24GB 单卡能跑，年入千万就别跑：Ideogram 4.6 Dev 的三层账 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>24GB 单卡能跑，年入千万就别跑：Ideogram 4.6 Dev 的三层账</h1>
+<p class="meta">2026-12-10 · 约 2000 字 · 事实来源：Ideogram 官方 X 账号发布帖（2026-12-09 16:59 UTC，即北京时间 12 月 10 日 00:59）与官方模型页问答，经 TPS Report、ExplainX、Uncle Cat AI Radar 三份对模型卡的转述交叉比对；本站未直接连通 Hugging Face 拉取模型卡（网络受限），显存数字取自模型卡原文转述，未做本地实测</p>
+<article>
+<p>「开放权重」这四个字，在 2026 年已经不够说明任何问题了。同一个词底下，装着至少三种东西：你可以随便商用的宽松许可、你可以下载但不能商用的研究许可、以及你可以下载但要按收入划线、还不许转卖的带条件许可。Ideogram 4.6 Dev 属于第三种，而它的发布稿把这件事说得比模型页含糊。</p>
+<p>先把时间钉住：官方 X 账号的发布时刻是 2026 年 12 月 9 日 16:59 UTC，换算成北京时间是 12 月 10 日 00:59。所以对国内读者，这是今天凌晨的事。</p>
+<h2>它是什么：把「改一张图」当成主业的 93 亿参数模型</h2>
+<p>按官方模型页给出的规格，Ideogram 4.6 Dev 是 9.3B 参数的扩散模型，架构是 34 层、完全单流的 flow-matching 扩散 Transformer——文本 token、参考图 token 和输出图 token 被压进同一条序列里跑。文本编码器用的是 Qwen3-VL-8B-Instruct，并且取其中 13 层中间隐状态，不是只用最后一层。参考图的 token 预算上限 20,480。采样 12 步，每个采样步只走一次 transformer，全程不用 classifier-free guidance，唯一的采样器预设叫 V4_6_TURBO_12，没有 guidance schedule 可选。</p>
+<p>输出的硬边界：总像素最多 4096×4096，输出图与每张参考图的每一边都要在 256 到 8192 像素之间，宽高比上限 6:1。参考图会被自动缩放，让每一边是 32 的倍数、每张图面积不超过 4096×4096。</p>
+<p>这些参数里最值得拎出来的是「12 步、无 CFG」这一条。扩散模型过去的质量很大程度靠多步采样和 CFG 的高斯引导堆出来，代价是每次出图的算力翻几倍。把 12 步写死成一个预设、又砍掉 CFG，等于官方替你做了取舍：单次编辑的算力优先。这个取舍对「反复改一版」的工作流是有利的，对「一张成片定生死」的场景则未必。</p>
+<h2>第一层账：显存，以及被量化吃掉的那部分质量</h2>
+<p>模型卡挂了三个版本，下载体积包含文本编码器、VAE 和一个 2.9 GB 的 magic-prompt LoRA：</p>
+<ul>
+<li>bf16 全精度：38 GB，全平台可用，Diffusers 支持这一档；</li>
+<li>fp8：21 GB，全平台可用，走官方自己的推理代码加载；</li>
+<li>nf4：14 GB，仅 CUDA 与 ROCm，同样走官方推理代码。</li>
+</ul>
+<p>官方说法是 fp8 或 nf4 量化之后，整个模型能放进单张 24 GB 显卡。这句话是对的，但它省掉了一个补充：量化的代价写在官方自己的话里——「用一部分画质换显存」。所以「24GB 单卡能跑」是个可用性结论，不是等价替换结论。如果工作流是给客户交付成片，实际要比的是 fp8 或 nf4 出来的图，跟你现在用的托管版差多少，而不是 bf16 满分的那版。</p>
+<p>还有一层容易被忽略的显存开销：默认情况下，一句普通提示词会先被改写成结构化的 JSON caption，这件事由一个 LLM 来做——Qwen3-VL 加上 Ideogram 训的 LoRA。它可以跑在你自己的 vLLM 服务上（官方说更快，但要额外占卡），也可以退回到 pipeline 自带的文本编码器上跑（省显存、更慢），还可以通过 OpenRouter 调托管的大模型（比如 Claude Opus 一类）。三条路都成立，代价各不相同。想省事就多花钱，想省钱就多占卡。</p>
+<h2>第二层账：许可，这条比显存更硬</h2>
+<p>许可要分两半看，官方自己也分开写了：</p>
+<ul>
+<li>代码，包括 magic prompt 用的系统提示词，走 Apache-2.0；</li>
+<li>权重，走单独的 Ideogram 4.6 Non-Commercial 许可。</li>
+</ul>
+<p>权重许可允许两件事：非商业用途；以及年收入（含关联方）低于 100 万美元的企业做商业使用。它明确不覆盖的是「把模型作为 API 或托管服务提供给其他人」——那种要另外跟 Ideogram 的销售团队谈。模型卡还顺带约束了生成图的用途。</p>
+<p>把这三句话翻成业务语言：个人和小团队随便用；年营收过千万人民币量级的公司，按这条款就不在商用范围内了，除非单独谈；做 SaaS 把改图能力包一层卖给客户的，无论规模多大都不在条款里。发布帖把许可说成「宽松」，模型页写的是 Non-Commercial 加收入门槛——这两处口径的差别，是这篇要提醒的最实际的一件事：看发布稿决定不了能不能商用，看模型卡才行。</p>
+<p>顺带说一个操作细节：权重在 Hugging Face 上是 gated 的，要接受许可条款、带 token 认证才能拿文件。这一道门本身没有成本，但它是「许可已被你接受」的法律留痕，团队里应该有人记下接受日期和当时的营收口径。</p>
+<h2>第三层账：离线，「本地跑」不等于「全程不出网」</h2>
+<p>开放权重最常被许诺的好处是数据不出本机：素材留在自己硬盘上，改图过程不经第三方服务器。这个许诺在 4.6 Dev 上能成立，但需要三个开关同时到位。</p>
+<ul>
+<li>提示词改写要走本地：默认开着的 magic prompt 会调用 LLM，如果选了 OpenRouter 那条路，提示词和参考图会被发到 OpenRouter 和它背后的模型供应商。要彻底不出网，得把改写跑在本地 vLLM 上，或者用 --no-magic-prompt 直接按原话走。</li>
+<li>安全筛查要有自己的 key：提示词、参考图、输出图的安全检查走 Hive，需要 Hive 的 API key；没配 key 的话这一步会直接跳过，脚本只打印一句警告。跳过意味着少了一道过滤，不是「更自由」，是「没人替你把关」。</li>
+<li>托管 LLM 与本地 LLM 的画质差要自己量：官方把 vLLM 列为偏好选项，理由是更快；快慢之外，改写质量会不会影响最终图，官方没有给对照。</li>
+</ul>
+<p>这三条叠起来，恰好说明了一件事：所谓「本地部署」，考的从来不是能不能把权重拉下来，而是链路上还有几个必须联网的组件。</p>
+<h2>那条榜首，别直接当成开放版的成绩</h2>
+<p>官方页面引用了 Rapidata 2026 年 12 月 8 日的多步图像编辑榜，Ideogram 4.6 以 1,818 分排第一。同一页也写清楚了：这个第一属于 Precise Edit 模式、High Quality 档的托管版 Ideogram 4.6，里面还带着开放版没有的系统，所以 4.6 Dev 的结果会不同。</p>
+<p>这句话很重要，因为它是官方自己划的界。第三方转述里常见的写法是「开放模型拿了榜一」，把托管版和开放版合成一句，省掉的那半句正是读者最需要的信息。评估一个本地模型，坐标系应该是「同显存档位的其他开放模型」，不是「厂商最好的那个云服务」。</p>
+<p>另外两个信号也值得记下：首日就有 Ostris AI Toolkit 给了训练适配器，说明社区打算在这上面做蒸馏版微调；ComfyUI 与本地硬件生态的集成也在推。对一个 9.3B 的编辑模型来说，能不能被接进现成的工作流，比跑分更能决定它会不会被真的用起来。</p>
+<h2>三笔账一起算，判断法很简单</h2>
+<p>把手上要做的图像活分成三类，逐类对一遍：</p>
+<ul>
+<li>研究、评估、内部原型：直接下 nf4 那版，14 GB 塞进 24 GB 卡，画质折损在这个阶段不重要，重要的是先把流程跑通。</li>
+<li>有营收的商业生产（且年收入含关联方低于 100 万美元口径）：可以上，但先把许可条款、营收口径、接受日期三件事写成一份内部记录，别等到被问起来才回忆。</li>
+<li>要把改图能力做成产品或 API 卖出去：这条款不支持，要么去谈商业授权，要么换许可更宽的模型，别抱着「开放权重等于可以随便用」的假设开工。</li>
+</ul>
+<p>最后一句话。这轮开放权重的意义在于，精确编辑这件原本只有托管服务能做的事，第一次有了能塞进单卡的本地版本——它把「素材不出门」从承诺变成了可验证的配置。但许可和离线这两层，是配置解决不了的：前者是法务，后者是架构。模型放出来了，账还得自己算。</p>
+<p class="end">出处与核验｜机构官方全称：Ideogram AI（Ideogram, Inc.）。canonical：官方 X 账号发布帖（2026-12-09 16:59 UTC）与官方模型页问答为原始出处，权重文件托管于 Hugging Face 的 ideogram-ai/Ideogram-4.6-dev（gated）；本文的参数、体积、许可条款经 TPS Report（tpsreport.news/news/ideogram-4-6-dev-open-weight-image-editing）、ExplainX（explainx.ai，2026-12-10）、Uncle Cat AI Radar（mmlong818.github.io/ai-pulse）三份对模型卡的独立转述交叉比对，三源一致；Hugging Face 模型卡本站未能直接连通，已在正文标注。许可名+版本：权重为 Ideogram 4.6 Non-Commercial（2026-12-09 版，含年收入低于 100 万美元的商用例外与禁止 API 转售条款）；代码为 Apache-2.0。采集核验时间：2026-12-10 12:40（UTC+8）。结论：9.3B 参数、34 层单流 flow-matching DiT、Qwen3-VL-8B-Instruct 文本编码器取 13 层隐状态、参考 token 上限 20,480、12 步无 CFG、唯一预设 V4_6_TURBO_12、最大 4096×4096、bf16 38GB／fp8 21GB／nf4 14GB、magic-prompt LoRA 2.9GB、Hive 筛查需自有 key、Rapidata 榜首 1,818 分属托管版 Precise Edit——均为官方页或模型卡口径转述；「12 步无 CFG 是算力取舍」「量化省显存但折画质」「本地不等于离线」「榜首与开放版要分开算」为本站分析。失效标记：许可条款与收入门槛以官方模型页当时版本为准，商业使用前需重新核对；量化画质折损程度官方未给数值，需自行实测；榜单排名随 Rapidata 更新变动。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261211a"></script>
+<script src="/module.js?v=20261211a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

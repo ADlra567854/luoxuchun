@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="Datasette Agent 是 Simon Willison 团队给 Datasette 加的 AI 助手：你问一句，它写 SQL 并执行，还能装 datasette-charts 给图表加注释。5 月 21 日公告、12 月 5 日才放出演示。这篇拆它的能力边界与「看得见的 SQL」为什么比模型分数更要紧。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>半年才放出演示：Datasette Agent 让 AI 真的去写 SQL · 白驹 ccowork</title>
+<meta name="description" content="Datasette Agent 是 Simon Willison 团队给 Datasette 加的 AI 助手：你问一句，它写 SQL 并执行，还能装 datasette-charts 给图表加注释。5 月 21 日公告、12 月 5 日才放出演示。这篇拆它的能力边界与「看得见的 SQL」为什么比模型分数更要紧。">
+<meta name="keywords" content="Datasette Agent,Simon Willison,SQLite,SQL,Datasette Charts,agent.datasette.io,Datasette Advent,AI 助手,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-06-半年才放出演示：Datasette Agent让AI真的去写SQL.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261211a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"半年才放出演示：Datasette Agent 让 AI 真的去写 SQL","description":"Datasette Agent 把自然语言问题翻译成 SQL 并执行，还把查询摊开给你看。","url":"https://ccoworkbaiju.cn/blog/2026-12-06-半年才放出演示：Datasette Agent让AI真的去写SQL.html","datePublished":"2026-12-06","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="Datasette Agent 是 Simon Willison 团队给 Datasette 加的 AI 助手：你问一句，它写 SQL 并执行，还能装 datasette-charts 给图表加注释。5 月 21 日公告、12 月 5 日才放出演示。这篇拆它的能力边界与「看得见的 SQL」为什么比模型分数更要紧。">
+<meta property="og:title" content="半年才放出演示：Datasette Agent 让 AI 真的去写 SQL · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-06-%E5%8D%8A%E5%B9%B4%E6%89%8D%E6%94%BE%E5%87%BA%E6%BC%94%E7%A4%BA%EF%BC%9ADatasette%20Agent%E8%AE%A9AI%E7%9C%9F%E7%9A%84%E5%8E%BB%E5%86%99SQL.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="半年才放出演示：Datasette Agent 让 AI 真的去写 SQL · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>半年才放出演示：Datasette Agent 让 AI 真的去写 SQL</h1>
+<p class="meta">2026-12-06 · 约 1600 字 · 事实来源：Simon Willison 本人博客 2026-12-05 链接帖、agent.datasette.io 官方产品页与公告页（2026-05-21），未做本地实测</p>
+<article>
+<p>你问一句，它写一段 SQL，然后真跑一遍把结果给你。不是解释数据库，是动手查。这是 Datasette Agent 12 月 5 日放出的演示里，最值得看的一件事。</p>
+<p>先把身份说清。它叫 Datasette Agent，是 Datasette 生态里的 AI 助手。Datasette 这个工具做的事，是把 SQLite 数据库变成能在浏览器里翻的站点。Agent 是在它上面加的一层：你用大白话提问，它负责翻译、执行、再把答案摆回来。</p>
+<p>时间线有点意思。官方公告页写的是 2026 年 5 月 21 日——那天它就已经对外说了。真正放视频演示，是 12 月 5 日，Datasette Advent 日历的第 5 天。中间隔了大半年。</p>
+<p>慢吗？看你怎么看。AI 圈现在流行的节奏是发布即演示、演示即刷屏。一个工具从公告到能让你上手玩，隔半年，在 2026 年算得上反潮流。</p>
+<p>但别急着给它扣「拖沓」的帽子。助手能不能写对 SQL，靠的不是接个大模型就完事，是得让模型认清具体这张表的字段、类型、关联关系。这些活儿要一圈圈试、拿真库磨。半年时间花在这儿，比花在做一张好看的发布海报上值。公告先占个坑、东西磨顺了再放演示，这个顺序至少是诚实的。</p>
+<p>能力不复杂，官方页列了三条。</p>
+<p>第一条，回答问题。你对着数据提问，Agent 写 SQL 查询去找出答案。关键词是「写」和「跑」——它给出的是能执行的查询，不是一段猜出来的叙述。</p>
+<p>第二条，探索和找模式。它能扫单张表，也能扫整个库，找出你可能漏掉的规律。这条比第一条难：没有明确问题的时候，得自己决定往哪儿看。</p>
+<p>第三条，装插件扩展。装上 datasette-charts，Agent 就多出可视化和分析的工具。演示里有一段是让它给图表加注释，专门解释数据曲线上那一处缺口。</p>
+<p>想试不用装。agent.datasette.io 有预览实例，用 GitHub 账号登录就能进。登录那条有个说明很值得记：authentication is there purely to discourage abuse——加登录纯粹是为了拦滥用。</p>
+<p>这句话信息量比它看起来大。不是付费墙，不是收集数据，不是强制画像。就一句「别管路太多」。对比一下那些一上来就要手机号、要授权、要绑卡才能试的 AI 工具，这个态度挺稀奇。</p>
+<p>再说边界，省得踩坑。</p>
+<p>它不训练模型，也不发权重。它做的事，是把大模型接到 SQLite 前面，让模型学会写这个库能跑的 SQL。你的数据还在 SQLite 里，查询在你控制的实例上执行。</p>
+<p>那难点在哪？不在「听懂问题」。自然语言查数据库这件事，真正的坎是写出能跑对了的 SQL。写错了，轻则空结果，重则返回一份看着正常、其实数字全错的表。后者比答非所问危险得多——你会拿它去做决策。</p>
+<p>所以「看得见」这件事，是 Datasette Agent 最该被注意的地方。它把查询摊在你面前。你能检查它写了什么，改一句再跑一遍。这跟那些只吐结论、过程全黑的助手，是两种东西。</p>
+<p>当然，看得见不等于看得懂。不懂 SQL 的人，盯着一段 JOIN 还是判断不了对不对。工具把门打开了，但门槛没消失。</p>
+<p>这也决定了它适合谁。手上有 SQLite 库、看得懂查询、只是不想每次手写的人，用它是省力；完全不懂数据、想靠一句话就得出经营结论的人，反而最容易把一份错表当成真相。同一把工具，在不同人手里的风险差很远。</p>
+<p>同一天 Simon Willison 还发了 datasette-llm 0.2a0。把 LLM 接进 Datasette 生态的另一块拼图，和 Agent 放一起看，路线更清楚：他一直在把数据库和大模型之间的活儿，一件件拆开做实。</p>
+<p>给个判断。这类工具的价值，不在模型跑分高几分，在于它把查询过程交回给你。选型时别再只问「哪个模型最强」，该问「哪个能让我核对它到底做了什么」。</p>
+<p>想动手就一句话：去 agent.datasette.io，GitHub 登录，拿预览实例问一个你自己知道答案的问题。答对了再看它写的 SQL 对不对——这一步别省。</p>
+<p class="end">出处与核验｜机构官方全称：Simon Willison（个人博客 simonwillison.net，Datasette 项目作者）；产品官方页 agent.datasette.io。canonical：https://simonwillison.net/2026/Dec/5/datasette-agent/ （2026-12-05 链接帖）；https://agent.datasette.io/ （官方产品页，含 2026-05-21 公告入口）。许可名+版本：Datasette 生态为开源项目，具体组件许可与版本以各官方 GitHub 仓库为准，本站未核验统一 spdx，故不写死；产品形态为托管预览实例 agent.datasette.io + 可自部署的 Datasette 插件。采集核验时间：2026-12-08（UTC+8；作者博客原帖与官方产品页双向比对，能力三条、发布时间、登录用途均取自原文）。结论：「写 SQL 并执行」「扫表/整库找模式」「装 datasette-charts 加图表注释」「12-05 Datasette Advent Day 5 演示」「05-21 公告」「GitHub 登录仅为防滥用」均为官方口径；「看得见的 SQL 比模型分数更要紧」「答对后再核对 SQL」为本站分析。失效标记：托管预览实例的登录策略、插件清单与功能会变；本文未做本地实测，正式用于自有数据前需自行核验权限与查询正确性。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261211a"></script>
+<script src="/module.js?v=20261211a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

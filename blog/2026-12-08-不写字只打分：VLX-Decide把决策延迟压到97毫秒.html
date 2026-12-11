@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="OmAI 联汇 12 月 8 日发布端侧决策模型 VLX-Decide：不生成 token，一次前向给所有候选项打分，延迟中位数从 2000 毫秒以上降到 97 毫秒，27B 与 2B 权重已开源。这篇讲清它改变的是哪一类任务，以及跑分该打几折。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不写字，只打分：VLX-Decide 把决策延迟压到 97 毫秒 · 白驹 ccowork</title>
+<meta name="description" content="OmAI 联汇 12 月 8 日发布端侧决策模型 VLX-Decide：不生成 token，一次前向给所有候选项打分，延迟中位数从 2000 毫秒以上降到 97 毫秒，27B 与 2B 权重已开源。这篇讲清它改变的是哪一类任务，以及跑分该打几折。">
+<meta name="keywords" content="VLX-Decide,OmAI 联汇,端侧模型,决策模型,具身智能,直接打分,MoR,MADI,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-08-不写字只打分：VLX-Decide把决策延迟压到97毫秒.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261211a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"不写字，只打分：VLX-Decide 把决策延迟压到 97 毫秒","description":"决策模型的瓶颈不在会不会想，在要不要先写出来。VLX-Decide 去掉了「写」这一步。","url":"https://ccoworkbaiju.cn/blog/2026-12-08-不写字只打分：VLX-Decide把决策延迟压到97毫秒.html","datePublished":"2026-12-08","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="OmAI 联汇 12 月 8 日发布端侧决策模型 VLX-Decide：不生成 token，一次前向给所有候选项打分，延迟中位数从 2000 毫秒以上降到 97 毫秒，27B 与 2B 权重已开源。这篇讲清它改变的是哪一类任务，以及跑分该打几折。">
+<meta property="og:title" content="不写字，只打分：VLX-Decide 把决策延迟压到 97 毫秒 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-08-%E4%B8%8D%E5%86%99%E5%AD%97%E5%8F%AA%E6%89%93%E5%88%86%EF%BC%9AVLX-Decide%E6%8A%8A%E5%86%B3%E7%AD%96%E5%BB%B6%E8%BF%9F%E5%8E%8B%E5%88%B097%E6%AF%AB%E7%A7%92.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="不写字，只打分：VLX-Decide 把决策延迟压到 97 毫秒 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>不写字，只打分：VLX-Decide 把决策延迟压到 97 毫秒</h1>
+<p class="meta">2026-12-08 · 约 1900 字 · 事实来源：OmAI 联汇官方发布稿（2026-12-08）、量子位同日报道、VLX-Decide 说明页（platform.om-ai.cn），未做本地实测</p>
+<article>
+<p>让模型指挥机械臂抓一只杯子，它先输出一段话：「画面左下角有一个蓝色杯子……」然后应用层再从那句话里把位置解析出来，转成设备能执行的指令。模型说对了，流程不一定对——「左下角」到底对应哪个抓取点，还得再猜一次。</p>
+<p>写，和解析，都是开销。物理世界不等这一段文字。</p>
+<p>12 月 8 日，OmAI 联汇（杭州联汇科技）发布 VLX-Decide，端侧原生多模态决策模型，是 VLX 矩阵的第五款。前四款分工是：Flow 管持续感知与实时理解，Seek 管视觉定位，Go 管短时行动轨迹，VR 管视频深度推理。Decide 补的是最后一环——决策，于是「感知、定位、决策、行动」这个闭环在纸面上合上了。1.0-27B 与 1.0-2B 两个尺寸的权重已开源，仓库在 github.com/om-ai-lab/VLX-Decide，Hugging Face 上是 omlab/VLX-Decide-1.0-27B 与 -1.0-2B。</p>
+<p>它的做法可以一句话说完：不生成 token，直接对候选打分。</p>
+<p>具体点讲，模型把视觉信息、任务指令、候选集合一起编码，在一次前向计算里为所有候选项评估概率得分，直接输出最优解，不再走「自回归逐字生成答案、再从句子里提取选择」这条路。官方给的效果是：单道决策题的端到端延迟中位数，从 2000 毫秒以上降到 97 毫秒。</p>
+<p>为了对付一个很实际的问题——候选长得像、顺序一换就选错——它用了叫 MoR（Mixture of Readouts）的双路径结构：一条路径基于输入序列末位状态给各选项编码打分，另一条把同一状态和各候选项的上下文表示做匹配，两路分数经过可学习的门控融合成联合得分。说人话就是：既看整句指令，也逐个比对候选内容，所以把候选项顺序打乱，判断不至于跟着乱。</p>
+<p>输出也是三种，不是一种：choice 给各候选的概率分布并取最大；noul 核验给定条件是否成立（任务做完了吗、这个操作可行吗、指定目标对不对），返回校准后的 P(true)；score 按给定标准做有序等级打分，返回各等级分布与期望值。这三种形态对应的其实是三类真实的判断，而不是三个 API 参数。</p>
+<p>数字上，官方给了三组。</p>
+<p>自建的 MADI 基准上，VLX-Decide-1.0-27B 综合 85.86 分，2B 版 80.35 分；对比里 Google Gemini 3.8 Flash 是 70.40，初代标杆 Jev 1.14 是 64.80。MADI 的构造方式是 4400 道题、21 个公开数据源、六大能力维度（感知计数、指代定位、空间理解、时间理解、动作与状态、运动与轨迹）、14 类任务，做了随机猜测校正和分层等权平均。</p>
+<p>第三方纯文本决策的 Decision Index 0.3 Public 榜上，27B 以 75.1 分略高于原榜首的 karpo-decision-31B（75.0）；2B 版 64.5 分，超过 Jev 1.14 的 60.7。</p>
+<p>三项细分文本基准里，27B 拿到 Amazon ESCI 的 65.3% Macro-F1、When2Call 的 94.3% 准确率、New Yorker Caption 的 85.2%。When2Call 测的是「该不该在这时候调工具」，94.3% 比对照里最好的 TypeSafe Jev 1.14（82.0%）高 12.3 个百分点。</p>
+<p>这里得停下来打个折，不然容易被数字牵走。</p>
+<p>第一，MADI 是 OmAI 自己建的基准。自建不等于不可信，但它的题目分布、难度分层、评分口径都由发布方定，85.9 分更像「在这个考纲上很强」，不是「在这个领域最强」。等外部复现。</p>
+<p>第二，对比表里的几个对手型号对不上公开版本——GPT-6 Luna Decisions、Gemini Decision 1 这些名字，和目前能查到的公开型号清单不是一一对应的。这可能是内部评测通道、也可能是尚未公开的 SKU。无论是哪种，都意味着这行分数没法被别人拿去重跑。</p>
+<p>第三，技术报告标注「待补充」。权重开源了，但复现需要的训练细节、评测脚本、MADI 完整题集是否放出，都还没到位。仓库开源首日星数很低，也说明社区还没真正开始验证。</p>
+<p>那它真正的价值在哪？我认为不在跑分，在它把一类工程故障从根上删掉了。</p>
+<p>现在做 Agent 工具调用，主流做法是让模型输出一段结构化文本（JSON），再由代码解析。这条路有两个稳定的故障源：模型偶尔输出不合语法的 JSON；以及解析成功了，但选的工具参数在语义上不成立。前者靠重试和约束解码能压到很低，后者压不下去，因为它不是格式问题。</p>
+<p>「候选打分」把这个结构换了：候选集由上游给定（工具清单、UI 控件、规划器给出的几条轨迹），模型只负责排序并给出校准概率。没有格式，就没有格式错误；概率有校准值，就可以拿阈值决定「叫人来」。这类改动的收益不在峰值性能，在故障率。</p>
+<p>但它的适用边界同样清楚，而且边界是硬的：<strong>模型的上限被候选集锁死</strong>。</p>
+<p>如果正确的那一项不在候选里，打分再准也选不出来。所以它适合的是「封闭候选」的任务——从二十个按钮里选下一个、从三条路线里选一条、从十个工具里选这个、判断这一步做完了没有。不适合「开放生成」的任务——写一段文案、回答没有标准答案的问题。分界线就这么一条：候选集能不能穷举。</p>
+<p>还有一个现实约束：97 毫秒是端到端中位数，官方测试设置下的数。实际部署里，图像编码、候选渲染（把选项渲染进同一个 prompt、分配稳定 ID）这些环节的开销，会随候选数量线性长。候选从 3 个变成 30 个，那个 97 会变成多少，官方没说，得自己测。</p>
+<p>给一个具体的判断法。你手上有 Agent 的话，翻一遍最近的失败日志，看有多少条属于「格式解析失败」或「选错工具」。如果这个比例超过两成，VLX-Decide 这条路值得花两天试；如果主要失败原因是「模型根本不知道该做什么」，那问题在任务分解和上下文，换决策模型没用。</p>
+<p>最后说一句观察。这一年的模型竞赛，大部分注意力在「生成得更长、更准、更便宜」。VLX-Decide 代表另一条线：承认有一大类任务根本不需要生成，只需要判断，然后专门为「判断」设计架构。这条线过去两年被 Jev 那类工作零星推着走，现在有人拿一个完整矩阵和开源权重来下注了。它未必赢，但方向值得记。</p>
+<p class="end">出处与核验｜机构官方全称：OmAI 联汇（杭州联汇科技股份有限公司，Om AI Technology）。canonical：https://github.com/om-ai-lab/VLX-Decide （开源仓库）；发布稿原文见 platform.om-ai.cn 与官方公众号，量子位 2026-12-08 转述（qbitai.com/2026/12/515914.html）。许可名+版本：仓库许可为 NOASSERTION（GitHub API 实测，未声明标准 SPDX 许可，使用前需自行核对 LICENSE 文件）；模型版本 VLX-Decide-1.0-27B、VLX-Decide-1.0-2B，2026-12-08 发布并开源，权重托管于 Hugging Face omlab 组织。采集核验时间：2026-12-08 12:45（UTC+8；官方发布稿与 GitHub 仓库元数据双向比对，仓库实测星数 14、创建日 2026-12-06）。结论：97 毫秒、2000 毫秒、MADI 85.86/80.35、DI 75.1/64.5、三项文本基准分数均为 OmAI 官方口径；「MADI 为自建基准需打折」「候选集封闭性决定适用边界」「97 毫秒不含候选渲染开销」为本站分析；许可缺失为 GitHub API 实测结果。失效标记：开源首日、技术报告标注待补充，权重与评测脚本放出后需复核；竞品型号口径无法对外复现。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261211a"></script>
+<script src="/module.js?v=20261211a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

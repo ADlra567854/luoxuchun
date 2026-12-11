@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="2026 年 12 月 11 日逐个查 GitHub API 实测七个仓库：建仓最早的是设计系统文档库（13.8 万星），建仓最晚的是 Trainium 推理内核栈（2929 星）。星数排序几乎等于「离模型的距离」排序——越不用买卡就越容易被看懂。选型真正该看的是三个字段：建仓时间、许可证、主语言。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>七个仓库的建仓日期摆一行：Agent 工具链正按离硬件的远近分层 · 白驹 ccowork</title>
+<meta name="description" content="2026 年 12 月 11 日逐个查 GitHub API 实测七个仓库：建仓最早的是设计系统文档库（13.8 万星），建仓最晚的是 Trainium 推理内核栈（2929 星）。星数排序几乎等于「离模型的距离」排序——越不用买卡就越容易被看懂。选型真正该看的是三个字段：建仓时间、许可证、主语言。">
+<meta name="keywords" content="GitHub 仓库实测,Agent 工具链,本地推理,basalt,Trainium,auto-ontology,openui,archify,许可证,选型,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-11-七个仓库的建仓日期摆一行：Agent工具链正按离硬件的远近分层.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261211a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"七个仓库的建仓日期摆一行：Agent 工具链正按离硬件的远近分层","description":"逐个查 GitHub API 实测：13.8 万星的仓库是纯文档，2929 星的仓库是芯片内核栈。星数排序约等于离模型的距离排序。","url":"https://ccoworkbaiju.cn/blog/2026-12-11-七个仓库的建仓日期摆一行：Agent工具链正按离硬件的远近分层.html","datePublished":"2026-12-11","author":{"@type":"Organization","name":"白驹"},"publisher":{"@type":"Organization","name":"白驹"}}</script>
+<meta name="twitter:description" content="2026 年 12 月 11 日逐个查 GitHub API 实测七个仓库：建仓最早的是设计系统文档库（13.8 万星），建仓最晚的是 Trainium 推理内核栈（2929 星）。星数排序几乎等于「离模型的距离」排序——越不用买卡就越容易被看懂。选型真正该看的是三个字段：建仓时间、许可证、主语言。">
+<meta property="og:title" content="七个仓库的建仓日期摆一行：Agent 工具链正按离硬件的远近分层 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-11-%E4%B8%83%E4%B8%AA%E4%BB%93%E5%BA%93%E7%9A%84%E5%BB%BA%E4%BB%93%E6%97%A5%E6%9C%9F%E6%91%86%E4%B8%80%E8%A1%8C%EF%BC%9AAgent%E5%B7%A5%E5%85%B7%E9%93%BE%E6%AD%A3%E6%8C%89%E7%A6%BB%E7%A1%AC%E4%BB%B6%E7%9A%84%E8%BF%9C%E8%BF%91%E5%88%86%E5%B1%82.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="七个仓库的建仓日期摆一行：Agent 工具链正按离硬件的远近分层 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>七个仓库的建仓日期摆一行：Agent 工具链正按离硬件的远近分层</h1>
+<p class="meta">2026-12-11 · 约 2000 字 · 事实来源：本文全部数字为 2026-12-11 10:55–11:05（UTC+8）直接调用 GitHub REST API <code>/repos/{owner}/{repo}</code> 逐条读取的返回值（stargazers_count / created_at / pushed_at / language / license.spdx_id），未经任何第三方榜单转手；星数为该时点快照，会持续变化</p>
+<article>
+<p>今天做日更的时候顺手做了一件事：把七个候选仓库的建仓日期和星数逐条拉下来，按创建时间排一行。排完发现，这张表比任何 trending 榜单都更能说明现在正在发生什么。</p>
+<p>先看数据。全部是 12 月 11 日上午直接从 GitHub API 读的，没有经过任何二手榜单。</p>
+<table>
+<thead>
+<tr><th>仓库</th><th>星数</th><th>建仓时间</th><th>主语言</th><th>许可证</th></tr>
+</thead>
+<tbody>
+<tr><td>VoltAgent/awesome-design-md</td><td>138,749</td><td>2026-03-31</td><td>API 未返回</td><td>MIT</td></tr>
+<tr><td>tt-a1i/archify</td><td>107,504</td><td>2026-04-15</td><td>JavaScript</td><td>Apache-2.0</td></tr>
+<tr><td>thesysdev/openui</td><td>22,470</td><td>2024-12-02</td><td>TypeScript</td><td>MIT</td></tr>
+<tr><td>NVIDIA/auto-ontology</td><td>19,885</td><td>2026-04-27</td><td>Python</td><td>Apache-2.0</td></tr>
+<tr><td>jesdga95/basalt</td><td>5,699</td><td>2026-10-06</td><td>C++</td><td>MIT</td></tr>
+<tr><td>Covex-Code/covex-neuron</td><td>2,929</td><td>2026-12-05</td><td>Python</td><td>Apache-2.0</td></tr>
+<tr><td>QwenLM/Qwen-SVG</td><td>1,587</td><td>2026-12-08</td><td>API 未返回</td><td>API 未返回</td></tr>
+</tbody>
+</table>
+<p>七个仓库，星数从 13.8 万到 1587，差了近九十倍。如果只看星数，结论会是「前两个是主流，后三个不值得看」。但把它们的实际功能排进来，这条曲线立刻有了另一层含义。</p>
+
+<h2>星数排序，其实是「离硬件的距离」排序</h2>
+<p>看排在最前面的三个在做什么。awesome-design-md 是一堆 DESIGN.md 文件的集合——把各家品牌的设计系统拆成结构化文档，丢进项目里让编程 Agent 照着生成风格一致的界面。它的 API 返回值里根本没有语言字段，因为它不是代码，是文本资产。archify 是给编程 Agent 用的图解技能，把想法、方案或者一整个代码库变成可交互的 HTML 图解，声称有 10 种图型，还带架构诊断。openui 更抽象一点，官方描述只有一句「The Open Standard for Generative UI」——生成式界面的开放标准。</p>
+<p>三个都跟「模型怎么回答」无关，它们管的是模型输出之后的那一段：界面长什么样、图怎么画、风格从哪来。用户不需要显卡、不需要环境、不需要理解推理，打开就能看到结果。</p>
+<p>中间的 auto-ontology 是英伟达放的，做的是在自有数据上建语义图谱推理层，把查询转成可确定的生成，让上下文检索更可解释。这个位置开始需要一点工程能力了——得先有数据，得跑起来，才能判断好坏。</p>
+<p>最后两个贴着硬件。basalt 是专为英伟达 Blackwell 优化的本地推理引擎，C++、MIT；covex-neuron 是基于 vLLM 为 AWS Trainium 重写的推理引擎与 NKI 内核栈。这两个的共同点是：想验证它们好不好，你得先有一张卡，或者一个 Trainium 实例。</p>
+<p>于是这条曲线可以读成一句话：<b>越不需要买硬件的项目，星数越容易涨。</b>这不是说后排的项目差，恰恰相反——离硬件越近，能评价它的人越少，星数天然上不去。把 star 当质量指标，在运行时这一层会系统性失效。</p>
+
+<h2>建仓日期里还藏着两个不同的波段</h2>
+<p>表里 2026 年的建仓时间集中在两个窗口：3 月底到 4 月底（awesome-design-md、archify、auto-ontology），以及 10 月以后（basalt、covex-neuron、Qwen-SVG）。中间空了整整五个月。openui 更早，2024 年 12 月就建了，它属于另一个时代——那时候「生成式 UI」还只是一个概念。</p>
+<p>前一波做的是「给 Agent 套壳和喂料」：把设计系统变成可读文档、把代码结构变成图、把数据变成图谱。它们的共同前提是「模型已经够强了，问题在于怎么把它的输出变成人能用的东西」。这个判断在 2026 年春天是对的，星数也验证了。</p>
+<p>后一波做的是「把推理压回自己的机器」：Blackwell 的内核、Trainium 的内核栈、把多模态编码成 SVG 代码。共同前提变了——变成了「模型能力够用之后，成本和控制权成了瓶颈」。covex-neuron 建仓在 12 月 5 日，到今天才六天，已经有 2929 星；Qwen-SVG 建仓 12 月 8 日，三天 1587 星。这两个速度比前排那几个项目当年快得多，说明关注度已经提前到位了。</p>
+<p>同一天在榜，不等于同一波浪潮。这是我看任何 trending 榜单时最先做的区分：先看 created_at，再看 star，顺序反了就会把「刚起量」和「积了半年」混成一类。</p>
+
+<h2>真正该警惕的是那两个空字段</h2>
+<p>Qwen-SVG 那一行的两个空值，是整张表里最需要停一下的地方：API 返回的 language 是 null，license 也是 null。前者说明 GitHub 没识别出主语言（可能是代码量分散或统计未完成），后者说明<b>仓库里没有可识别的许可证文件</b>。</p>
+<p>这件事的严重性跟星数无关。一个没有许可证声明的仓库，在法律意义上默认保留所有权利——企业内部的合规检查一般到这一步就停了，因为没人愿意为一个「授权不明」的依赖去写例外申请。它不影响你 clone 下来研究，但影响你把它放进交付物。</p>
+<p>我在整理站内仓库库时给自己定了一条：<b>许可不明的宁可不收。</b>今天上午这个 Qwen 的仓库热度不低，描述也很有意思（把图像、视频、文本、音频统一编码成可读可改的 SVG 代码），但 API 里 license 是空的，所以它进了今日解读，没进仓库库。等它补上许可证再说。</p>
+<p>同样值得记一笔的是 awesome-design-md 的 language 为空。这不是缺陷，是提示：它压根不是软件。把一堆 Markdown 丢进项目就能改变 Agent 的产出风格，这个杠杆很大，但它不属于「装了就能跑」的那一类，属于「读了就能用」。这两种东西在选型表里应该分栏。</p>
+
+<h2>所以选型表该怎么改</h2>
+<p>如果只从今天这张表里带走一个方法，我会带走这个顺序。判断一个开源仓库值不值得投入，先看四个字段，都看完了再看 star：</p>
+<ul>
+<li><b>created_at</b>——不到三个月的项目，星数里含大量「围观」成分，API 可能还在改，先拿它做原型别做底座；超过一年还在持续 push 的，才是可以依赖的。</li>
+<li><b>license</b>——空值和 NOASSERTION 一律当「不可商用」处理。这一条能省掉后面所有的扯皮。</li>
+<li><b>language</b>——为空通常意味着它不是代码仓库，是文档或数据资产。评估方式要换，别拿「能不能跑起来」去要求一份 Markdown。</li>
+<li><b>pushed_at</b>——今天拉的数据里，archify、openui、basalt 的最近推送都在 12 月 11 日凌晨，auto-ontology 在 12 月 10 日晚上。日期新不代表质量高，但三个月没动静的项目，文档里的坑不会有人修。</li>
+</ul>
+<p>最后说一句观察。这张表最有意思的地方，是它同时记录了两种情绪：前面那几个十万星的项目，回应的是「我怎么让 Agent 做出来的东西看起来像人做的」；后面那几个几千星的项目，回应的是「我怎么不再为每次调用付钱」。这两件事今天都在发生，而且都在加速。</p>
+<p>分层不是分裂。真实的技术栈本来就是这样叠起来的——底层是内核和芯片，往上是推理引擎，再往上是数据与图谱，最上面是界面与风格。问题只在于，大多数讨论都发生在最上面那一层，因为那一层不需要买卡。</p>
+<p class="end">出处与核验｜机构官方全称：GitHub（Microsoft 旗下代码托管平台）REST API。canonical：api.github.com/repos/VoltAgent/awesome-design-md、/tt-a1i/archify、/thesysdev/openui、/NVIDIA/auto-ontology、/jesdga95/basalt、/Covex-Code/covex-neuron、/QwenLM/Qwen-SVG（逐个请求，2026-12-11）。许可名+版本：各仓库许可证取 API 返回的 license.spdx_id 字段——awesome-design-md MIT、archify Apache-2.0、openui MIT、auto-ontology Apache-2.0、basalt MIT、covex-neuron Apache-2.0、Qwen-SVG 返回 null（无许可证文件）。采集核验时间：2026-12-11 10:55–11:05（UTC+8；匿名调用，未经代理；星数为该时点快照）。结论：七仓库星数与建仓时间如表中所示，均取自 API 原始返回；「星数排序约等于离硬件距离排序」「两个建仓波段」「空 license 视为不可商用」「四字段选型顺序」为本站分析。失效标记：星数、pushed_at 每分钟都在变，引用需带采集时间；Qwen-SVG 如后续补上许可证，本文对其「许可不明」的判断即失效。本文为自有解读，第三方品牌保留原称，本站不提供生成式 AI 服务。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261211a"></script>
+<script src="/module.js?v=20261211a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:description" content="白驹英语学习站 · 词汇主线：用词频、词根词族、词义关系三套数据把词汇分层记住。收录 10 条官方与开源来源，每条带机构全称、许可名与版本、核验时间与实测链接状态。">
+<meta name="keywords" content="词汇主线 · 白驹英语学习站,白驹 ccowork,ccowork,AI 工具,智能体">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F7FC">
+<!-- iOS：不把正文里的数字自动识别成电话号码（会变蓝色带下划线） -->
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>词汇主线 · 白驹英语学习站 · 白驹 ccowork</title>
+<meta name="description" content="白驹英语学习站 · 词汇主线：用词频、词根词族、词义关系三套数据把词汇分层记住。收录 10 条官方与开源来源，每条带机构全称、许可名与版本、核验时间与实测链接状态。">
+<meta name="en-track" content="词汇">
+<meta name="en-track-count" content="10">
+<!-- 2026-12-12 三审通过，随主站发布：允许搜索引擎收录（此前为屏蔽态，english/ 也曾被 prepare-deploy 整目录排除） -->
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="/theme-cloud.css">
+<link rel="stylesheet" href="assets/css/english.css">
+<meta name="twitter:description" content="白驹英语学习站 · 词汇主线：用词频、词根词族、词义关系三套数据把词汇分层记住。收录 10 条官方与开源来源，每条带机构全称、许可名与版本、核验时间与实测链接状态。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/english/vocab.html">
+<meta property="og:title" content="词汇主线 · 白驹英语学习站 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/english/vocab.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="词汇主线 · 白驹英语学习站 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body data-theme="cloud" data-track-page="词汇">
+<script>
+/* 首帧定主题 + JS 看门狗（与首页同一套逻辑，见 index.html 注释） */
+(function () {
+  document.documentElement.classList.add('js');
+  window.__enJsOk = false;
+  window.setTimeout(function () {
+    if (!window.__enJsOk) document.documentElement.classList.remove('js');
+  }, 1500);
+  try {
+    var t = localStorage.getItem('ccowork.theme');
+    if (t !== 'deep' && t !== 'cloud') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'deep' : 'cloud';
+    }
+    document.body.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = (t === 'deep') ? 'dark' : 'light';
+    /* iOS Safari 15+ 用 theme-color 给工具栏/状态栏上色。不跟着主题翻，
+       深色页配浅色工具栏，割裂感很重。首帧就要定好，不能等 JS 就绪。 */
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', t === 'deep' ? '#030014' : '#F4F7FC');
+  } catch (e) {}
+})();
+</script>
+
+<div class="en-progress" id="enProgress" aria-hidden="true"></div>
+
+<div class="en-bg" aria-hidden="true">
+  <div class="en-bg-grid"></div>
+  <div class="en-blob b1"></div>
+  <div class="en-blob b2"></div>
+  <div class="en-blob b3"></div>
+</div>
+
+<!-- ===================== 导航 ===================== -->
+<header class="en-nav">
+  <div class="en-nav-in">
+    <a class="en-brand" href="./index.html">
+      <span class="en-brand-mark" aria-hidden="true">🐎</span>
+      <span class="en-brand-word">白驹<em> · 英语学习站</em></span>
+      <span class="en-brand-sub">词汇主线</span>
+    </a>
+    <nav class="en-nav-links" aria-label="主线导航">
+      <a href="vocab.html" class="is-active">词汇</a>
+      <a href="listening.html">听力</a>
+      <a href="reading.html">阅读</a>
+      <a href="index.html#library">资源库</a>
+    </nav>
+    <div class="en-nav-tools">
+      <a class="en-back" href="./index.html" aria-label="返回英语学习站首页" title="返回首页"><span class="en-back-word">首页</span> →</a>
+      <button class="en-theme" type="button" aria-label="切换到深色模式" title="深空纪元">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== 板块头 ===================== -->
+  <section class="en-thero" id="top">
+    <div class="en-wrap">
+      <div class="en-crumb">
+        <a href="./index.html">英语学习站</a><i>/</i><a href="./index.html#tracks">四条主线</a><i>/</i><span>主线 01 · 词汇</span>
+      </div>
+      <div class="en-thero-grid">
+        <div class="en-hero-copy">
+          <span class="en-eyebrow"><i aria-hidden="true"></i>Vocabulary · 主线 01<span class="en-eyebrow-date"> · 台账核验 2026-12-12</span></span>
+          <h1 class="en-h1">词汇：<span class="grad">分层记住，不硬背</span>。</h1>
+          <p class="en-lead">
+            这条主线只做三件事：用词频决定先学哪些词，用词根词族决定怎么归堆，
+            用词义关系决定怎么联想。释义与音标一律以公开词典数据为准，本站不自己编。
+            本主线收录 <b data-track-total>10</b> 条来源，全部官方或开源，词库文件一律不托管。
+          </p>
+          <ul class="en-claims">
+            <li class="en-claim" style="--tc:var(--en-c1)"><b data-track-total>10</b><span>条收录来源</span></li>
+            <li class="en-claim" style="--tc:var(--en-c3)"><b data-lic-ok>7</b><span>条可自由使用</span></li>
+            <li class="en-claim" style="--tc:var(--en-c4)"><b data-lic-warn>3</b><span>条待核验许可</span></li>
+            <li class="en-claim" style="--tc:var(--en-c2)"><b>77 万+</b><span>ECDICT 词条底库</span></li>
+          </ul>
+          <div class="en-cta">
+            <a class="en-btn en-btn-main" href="#list">看本主线来源
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="en-btn en-btn-ghost" href="#how">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+              四步怎么走
+            </a>
+          </div>
+        </div>
+
+        <div class="en-thero-art">
+          <div class="en-emblem">
+            <svg viewBox="0 0 420 360" role="img" aria-label="词族树示意：中心词根 port 向四个方向分叉出前缀词">
+              <defs>
+                <linearGradient id="vcG" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="380" y2="330">
+                  <stop stop-color="#4F8CFF"/><stop offset=".5" stop-color="#38B6FF"/><stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+                <filter id="vcSh" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#4F8CFF" flood-opacity=".24"/>
+                </filter>
+              </defs>
+              <circle cx="210" cy="180" r="148" fill="none" stroke="#4F8CFF" stroke-opacity=".14" stroke-width="1.5" stroke-dasharray="6 9"/>
+              <circle cx="210" cy="180" r="104" fill="none" stroke="#8B5CF6" stroke-opacity=".13" stroke-width="1.5"/>
+              <!-- 分叉线 -->
+              <g stroke="url(#vcG)" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".62">
+                <path d="M210 148C186 118 148 96 108 84"/>
+                <path d="M210 148c24-30 62-52 102-64"/>
+                <path d="M210 212c-24 30-62 52-102 64"/>
+                <path d="M210 212c24 30 62 52 102 64"/>
+              </g>
+              <!-- 中心词卡 -->
+              <g filter="url(#vcSh)">
+                <rect x="150" y="136" width="120" height="88" rx="22" fill="url(#vcG)"/>
+                <rect x="159" y="145" width="102" height="70" rx="16" fill="#fff" fill-opacity=".14"/>
+                <text x="210" y="182" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Georgia,'Times New Roman',serif">port</text>
+                <text x="210" y="203" text-anchor="middle" font-size="11.5" fill="#fff" fill-opacity=".92" font-family="Georgia,'Times New Roman',serif">词根 · 搬运</text>
+              </g>
+              <!-- 派生节点 -->
+              <g font-family="Georgia,'Times New Roman',serif" font-weight="700">
+                <circle cx="96" cy="76" r="27" fill="#fff" filter="url(#vcSh)"/>
+                <circle cx="96" cy="76" r="27" fill="none" stroke="url(#vcG)" stroke-width="2"/>
+                <text x="96" y="82" text-anchor="middle" font-size="14" fill="#4F8CFF">im-</text>
+                <circle cx="324" cy="76" r="27" fill="#fff" filter="url(#vcSh)"/>
+                <circle cx="324" cy="76" r="27" fill="none" stroke="url(#vcG)" stroke-width="2"/>
+                <text x="324" y="82" text-anchor="middle" font-size="14" fill="#8B5CF6">ex-</text>
+                <circle cx="96" cy="284" r="27" fill="#fff" filter="url(#vcSh)"/>
+                <circle cx="96" cy="284" r="27" fill="none" stroke="url(#vcG)" stroke-width="2"/>
+                <text x="96" y="290" text-anchor="middle" font-size="14" fill="#10B981">re-</text>
+                <circle cx="324" cy="284" r="27" fill="#fff" filter="url(#vcSh)"/>
+                <circle cx="324" cy="284" r="27" fill="none" stroke="url(#vcG)" stroke-width="2"/>
+                <text x="324" y="290" text-anchor="middle" font-size="13" fill="#FF7A59">trans-</text>
+              </g>
+              <g fill="#8B5CF6">
+                <circle class="en-star-tw" style="animation-delay:.4s" cx="210" cy="34" r="2.6"/>
+                <circle class="en-star-tw" style="animation-delay:1.3s" cx="210" cy="326" r="2.6"/>
+                <circle class="en-star-tw" style="animation-delay:.9s" cx="34" cy="180" r="2"/>
+                <circle class="en-star-tw" style="animation-delay:1.9s" cx="386" cy="180" r="2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 痛点 → 做法 ===================== -->
+  <section class="en-sec" id="why">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Why · 三个卡点</div>
+        <h2 class="en-h2">词汇学不动，多半不是记性差</h2>
+        <p class="en-sub">三个卡点各自对应一类数据。找对数据结构，同一个词表能省掉一半重复劳动。</p>
+      </div>
+      <div class="en-pain">
+        <article class="en-pain-card en-rise" style="--tc:var(--en-c1)">
+          <span class="tag">卡点 01</span>
+          <h3>背了就忘，因为顺序是随机的</h3>
+          <p>随手捡来的词表没有频率阶梯：前 2000 词和 GRE 生僻词混在一页，投入产出比自然差，复习也只能从头再来。</p>
+          <div class="en-fix"><b>怎么做</b>先按词频切三段——前 2000 / 2000–5000 / 5000 以上，用词频表对齐，再决定每段投入多少时间。</div>
+        </article>
+        <article class="en-pain-card en-rise" style="--tc:var(--en-c2)">
+          <span class="tag">卡点 02</span>
+          <h3>词形越多，脑子越乱</h3>
+          <p>一个词根会长出十几个派生词，逐个背等于把十几条互不相干的信息硬塞进来，第二天只剩模糊印象。</p>
+          <div class="en-fix"><b>怎么做</b>用词族树把派生词挂到同一根上，一堆词记一条构词逻辑，复习时问「还有哪些词用这个根」。</div>
+        </article>
+        <article class="en-pain-card en-rise" style="--tc:var(--en-c3)">
+          <span class="tag">卡点 03</span>
+          <h3>只知中文释义，不知关系</h3>
+          <p>同义、反义、上下位没有结构，写作文时明明「认识」这个词，还是挑不出合适的那个。</p>
+          <div class="en-fix"><b>怎么做</b>接词义网络数据，把每个新词都挂上一组关系：同义 2 个、反义 1 个、上位 1 个，成对记。</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 四步法 ===================== -->
+  <section class="en-sec" id="how">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Method · 四步</div>
+        <h2 class="en-h2">从词表到能用的四步</h2>
+        <p class="en-sub">每一步都指明用哪条来源，不用自己在资源里翻。顺序别跳：先定范围，再归堆。</p>
+      </div>
+      <div class="en-method">
+        <div class="en-mstep en-rise">
+          <div class="no">01</div>
+          <div>
+            <h3>定范围</h3>
+            <p>先取高频 2000 词做地基，再扩到 5000。超过 5000 的词不硬背，留给阅读时自然遇见。</p>
+            <span class="use">Google 10000 高频词表 · wordfreq</span>
+          </div>
+        </div>
+        <div class="en-mstep en-rise">
+          <div class="no">02</div>
+          <div>
+            <h3>建词族</h3>
+            <p>把目标词按词根归堆，一堆只记一条构词逻辑。遇到新词先问「它属于哪棵词树」。</p>
+            <span class="use">Word Tree · OpenEtymology · engra</span>
+          </div>
+        </div>
+        <div class="en-mstep en-rise">
+          <div class="no">03</div>
+          <div>
+            <h3>补释义</h3>
+            <p>每条词补音标、词性、CEFR 等级与考试标签。释义以公开词典数据为准，本站不自己写释义。</p>
+            <span class="use">ECDICT · Words-CEFR-Dataset</span>
+          </div>
+        </div>
+        <div class="en-mstep en-rise">
+          <div class="no">04</div>
+          <div>
+            <h3>连关系</h3>
+            <p>给每个词挂一组关系：同义 2 个、反义 1 个、上位 1 个。复习时问「它的反义是谁」，比问中文更有效。</p>
+            <span class="use">Open English WordNet · Linguabase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 资源清单（数据驱动） ===================== -->
+  <section class="en-sec" id="list">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">10 Sources · 本主线来源</div>
+        <h2 class="en-h2">词汇主线的 <span data-track-total>10</span> 条来源</h2>
+        <p class="en-sub">条数由台账 data/resources.json 计算，页面不写死。卡片右下角小圆点是链接实测状态：绿=实测可打开，灰=本机未验上（不是失效），红=确定失效。</p>
+      </div>
+      <div class="en-lib en-rise">
+        <div class="en-res-grid" id="enResGrid">
+          <div class="en-lib-state" id="enResState">正在读取资源台账…</div>
+        </div>
+        <noscript>
+          <div class="en-lib-state">
+            资源卡片需要启用 JavaScript 才能渲染。本主线全部 <b>10</b> 条来源为：
+            ECDICT 开源英汉词典数据库、wordfreq 多语言词频库、Google 10000 English 高频词表、
+            OpenEtymology 词源英语单词本、dwyl / english-words、Open English WordNet、
+            Linguabase 语义关系数据库、Words-CEFR-Dataset、engra 词根词缀数据库、Word Tree 单词树。
+            每条 canonical、许可与核验记录在同目录 <code>data/resources.json</code>。
+          </div>
+        </noscript>
+        <p class="en-lib-note" id="enLibNote"><b>核验时间 2026-12-12</b> · 许可不明者已标注「待核验」且只做外链 · 点击卡片右下角前往官方页</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 每日安排 ===================== -->
+  <section class="en-sec" id="sched">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Daily · 每天怎么练</div>
+        <h2 class="en-h2">每天 15 分钟，加一次周复盘</h2>
+        <p class="en-sub">这张表只用了本页收录的来源，不额外要求装软件、注册账号。做不到 15 分钟就砍到 5 分钟，别断。</p>
+      </div>
+      <div class="en-sched-wrap en-rise">
+        <table class="en-sched">
+          <thead>
+            <tr><th>时间</th><th>做什么</th><th>用哪条来源</th><th>时长</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>起床后</td>
+              <td>过 20 个高频词：<b>只看词形 + 音标</b>，先不看中文释义</td>
+              <td>Google 10000 高频词表 · ECDICT</td>
+              <td>5 分钟</td>
+            </tr>
+            <tr>
+              <td>通勤路上</td>
+              <td>听昨天那 20 个词在真实例句里的用法，跟读一遍</td>
+              <td>Tatoeba 多语言例句库（跨主线借用）</td>
+              <td>5 分钟</td>
+            </tr>
+            <tr>
+              <td>睡前</td>
+              <td>抽 5 个词，各写 1 个同义词 + 1 个反义词；写不出就去查关系数据</td>
+              <td>Open English WordNet · Linguabase</td>
+              <td>5 分钟</td>
+            </tr>
+            <tr>
+              <td>每周日</td>
+              <td>把本周记错的词挂到词族树上，整理成一棵「我自己的词树」</td>
+              <td>Word Tree · OpenEtymology · engra</td>
+              <td>20 分钟</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="en-note-bad en-rise">
+        <b>别这么做：</b>把 10 条来源全下载下来再开始学。本站不托管任何词库文件，也不需要你下载——
+        先从词频表取前 2000 词，用能打开的那几条来源就够了。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== 边界 ===================== -->
+  <section class="en-sec" id="scope">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Scope · 边界</div>
+        <h2 class="en-h2">这条主线能做到哪、做不到哪</h2>
+        <p class="en-sub">写清楚边界，比喊「海量词库」有用。下面四条都是硬口径。</p>
+      </div>
+      <div class="en-scope">
+        <div class="en-scope-item en-rise" style="--tc:var(--en-c1)">
+          <h3>不托管词库文件</h3>
+          <p>词表、释义、词义关系数据全部只做元数据展示 + 官方外链，本站不提供任何词库下载，也不镜像。</p>
+        </div>
+        <div class="en-scope-item en-rise" style="--tc:var(--en-c3)">
+          <h3>许可分级不模糊</h3>
+          <p>可自由使用（MIT / CC0 / CC BY / Unlicense）与「待核验」分开标。待核验的只外链、不复制内容、不批量抓取。</p>
+        </div>
+        <div class="en-scope-item en-rise" style="--tc:var(--en-c2)">
+          <h3>规模数字以官方为准</h3>
+          <p>页面上「77 万词条」「2.5 亿+ 词间关系」这类数字抄自官方说明，不是本站统计，官方改了以官方为准。</p>
+        </div>
+        <div class="en-scope-item en-rise" style="--tc:var(--en-c4)">
+          <h3>失效会标出来</h3>
+          <p>链接状态由实测脚本写入：未验上的标灰点并写明原因（本机链路 / 反爬），确定失效的标红点，不假装正常。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 下一站 ===================== -->
+  <section class="en-sec" id="next">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Next · 下一站</div>
+        <h2 class="en-h2">词认得之后，去练输入</h2>
+        <p class="en-sub">词汇是地基，听力和阅读才是把词变成能力的两个入口。</p>
+      </div>
+      <div class="en-cross">
+        <a href="listening.html" class="en-rise" style="--tc:var(--en-c2)">
+          <div class="cv-en">Next 02</div>
+          <h3>听力主线</h3>
+          <p>慢速新闻、短节目、有声书、例句音频四档坡度，配盲听→核对→跟读三段法。</p>
+          <span class="go">去看听力主线 →</span>
+        </a>
+        <a href="reading.html" class="en-rise" style="--tc:var(--en-c3)">
+          <div class="cv-en">Next 03</div>
+          <h3>阅读主线</h3>
+          <p>简单百科到公共领域原著四级递进，精读三遍法，材料全部公共领域或开放课程。</p>
+          <span class="go">去看阅读主线 →</span>
+        </a>
+        <a href="index.html#library" class="en-rise" style="--tc:var(--en-c1)">
+          <div class="cv-en">All</div>
+          <h3>全部 20 条来源</h3>
+          <p>回到资源库按分类筛选，四条主线的来源都能在同一张表里按许可与核验时间查看。</p>
+          <span class="go">回到资源库 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="en-foot">
+  <div class="en-wrap">
+    <div class="en-foot-grid">
+      <div class="en-foot-brand">
+        <a class="en-brand" href="./index.html">
+          <span class="en-brand-mark" aria-hidden="true">🐎</span>
+          <span class="en-brand-word">白驹<em> · 英语学习站</em></span>
+        </a>
+        <p>把英语学成可验证的样子。词汇、听力、阅读、综合工具四条主线，官方与开源来源、每条带出处、全站矢量呈现。</p>
+        <div class="en-site-nav">
+          <a class="cur" href="./index.html">英语学习站</a>
+          <a href="/linguavista/">环球语堂 →</a>
+          <a href="/">白驹主站 →</a>
+        </div>
+      </div>
+      <div class="en-foot-col">
+        <h4>主线</h4>
+        <a href="vocab.html">词汇</a>
+        <a href="listening.html">听力</a>
+        <a href="reading.html">阅读</a>
+        <a href="index.html#tracks">综合工具</a>
+      </div>
+      <div class="en-foot-col">
+        <h4>本页</h4>
+        <a href="#why">三个卡点</a>
+        <a href="#how">四步法</a>
+        <a href="#list">本主线来源</a>
+        <a href="#sched">每日安排</a>
+      </div>
+      <div class="en-foot-col">
+        <h4>支持</h4>
+        <a href="index.html#support">应急预案</a>
+        <a href="index.html#support">邮件反馈</a>
+        <a href="index.html#support">版权说明</a>
+        <a href="index.html#support">更新说明</a>
+      </div>
+    </div>
+    <div class="en-foot-bot">
+      <span>© 2026 白驹 ccowork · 英语学习站</span>
+      <span class="en-disc">本站不提供生成式 AI 服务 · 第三方资源仅作元数据展示与官方外链 · AI 功能遵循 BYOK 原则</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/english.js"></script>
+<script src="/assets/baiju-gate.js?v=20261212a"></script>
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta property="og:description" content="白驹 · 英语学习站：词汇、听力、阅读、综合工具四条主线，收录 20 条能查到出处、许可与核验时间的官方与开源资源。本站只做元数据与官方外链，不托管第三方全文。">
+<meta name="keywords" content="白驹 · 英语学习站,白驹 ccowork,ccowork,AI 工具,智能体">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F4F7FC">
+<!-- iOS：不把正文里的数字自动识别成电话号码（会变蓝色带下划线） -->
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>英语学习站 · 白驹 ccowork</title>
+<meta name="description" content="白驹 · 英语学习站：词汇、听力、阅读、综合工具四条主线，收录 20 条能查到出处、许可与核验时间的官方与开源资源。本站只做元数据与官方外链，不托管第三方全文。">
+<!-- 2026-12-12 三审通过，随主站发布：允许搜索引擎收录（此前为屏蔽态，english/ 也曾被 prepare-deploy 整目录排除） -->
+<meta name="robots" content="index,follow">
+<!-- canonical 由 scripts/gen-seo.mjs 依 site.config.json.siteBase 统一生成，此处不写死，避免双 canonical -->
+<link rel="stylesheet" href="/theme-cloud.css">
+<link rel="stylesheet" href="assets/css/english.css">
+<meta name="twitter:description" content="白驹 · 英语学习站：词汇、听力、阅读、综合工具四条主线，收录 20 条能查到出处、许可与核验时间的官方与开源资源。本站只做元数据与官方外链，不托管第三方全文。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/english/index.html">
+<meta property="og:title" content="英语学习站 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/english/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="英语学习站 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body data-theme="cloud">
+<script>
+/* 首帧定主题：必须在这里（body 已存在、内容未渲染）——放 head 里 body 还不存在，放 DOMContentLoaded 会闪一下 */
+(function () {
+  /* js 标记：动画只对「JS 已就绪」的页面生效，JS 挂了内容也完整可见。
+     但只有标记还不够 —— 若 english.js 本身 404 或执行中途抛错，
+     .en-rise 会一直停在 opacity:0。所以这里挂一个看门狗：
+     1.5s 内没收到就绪信号，就把 .js 摘掉，强制全部内容可见。 */
+  document.documentElement.classList.add('js');
+  window.__enJsOk = false;
+  window.setTimeout(function () {
+    if (!window.__enJsOk) document.documentElement.classList.remove('js');
+  }, 1500);
+  try {
+    var t = localStorage.getItem('ccowork.theme');
+    if (t !== 'deep' && t !== 'cloud') {
+      t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'deep' : 'cloud';
+    }
+    document.body.setAttribute('data-theme', t);
+    document.documentElement.style.colorScheme = (t === 'deep') ? 'dark' : 'light';
+    /* iOS Safari 15+ 用 theme-color 给工具栏/状态栏上色。不跟着主题翻，
+       深色页配浅色工具栏，割裂感很重。首帧就要定好，不能等 JS 就绪。 */
+    var mt = document.querySelector('meta[name="theme-color"]');
+    if (mt) mt.setAttribute('content', t === 'deep' ? '#030014' : '#F4F7FC');
+  } catch (e) {}
+})();
+</script>
+
+<div class="en-progress" id="enProgress" aria-hidden="true"></div>
+
+<!-- 动态背景：直角网格 + 三光斑漂移 -->
+<div class="en-bg" aria-hidden="true">
+  <div class="en-bg-grid"></div>
+  <div class="en-blob b1"></div>
+  <div class="en-blob b2"></div>
+  <div class="en-blob b3"></div>
+</div>
+
+<!-- ===================== 导航 ===================== -->
+<header class="en-nav">
+  <div class="en-nav-in">
+    <a class="en-brand" href="./">
+      <span class="en-brand-mark" aria-hidden="true">🐎</span>
+      <span class="en-brand-word">白驹<em> · 英语学习站</em></span>
+      <span class="en-brand-sub">独立子站</span>
+    </a>
+    <nav class="en-nav-links" aria-label="页面导航">
+      <a href="#tracks">四条主线</a>
+      <a href="#library">资源库</a>
+      <a href="#route">学习路线</a>
+      <a href="#dist">来源构成</a>
+      <a href="#daily">每日更新</a>
+    </nav>
+    <div class="en-nav-tools">
+      <a class="en-back" href="/" aria-label="返回白驹主站" title="返回白驹主站"><span class="en-back-word">主站</span> →</a>
+      <button class="en-theme" type="button" aria-label="切换到深色模式" title="深空纪元">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== Hero ===================== -->
+  <section class="en-hero" id="home">
+    <div class="en-wrap">
+      <div class="en-hero-grid">
+        <div class="en-hero-copy">
+          <span class="en-eyebrow"><i aria-hidden="true"></i>白驹 ccowork · 英语学习独立站<span class="en-eyebrow-date"> · 台账核验 2026-12-12</span></span>
+          <h1 class="en-h1">把英语，学成<br><span class="grad">可验证的样子</span>。</h1>
+          <div class="en-type" aria-label="站点范围">
+            <span class="en-type-text" id="enType"></span><span class="en-cursor" aria-hidden="true"></span>
+          </div>
+          <p class="en-lead">
+            词汇、听力、阅读、综合工具四条主线，20 条资源全部来自官方与开源渠道，
+            每条都带机构全称、许可名与版本、核验时间与直达链接。哪条断了、哪条停更，这里会标出来。
+          </p>
+          <div class="en-cta">
+            <a class="en-btn en-btn-main" href="#library">进入资源库
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="en-btn en-btn-ghost" href="#route">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+              查看学习路线
+            </a>
+          </div>
+        </div>
+
+        <div class="en-hero-art" id="enHeroArt">
+          <div class="en-art-card" id="enArtCard">
+            <!-- 矢量场景：双环轨道 + 3D 单词卡 + 发音波形 + 地球 + 字母气泡 + 耳机 + 星点 -->
+            <svg viewBox="0 0 480 400" role="img" aria-label="双环轨道环绕着一张单词卡，旁边是发音波形与字母气泡">
+              <defs>
+                <!-- 必须 userSpaceOnUse：波形是垂直线，bbox 宽为 0，
+                     objectBoundingBox 渐变对这类线解析不出来，整条线会消失 -->
+                <linearGradient id="enG1" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="420" y2="360">
+                  <stop offset="0" stop-color="#4F8CFF"/><stop offset=".5" stop-color="#38B6FF"/><stop offset="1" stop-color="#8B5CF6"/>
+                </linearGradient>
+                <linearGradient id="enG2" gradientUnits="userSpaceOnUse" x1="80" y1="30" x2="410" y2="180">
+                  <stop stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".74"/>
+                </linearGradient>
+                <linearGradient id="enG3" gradientUnits="userSpaceOnUse" x1="370" y1="255" x2="415" y2="300">
+                  <stop stop-color="#10B981"/><stop offset="1" stop-color="#38B6FF"/>
+                </linearGradient>
+                <filter id="enSh" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4F8CFF" flood-opacity=".26"/>
+                </filter>
+              </defs>
+              <!-- 双环轨道 -->
+              <circle cx="240" cy="200" r="160" fill="none" stroke="#4F8CFF" stroke-opacity=".16" stroke-width="1.5" stroke-dasharray="6 9"/>
+              <circle cx="240" cy="200" r="116" fill="none" stroke="#8B5CF6" stroke-opacity=".16" stroke-width="1.5"/>
+              <g class="en-orbit-a">
+                <circle cx="240" cy="40" r="6" fill="url(#enG1)"/>
+                <circle cx="400" cy="200" r="4.5" fill="#8B5CF6"/>
+                <circle cx="240" cy="360" r="5.5" fill="#38B6FF"/>
+                <circle cx="80" cy="200" r="4.5" fill="#10B981"/>
+              </g>
+              <g class="en-orbit-b">
+                <circle cx="240" cy="84" r="3.5" fill="#FF7A59"/>
+                <circle cx="356" cy="200" r="3.5" fill="#38B6FF"/>
+                <circle cx="240" cy="316" r="3.5" fill="#8B5CF6"/>
+                <circle cx="124" cy="200" r="3.5" fill="#4F8CFF"/>
+              </g>
+              <!-- 地球经纬 -->
+              <g transform="translate(394,88)" opacity=".9">
+                <circle r="32" fill="none" stroke="#38B6FF" stroke-width="1.5" stroke-opacity=".5"/>
+                <ellipse rx="13" ry="32" fill="none" stroke="#38B6FF" stroke-width="1.2" stroke-opacity=".4"/>
+                <ellipse rx="25" ry="32" fill="none" stroke="#38B6FF" stroke-width="1" stroke-opacity=".3"/>
+                <path d="M-32 0h64M-28 -15h56M-28 15h56" stroke="#38B6FF" stroke-width="1" stroke-opacity=".35"/>
+              </g>
+              <!-- 主单词卡 -->
+              <g class="en-wordcard" filter="url(#enSh)">
+                <rect x="142" y="112" width="196" height="126" rx="22" fill="url(#enG1)"/>
+                <rect x="154" y="124" width="172" height="102" rx="16" fill="#fff" fill-opacity=".13"/>
+                <text x="240" y="180" text-anchor="middle" font-size="42" font-weight="800" fill="#fff" font-family="Georgia,'Times New Roman',serif">Word</text>
+                <path d="M198 206h84" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+                <text x="240" y="226" text-anchor="middle" font-size="13" fill="#fff" fill-opacity=".92" font-family="Georgia,'Times New Roman',serif">/wɜːd/  n. 单词</text>
+              </g>
+              <!-- 发音波形（律动，延迟错开） -->
+              <g stroke="url(#enG1)" stroke-width="4.5" stroke-linecap="round">
+                <line class="en-wave-bar" style="animation-delay:0s"    x1="174" y1="288" x2="174" y2="314"/>
+                <line class="en-wave-bar" style="animation-delay:.1s"   x1="190" y1="280" x2="190" y2="322"/>
+                <line class="en-wave-bar" style="animation-delay:.2s"   x1="206" y1="270" x2="206" y2="332"/>
+                <line class="en-wave-bar" style="animation-delay:.3s"   x1="222" y1="282" x2="222" y2="318"/>
+                <line class="en-wave-bar" style="animation-delay:.15s"  x1="238" y1="264" x2="238" y2="336"/>
+                <line class="en-wave-bar" style="animation-delay:.25s"  x1="254" y1="278" x2="254" y2="322"/>
+                <line class="en-wave-bar" style="animation-delay:.35s"  x1="270" y1="270" x2="270" y2="330"/>
+                <line class="en-wave-bar" style="animation-delay:.05s"  x1="286" y1="284" x2="286" y2="316"/>
+                <line class="en-wave-bar" style="animation-delay:.2s"   x1="302" y1="288" x2="302" y2="312"/>
+              </g>
+              <!-- 漂浮字母气泡 -->
+              <g font-weight="800" font-family="Georgia,'Times New Roman',serif">
+                <circle cx="242" cy="50" r="23" fill="url(#enG2)" filter="url(#enSh)"/>
+                <text x="242" y="58" text-anchor="middle" font-size="21" fill="#4F8CFF">Aa</text>
+                <circle cx="398" cy="152" r="21" fill="url(#enG2)" filter="url(#enSh)"/>
+                <text x="398" y="160" text-anchor="middle" font-size="18" fill="#8B5CF6">Bb</text>
+                <circle cx="84" cy="166" r="20" fill="url(#enG2)" filter="url(#enSh)"/>
+                <text x="84" y="174" text-anchor="middle" font-size="17" fill="#0891B2">Cc</text>
+              </g>
+              <!-- 耳机节点 -->
+              <circle cx="392" cy="278" r="25" fill="url(#enG3)" filter="url(#enSh)"/>
+              <g transform="translate(381,267)" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+                <path d="M4 13v-3a8 8 0 0 1 16 0v3"/>
+                <rect x="2" y="12" width="5" height="8" rx="2" fill="#fff" stroke="none"/>
+                <rect x="17" y="12" width="5" height="8" rx="2" fill="#fff" stroke="none"/>
+              </g>
+              <!-- 星点 -->
+              <g fill="#8B5CF6">
+                <circle class="en-star-tw" style="animation-delay:.3s" cx="112" cy="300" r="2.8"/>
+                <circle class="en-star-tw" style="animation-delay:1.2s" cx="350" cy="58" r="2.8"/>
+                <circle class="en-star-tw" style="animation-delay:.8s" cx="66" cy="240" r="2"/>
+                <circle class="en-star-tw" style="animation-delay:1.8s" cx="320" cy="50" r="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="en-float f1" aria-hidden="true">
+            <span class="ic" style="background:linear-gradient(135deg,#4F8CFF,#38B6FF)">Aa</span>
+            <span>词根词缀<span class="en-xs">系统记忆法</span></span>
+          </div>
+          <div class="en-float f2" aria-hidden="true">
+            <span class="ic" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">🎧</span>
+            <span>精听训练<span class="en-xs">官方音频源</span></span>
+          </div>
+          <div class="en-float f3" aria-hidden="true">
+            <span class="ic" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">✓</span>
+            <span>出处可查<span class="en-xs">六件套齐全</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 统计条 ===================== -->
+  <div class="en-stats">
+    <div class="en-wrap">
+      <div class="en-stats-in en-rise">
+        <div class="en-stat"><b data-count="20">20</b><span>条已收录来源</span></div>
+        <div class="en-stat"><b>77 万+</b><span>ECDICT 词条</span></div>
+        <div class="en-stat"><b>2.5 亿+</b><span>开放词间关系</span></div>
+        <div class="en-stat"><b>4 项</b><span>技能主线</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 四条主线 ===================== -->
+  <section class="en-sec" id="tracks">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Four Tracks · 四条主线</div>
+        <h2 class="en-h2">词汇 · 听力 · 阅读 · 综合工具</h2>
+        <p class="en-sub">四条主线各自成体系，官方与开源来源优先。条目数取自资源台账实测，不手写。</p>
+      </div>
+      <div class="en-tracks">
+        <a class="en-track en-rise" style="--cc:var(--en-c1)" data-track="词汇" href="vocab.html" title="进入词汇主线">
+          <div class="en-track-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="en-en">Vocabulary</div>
+          <h3>词汇</h3>
+          <p>词频表、释义库、词根词缀与词义关系数据，按许可分级收录，标注版本与规模。</p>
+          <div class="en-track-meta"><b data-track-count>10 条</b><span>77 万+ 词条</span></div>
+          <div class="en-track-go">进入词汇主线 →</div>
+        </a>
+        <a class="en-track en-rise" style="--cc:var(--en-c2)" data-track="听力" href="listening.html" title="进入听力主线">
+          <div class="en-track-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+          <div class="en-en">Listening</div>
+          <h3>听力</h3>
+          <p>公开音频语料与有声书，只做官方外链，不二次分发任何音频文件。</p>
+          <div class="en-track-meta"><b data-track-count>4 条</b><span>7500+ 篇</span></div>
+          <div class="en-track-go">进入听力主线 →</div>
+        </a>
+        <a class="en-track en-rise" style="--cc:var(--en-c3)" data-track="阅读" href="reading.html" title="进入阅读主线">
+          <div class="en-track-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+          <div class="en-en">Reading</div>
+          <h3>阅读</h3>
+          <p>公共领域原著、简单英语百科与开放课程，附难度与篇幅，按可读性递进。</p>
+          <div class="en-track-meta"><b data-track-count>4 条</b><span>77000+ 册</span></div>
+          <div class="en-track-go">进入阅读主线 →</div>
+        </a>
+        <a class="en-track en-rise" style="--cc:var(--en-c4)" data-track="综合工具" href="#library" title="到资源库看综合工具">
+          <div class="en-track-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+          <div class="en-en">Tooling</div>
+          <h3>综合工具</h3>
+          <p>开源词典、标注与写作练习工具，只跳官方源，不托管第三方安装包。</p>
+          <div class="en-track-meta"><b data-track-count>2 条</b><span>含写作练习</span></div>
+          <div class="en-track-go">到资源库筛选 →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 资源库 ===================== -->
+  <section class="en-sec" id="library">
+    <div class="en-wrap">
+      <div class="en-sec-head en-rise">
+        <div class="en-kicker">Open Library · 开源资源库</div>
+        <h2 class="en-h2">每一条，都能查到出处</h2>
+        <p class="en-sub">每条资源都记：机构官方全称 · canonical · 许可名与版本 · 采集与核验时间 · 结论 · 失效标记。本站不托管任何第三方全文。</p>
+      </div>
+      <div class="en-lib en-rise">
+        <div class="en-tabs" id="enTabs" role="tablist" aria-label="按分类筛选资源"></div>
+        <div class="en-res-grid" id="enResGrid">
+          <div class="en-lib-state" id="enResState">正在读取资源台账…</div>
+        </div>
+        <noscript>
+          <div class="en-lib-state">
+            资源卡片需要启用 JavaScript 才能按分类浏览。全部 20 条官方与开源来源为：
+            ECDICT 开源英汉词典数据库、wordfreq 多语言词频库、Google 10000 English 高频词表、
+            OpenEtymology 词源英语单词本、dwyl / english-words、Open English WordNet、
+            Linguabase 语义关系数据库、Words-CEFR-Dataset、engra 词根词缀数据库、Word Tree 单词树、
+            VOA Learning English、BBC Learning English、LibriVox 公共领域有声书、Tatoeba 多语言例句库、
+            Project Gutenberg 古腾堡计划、Simple English Wikipedia、MIT OpenCourseWare、
+            Wikimedia APIs / Wikifeeds、Free English Learning Tools、English-study 中文学习指南。
+            每条 canonical 与许可记录在同目录 <code>data/resources.json</code>。
+          </div>
+        </noscript>
+        <p class="en-lib-note" id="enLibNote">
+          <b>核验时间 2026-12-12</b> · 许可不明者已标注「待核验」且只做外链 · 点击卡片右下角前往官方页
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 学习路线 ===================== -->
+  <section class="en-sec" id="route">
+    <div class="en-wrap">
+      <div class="en-path-wrap en-rise">
+        <div class="en-sec-head center" style="margin-bottom:6px">
+          <div class="en-kicker">Roadmap · 学习路线</div>
+          <h2 class="en-h2">一条路线，从入门到进阶</h2>
+          <p class="en-sub">不用自己规划，照着走就行。每个阶段配对应主线资源，学完再进下一关。</p>
+        </div>
+        <div class="en-path" id="enPath">
+          <div class="en-path-line" id="enPathLine" aria-hidden="true"></div>
+          <div class="en-step en-rise">
+            <div class="en-step-dot" style="--sc:#4F8CFF">🌱</div>
+            <div class="en-lv">Stage 01</div>
+            <h3>打基础</h3>
+            <p>高频词表 + 最小对立体辨音<br>把音和形对上，建立习惯</p>
+          </div>
+          <div class="en-step en-rise">
+            <div class="en-step-dot" style="--sc:#38B6FF">🔤</div>
+            <div class="en-lv">Stage 02</div>
+            <h3>练输入</h3>
+            <p>精听 + 分级阅读<br>可理解输入持续累积</p>
+          </div>
+          <div class="en-step en-rise">
+            <div class="en-step-dot" style="--sc:#8B5CF6">✍️</div>
+            <div class="en-lv">Stage 03</div>
+            <h3>练输出</h3>
+            <p>例句仿写 + 复述改写<br>把输入转成能力</p>
+          </div>
+          <div class="en-step en-rise">
+            <div class="en-step-dot" style="--sc:#FF7A59">🎯</div>
+            <div class="en-lv">Stage 04</div>
+            <h3>冲目标</h3>
+            <p>真题 + 开放课程<br>应试与实际应用并进</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 来源构成 ===================== -->
+  <section class="en-sec" id="dist">
+    <div class="en-wrap">
+      <div class="en-dist en-rise">
+        <div class="en-dist-grid">
+          <div class="en-dist-txt">
+            <div class="en-kicker">Distribution · 来源构成</div>
+            <h2>一眼看清资源版图</h2>
+            <p>按四条主线归类，图表全矢量绘制，进入视口即动态生长，缩放不糊。数字直接来自台账，页面声称多少就渲染多少。</p>
+            <div class="en-legend-grid" id="enLegend"></div>
+          </div>
+          <div class="en-dist-chart">
+            <div class="en-donut">
+              <svg viewBox="0 0 200 200" role="img" aria-label="四条主线占比环形图" id="enDonut">
+                <circle cx="100" cy="100" r="76" fill="none" stroke="#ffffff14" stroke-width="26"/>
+                <circle class="seg" data-cat="词汇" cx="100" cy="100" r="76" fill="none" stroke="#4F8CFF" stroke-width="26" stroke-dasharray="239.4 477.5"/>
+                <circle class="seg" data-cat="听力" cx="100" cy="100" r="76" fill="none" stroke="#8B5CF6" stroke-width="26" stroke-dasharray="95.5 477.5" stroke-dashoffset="-239.4"/>
+                <circle class="seg" data-cat="阅读" cx="100" cy="100" r="76" fill="none" stroke="#10B981" stroke-width="26" stroke-dasharray="95.5 477.5" stroke-dashoffset="-334.9"/>
+                <circle class="seg" data-cat="综合工具" cx="100" cy="100" r="76" fill="none" stroke="#FF7A59" stroke-width="26" stroke-dasharray="47.7 477.5" stroke-dashoffset="-430.4"/>
+              </svg>
+              <div class="mid"><b data-count="20">20</b><span>条已收录</span></div>
+            </div>
+            <div class="en-bars" id="enBars">
+              <div class="en-bar-row" data-cat="词汇"><div class="lbl"><span>词汇</span><span>10</span></div><div class="en-bar-track"><div class="en-bar-fill" style="width:100%"></div></div></div>
+              <div class="en-bar-row" data-cat="听力"><div class="lbl"><span>听力</span><span>4</span></div><div class="en-bar-track"><div class="en-bar-fill" style="width:40%"></div></div></div>
+              <div class="en-bar-row" data-cat="阅读"><div class="lbl"><span>阅读</span><span>4</span></div><div class="en-bar-track"><div class="en-bar-fill" style="width:40%"></div></div></div>
+              <div class="en-bar-row" data-cat="综合工具"><div class="lbl"><span>综合工具</span><span>2</span></div><div class="en-bar-track"><div class="en-bar-fill" style="width:20%"></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 每日更新 ===================== -->
+  <section class="en-sec" id="daily">
+    <div class="en-wrap">
+      <div class="en-sec-head center en-rise">
+        <div class="en-kicker">Daily · 每日更新</div>
+        <h2 class="en-h2">每天都有新东西</h2>
+        <p class="en-sub">日更不是转发：第三方资源只更新元数据与链接状态，不改写原文。做了就是做了，没做完就写没做完。</p>
+      </div>
+      <div class="en-cards-3">
+        <article class="en-post en-rise">
+          <div class="en-post-cover">
+            <span class="en-post-tag">核验</span>
+            <svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="enP1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="140"><stop stop-color="#4F8CFF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+              <rect width="360" height="140" fill="url(#enP1)"/>
+              <g class="en-orbit-a" style="transform-box:view-box;transform-origin:180px 70px">
+                <circle cx="180" cy="18" r="5.5" fill="#fff" opacity=".75"/>
+                <circle cx="238" cy="70" r="3.5" fill="#fff" opacity=".55"/>
+              </g>
+              <text x="180" y="88" text-anchor="middle" font-size="46" font-weight="800" fill="#fff" font-family="Georgia,'Times New Roman',serif" opacity=".96">Aa Bb</text>
+            </svg>
+          </div>
+          <div class="en-post-body">
+            <h3>20 条台账已完成六件套核验</h3>
+            <p>出处、canonical、许可与版本、采集核验时间、结论、失效标记逐条补齐；hosted 全部关闭，只做官方外链。</p>
+            <div class="en-post-meta"><span class="who"><i>✓</i>已完成</span><span>12-12</span></div>
+          </div>
+        </article>
+        <article class="en-post en-rise">
+          <div class="en-post-cover">
+            <span class="en-post-tag">资源库</span>
+            <svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="enP2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="140"><stop stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
+              <rect width="360" height="140" fill="url(#enP2)"/>
+              <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".95">
+                <line class="en-wave-bar" style="animation-delay:0s" x1="122" y1="62" x2="122" y2="82"/>
+                <line class="en-wave-bar" style="animation-delay:.1s" x1="140" y1="50" x2="140" y2="94"/>
+                <line class="en-wave-bar" style="animation-delay:.2s" x1="158" y1="38" x2="158" y2="106"/>
+                <line class="en-wave-bar" style="animation-delay:.3s" x1="176" y1="54" x2="176" y2="90"/>
+                <line class="en-wave-bar" style="animation-delay:.15s" x1="194" y1="44" x2="194" y2="100"/>
+                <line class="en-wave-bar" style="animation-delay:.25s" x1="212" y1="60" x2="212" y2="84"/>
+                <line class="en-wave-bar" style="animation-delay:.05s" x1="230" y1="50" x2="230" y2="94"/>
+              </g>
+            </svg>
+          </div>
+          <div class="en-post-body">
+            <h3>三条主线已各自成页，链接状态按实测标注</h3>
+            <p>词汇 / 听力 / 阅读三个板块页已上线，各带卡点、方法与每日安排。外链由实测脚本逐条探测：能打开的标绿，本机链路拦掉的标灰并写明原因——不写成「全部可达」。</p>
+            <div class="en-post-meta"><span class="who"><i>◐</i>进行中</span><span>12-12</span></div>
+          </div>
+        </article>
+        <article class="en-post en-rise">
+          <div class="en-post-cover">
+            <span class="en-post-tag">路线</span>
+            <svg viewBox="0 0 360 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="enP3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="140"><stop stop-color="#38B6FF"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>
+              <rect width="360" height="140" fill="url(#enP3)"/>
+              <!-- 递增柱 + 上升箭头：表示「阶段递进」，不用代码尖括号（那是写作/代码的语义） -->
+              <g fill="#fff" opacity=".92">
+                <rect x="118" y="82" width="17" height="32" rx="4"/>
+                <rect x="150" y="66" width="17" height="48" rx="4"/>
+                <rect x="182" y="48" width="17" height="66" rx="4"/>
+              </g>
+              <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+                <path d="M214 62l16-14M230 48h-13M230 48v13"/>
+              </g>
+            </svg>
+          </div>
+          <div class="en-post-body">
+            <h3>四阶段路线框架已定，书目与检查点待填</h3>
+            <p>打基础 → 练输入 → 练输出 → 冲目标，每阶段绑定的具体资源与时长还在整理，填完才替换这里的说明。</p>
+            <div class="en-post-meta"><span class="who"><i>○</i>待填</span><span>12-12</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 支持 / FAQ ===================== -->
+  <section class="en-sec" id="support">
+    <div class="en-wrap">
+      <div class="en-support en-rise">
+        <div class="en-support-grid">
+          <div class="en-supp">
+            <div class="en-kicker">Support · 资源中心</div>
+            <h2>遇到问题？先看看这里</h2>
+            <p>高频问题都整理成了预案，先自助排查；解决不了走邮件人工回复。本站不提供生成式 AI 自动应答服务。</p>
+            <div class="en-help">
+              <div class="en-help-btn">
+                <span class="hi" style="background:linear-gradient(135deg,#4F8CFF,#38B6FF)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 1 1 5 2c-.9 1-2.1 1.5-2.1 3M12 17h.01"/></svg>
+                </span>
+                <span><b>应急预案库</b><span class="en-xs">高频问题自助排查 · 见右侧</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+              <div class="en-help-btn">
+                <span class="hi" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7 10-7"/></svg>
+                </span>
+                <span><b>邮件反馈</b><span class="en-xs">ntcs3613&#64;agent&#46;qq&#46;com</span></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+              </div>
+            </div>
+            <div class="en-site-nav">
+              <a class="cur" href="./">英语学习站</a>
+              <a href="/linguavista/">环球语堂 →</a>
+              <a href="/">白驹主站 →</a>
+            </div>
+          </div>
+          <div class="en-faq">
+            <details open>
+              <summary><i>?</i>资源链接打不开怎么办？</summary>
+              <p>先确认复制的是完整官方链接；若仍打不开，多为官方站点临时维护。把资源名称发到上面的邮箱，我们核验后会更新该条的链接状态标记，不会悄悄删掉。</p>
+            </details>
+            <details>
+              <summary><i>?</i>这里的资源需要付费或登录吗？</summary>
+              <p>本站只做官方与开源来源的元数据展示和外链，不托管内容、不代持任何密钥。是否需要付费或登录以对应官方站点为准，本站不提供生成式 AI 服务。</p>
+            </details>
+            <details>
+              <summary><i>?</i>资源是每天更新吗？会不会断更？</summary>
+              <p>台账按日复核，每条资源标注采集与核验时间。第三方资源的正文与许可归原站，我们只更新元数据与链接状态；自有解读由本站重写。若某天没更新，会保留记录并补更，不会静默跳过。</p>
+            </details>
+            <details>
+              <summary><i>?</i>版权和来源怎么保证？</summary>
+              <p>所有资料来自官方或明确开源渠道；许可不明的一律只做元数据与官方外链，不托管全文。每条都写明机构全称、许可名与版本、数据规模与核验时间。</p>
+            </details>
+            <details>
+              <summary><i>?</i>如何反馈错误或推荐新资源？</summary>
+              <p>直接发邮件到 ntcs3613&#64;agent&#46;qq&#46;com，附上资源名称与官方链接。我们会在下一个更新日核验，通过就纳入台账并标出来源。</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== 页脚 ===================== -->
+<footer class="en-foot">
+  <div class="en-wrap">
+    <div class="en-foot-grid">
+      <div class="en-foot-brand">
+        <a class="en-brand" href="./">
+          <span class="en-brand-mark" aria-hidden="true">🐎</span>
+          <span class="en-brand-word">白驹<em> · 英语学习站</em></span>
+        </a>
+        <p>把英语学成可验证的样子。词汇、听力、阅读、综合工具四条主线，官方与开源来源、每条带出处、全站矢量呈现。</p>
+        <div class="en-site-nav">
+          <a class="cur" href="./">英语学习站</a>
+          <a href="/linguavista/">环球语堂 →</a>
+          <a href="/">白驹主站 →</a>
+        </div>
+      </div>
+      <div class="en-foot-col">
+        <h4>主线</h4>
+        <a href="vocab.html">词汇</a>
+        <a href="listening.html">听力</a>
+        <a href="reading.html">阅读</a>
+        <a href="#library">综合工具</a>
+      </div>
+      <div class="en-foot-col">
+        <h4>站点</h4>
+        <a href="#library">开源资源库</a>
+        <a href="#route">学习路线</a>
+        <a href="#dist">来源构成</a>
+        <a href="#daily">每日更新</a>
+      </div>
+      <div class="en-foot-col">
+        <h4>支持</h4>
+        <a href="#support">应急预案</a>
+        <a href="#support">邮件反馈</a>
+        <a href="#support">版权说明</a>
+        <a href="#support">更新说明</a>
+      </div>
+    </div>
+    <div class="en-foot-bot">
+      <span>© 2026 白驹 ccowork · 英语学习站</span>
+      <span class="en-disc">本站不提供生成式 AI 服务 · 第三方资源仅作元数据展示与官方外链 · AI 功能遵循 BYOK 原则</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/english.js"></script>
+<script src="/assets/baiju-gate.js?v=20261212a"></script>
+</body>
+</html>

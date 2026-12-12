@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="2026 年 12 月 10 日谷歌更新 SynthID Detector：除了自家水印，现在也读 C2PA 内容凭证；同一天 Google Cloud 的 Verify AI API 对图像开放正式可用。水印和凭证是两条会以不同方式失效的路，混成一个「是否 AI」的判断，会审错。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水印和凭证是两条路：SynthID 读上 C2PA 之后，「检测不到」才是最该被处理的答案 · 白驹 ccowork</title>
+<meta name="description" content="谷歌 SynthID Detector 现在同时看自家水印与 C2PA 内容凭证，Google Cloud 的 Verify AI API 也对图像正式开放。两条证据的失效方式不同、覆盖面也不同，把「检测不到」当成「不是 AI」，是内容审核里最容易犯的错。">
+<meta name="keywords" content="SynthID,C2PA,内容凭证,AI 水印,Verify AI API,内容溯源,DeepMind,HeyGen,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-12-水印和凭证是两条路：SynthID读上C2PA之后.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261212a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"水印和凭证是两条路：SynthID 读上 C2PA 之后，「检测不到」才是最该被处理的答案","description":"两条证据的失效方式与覆盖面都不同。把「检测不到」当成「不是 AI」，是内容审核里最容易犯的错。","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+<meta name="twitter:description" content="谷歌 SynthID Detector 现在同时看自家水印与 C2PA 内容凭证，Google Cloud 的 Verify AI API 也对图像正式开放。两条证据的失效方式不同、覆盖面也不同。">
+<meta property="og:title" content="水印和凭证是两条路：SynthID 读上 C2PA 之后 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-12-%E6%B0%B4%E5%8D%B0%E5%92%8C%E5%87%AD%E8%AF%81%E6%98%AF%E4%B8%A4%E6%9D%A1%E8%B7%AF%EF%BC%9ASynthID%E8%AF%BB%E4%B8%8AC2PA%E4%B9%8B%E5%90%8E.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="水印和凭证是两条路：SynthID 读上 C2PA 之后 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>水印和凭证是两条路：SynthID 读上 C2PA 之后，「检测不到」才是最该被处理的答案</h1>
+<p class="meta">2026-12-12 · 约 1900 字 · 事实来源：谷歌官方博文《New updates to SynthID Detector》（blog.google，2026-12-10）；The Verge 报道《Google's SynthID Detector is checking for C2PA metadata now》（2026-12-12 07:13 UTC+8）。两处原文均于 2026-12-12 逐句核对</p>
+<article>
+<p>这两天有两条消息贴得很近，容易被看成同一件事。12 月 10 日，谷歌更新了 SynthID Detector；12 月 12 日，The Verge 把这件事写了出来。合起来是三件具体变化，不是一句「AI 内容更好查了」。</p>
+<p>第一，检测器现在除了识别人眼看不见的 SynthID 水印，<b>也会读 C2PA 内容凭证</b>，覆盖上传的图像、视频和音频。第二，SynthID 的支持方名单里新增了数字人公司 <b>HeyGen</b>，此前是 OpenAI、NVIDIA、Kakao、Apple 这几家。第三，Google Cloud 的 <b>Verify AI API</b> 对图像正式开放可用（general availability），把 C2PA 凭证读取和更广义的 AI 图像检测收进同一个接口。</p>
+<p>第三条是这次最实用的部分。前两条说的是「能查什么」，第三条说的是「你能不能在系统里查」——一个要人工上传网页工具的动作，和一个能塞进上传流水线的 API，落地半径完全不是一回事。</p>
+
+<h2>水印和凭证，不是同一层的东西</h2>
+<p>这两个词经常被混用，但机制完全不同，这决定了它们会在什么地方失效。</p>
+<table>
+<thead>
+<tr><th></th><th>SynthID 水印</th><th>C2PA 内容凭证</th></tr>
+</thead>
+<tbody>
+<tr><td>嵌在哪</td><td>内容本身：像素、波形、帧序列里</td><td>文件元数据里，随文件走</td></tr>
+<tr><td>谁支持</td><td>目前少数几家：OpenAI、NVIDIA、Kakao、Apple，新增 HeyGen</td><td>面更宽：Adobe Photoshop，以及佳能、尼康、索尼的相机</td></tr>
+<tr><td>能告诉你什么</td><td>「这段画面/音频是不是被合成或改动过」</td><td>谁制作的、用了哪些应用、用了什么素材、改动的时间线</td></tr>
+<tr><td>怎么失效</td><td>重编码、截图、翻拍、裁剪都可能磨掉</td><td>平台转存时剥掉元数据就没了；也能被人为清除</td></tr>
+</tbody>
+</table>
+<p>看这张表能得出一个不太舒服的结论：<b>两者的强项和弱点正好互补，覆盖面也正好不重叠。</b>凭证提供的是「来历」，水印提供的是「本体」。一个文件可以有凭证但画面是合成的（合成完再用 Photoshop 导出），也可以有水印但凭证被平台清了（社交平台转存最常见的操作）。</p>
+
+<h2>最容易被犯的错：把「查不到」当成「不是 AI」</h2>
+<p>SynthID 的支持方只有几家，这是它的结构性限制，不是临时的。谷歌自家的生成图像、视频、音频会带水印，合作方的内容也会带，但<b>世界上绝大多数生成工具不带这个水印</b>。检测器返回「没检出」，只说明这段内容没带 SynthID，不能推出它是真实拍摄的。</p>
+<p>同样的逻辑适用于凭证。一张相机直出的照片天然带凭证，但一张被截图转存过的图基本不带。凭证缺失说明的是「这个文件的历史被截断了」，不是「内容是假的」。</p>
+<p>这两句话在审核流程里必须写成规则，而不是靠人记：</p>
+<ul>
+<li>水印命中 → 可以判定为合成或经 AI 改动，置信度高。</li>
+<li>凭证完整 → 能拿到创作链，可以据此判断是「相机直出」还是「生成后编辑」。</li>
+<li>两者都没有 → 结论只有「未知」。这是默认值，不是「干净」。</li>
+</ul>
+
+<h2>核对时卡了一下：HeyGen 这条只有一处源能坐实</h2>
+<p>写之前先查了合作方名单。The Verge 那篇报道里点到的是 OpenAI、Nvidia、Kakao、Apple 四家；谷歌自己的官方博文里才写着「including OpenAI, NVIDIA, Kakao, Apple, and new partner HeyGen」。两处差一家，差的那家恰好是这次唯一的新增方。</p>
+<p>按习惯这种时候要先怀疑自己读漏了，回头逐句对了一遍——确实只有官方博文提了 HeyGen。最后按「机构官方全称优先」的规矩处理：名单以 blog.google 原文为准，The Verge 只用来交叉核对凭证能显示哪些字段（制作方、用过的应用、素材、修改时间线）。<b>同一件事两处口径不一致时，差的往往就是这次真正的新信息。</b></p>
+<p>同一次核对里还有个没解开的口子：Verify AI API 官方明确写了「对图像正式可用」，但视频与音频是否同期 GA，我引用的这两段里没说清。这种就不硬写，留在文末的失效标记里。</p>
+
+<h2>对做审核的团队：别把两种证据压成一个布尔值</h2>
+<p>工程上最容易掉进去的坑，是设计一个字段叫 <code>is_ai</code>，把水印和凭证的结果或一下写进去。这样做的后果是：三个月后你没法回答「这批被判为真实的素材里，有多少其实是没查到证据」，而这个问题恰恰是合规检查时第一个被问到的。</p>
+<p>更稳的做法是把证据分开记——证据类型（水印 / 凭证）、各自的原始返回、检查时间、以及检测方版本。原因很实际：水印的检测模型会更新，凭证的验证规则也会更新，今天判「未检出」的素材，明年换了检测器可能就命中。结论要能回溯到「谁在什么时候用什么版本查的」。</p>
+<p>还有一条：<b>凭证证明的是「谁做了什么」，不是「内容真假」。</b>一张相机拍的现场照片，经过修图工具导出，凭证会如实记下「用了什么工具、改过几次」——这是它该干的事，但它不会替你判断这张照片是否被断章取义。把凭证当成真实性背书，是另一种误用。</p>
+
+<h2>对创作者：导出链路上哪一步会清掉这些字段</h2>
+<p>如果你希望自己的作品被正确识别为「人做的」，需要检查的是导出链路，不是拍摄设备。常见的清除点有三个：截图、社交平台转存、以及批量压缩工具。前两个基本无解，第三个可以选保留元数据的参数。</p>
+<p>反过来，如果你在用 AI 辅助创作，也值得想清楚一件事：<b>带水印不一定是坏事。</b>在越来越多平台要求标注 AI 生成内容的当下，一个能被检测出来的标记，等于自带一份合规证明。真正麻烦的是「带了水印但被磨掉一半」——既证明不了是 AI，也证明不了是人做的，落在灰色地带。</p>
+
+<h2>一句总结</h2>
+<p>这次更新的实质，是把两种互补的证据并到一个入口，并且把入口从网页搬到了 API。但技术能做的只有「读取」，判断仍然要靠人设定规则。<b>把「检测不到」明确写成「未知」，是这套东西能真正用起来的前提。</b>把它当成「通过」，等于花钱买了一个会骗自己的合规工具。</p>
+<p class="end">出处与核验｜机构官方全称：Google（谷歌，博文由 Google 官方博客发布）；Google Cloud（接口发布方）。canonical：blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/（2026-12-10 发布）；c2pa.org（内容凭证标准站）；docs.cloud.google.com（Verify AI API 文档）。二手来源：The Verge《Google's SynthID Detector is checking for C2PA metadata now》，2026-12-12 07:13（UTC+8），仅用于交叉核对合作方名单与凭证字段。许可名+版本：本文不涉及代码或权重分发；C2PA 为开放标准，具体版本以 c2pa.org 为准；SynthID 与 Verify AI API 为谷歌商用服务，条款以官方为准。采集/核验时间：2026-12-12 12:55–13:10（UTC+8）。结论：「三件具体变化」「水印与凭证的失效方式互补」「查不到不等于不是 AI」为本站解读，机制表格由两处原文的字段描述归纳。失效标记：支持方名单会继续增加，HeyGen 为本次新增；Verify AI API 目前仅对图像正式可用，视频与音频是否同期 GA 官方未在本文引用段落中说明，需以文档页为准。本站为纯静态站，不提供生成式 AI 服务，不代理任何模型调用。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261212a"></script>
+<script src="/module.js?v=20261212a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

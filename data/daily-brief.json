@@ -1,12 +1,12 @@
 {
  "meta": {
-  "generated": "2026-12-11T03:06:55.378Z",
-  "generatedCn": "2026/12/11 11:06:55",
+  "generated": "2026-12-12T04:45:07.199Z",
+  "generatedCn": "2026/12/12 12:45:07",
   "method": "直接抓取各站公开 RSS/Atom，不做任何 AI 生成或改写",
   "keepDays": 7,
-  "windowStart": "2026-12-05",
-  "windowEnd": "2026-12-11",
-  "carried": 48,
+  "windowStart": "2026-12-06",
+  "windowEnd": "2026-12-12",
+  "carried": 51,
   "futureSkipped": 0,
   "sources": [
    {
@@ -82,7 +82,7 @@
     "lang": "zh",
     "ok": true,
     "status": "ok",
-    "count": 18,
+    "count": 20,
     "why": null,
     "error": null
    },
@@ -169,10 +169,10 @@
     "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
     "lang": "en",
     "ok": true,
-    "status": "error",
-    "count": 0,
+    "status": "ok",
+    "count": 20,
     "why": null,
-    "error": "fetch failed"
+    "error": null
    },
    {
     "id": "techcrunch",
@@ -278,25 +278,41 @@
    "rule": "每天每源≤2条防单源霸屏；有摘要优先；时间倒序。只收敛上版量，不删抓取结果。",
    "byDay": [
     {
-     "day": "2026-12-11",
-     "pool": 127,
+     "day": "2026-12-12",
+     "pool": 122,
      "published": 15,
      "perSrc": {
-      "juejin": 2,
       "ithome": 2,
-      "theverge": 2,
+      "juejin": 2,
+      "ifanr": 2,
       "tmtpost": 2,
-      "oschina": 2,
-      "msresearch": 1,
+      "marktechpost": 1,
+      "techcrunch": 2,
+      "simonwillison": 2,
+      "theverge": 2
+     }
+    },
+    {
+     "day": "2026-12-11",
+     "pool": 123,
+     "published": 15,
+     "perSrc": {
       "techcrunch": 1,
+      "juejin": 2,
+      "deepmind": 1,
+      "leiphone": 2,
+      "mittr": 2,
+      "marktechpost": 1,
       "sspai": 1,
-      "ifanr": 1,
-      "ruanyf": 1
+      "ifanr": 2,
+      "oschina": 1,
+      "qbitai": 1,
+      "simonwillison": 1
      }
     },
     {
      "day": "2026-12-10",
-     "pool": 115,
+     "pool": 56,
      "published": 15,
      "perSrc": {
       "marktechpost": 1,
@@ -313,7 +329,7 @@
     },
     {
      "day": "2026-12-09",
-     "pool": 49,
+     "pool": 43,
      "published": 15,
      "perSrc": {
       "juejin": 2,
@@ -328,7 +344,7 @@
     },
     {
      "day": "2026-12-08",
-     "pool": 37,
+     "pool": 32,
      "published": 15,
      "perSrc": {
       "techcrunch": 2,
@@ -344,7 +360,7 @@
     },
     {
      "day": "2026-12-07",
-     "pool": 19,
+     "pool": 18,
      "published": 15,
      "perSrc": {
       "techcrunch": 2,
@@ -372,23 +388,6 @@
       "marktechpost": 1,
       "simonwillison": 2
      }
-    },
-    {
-     "day": "2026-12-05",
-     "pool": 20,
-     "published": 15,
-     "perSrc": {
-      "ifanr": 2,
-      "techcrunch": 1,
-      "marktechpost": 1,
-      "qbitai": 1,
-      "sspai": 2,
-      "openai": 1,
-      "simonwillison": 1,
-      "ithome": 2,
-      "juejin": 2,
-      "tmtpost": 2
-     }
     }
    ]
   },
@@ -397,115 +396,101 @@
    "datedCount": 105,
    "undated": 0,
    "tagDist": {
-    "开发工具": 20,
+    "模型发布": 30,
+    "开发工具": 17,
     "政策监管": 3,
-    "模型发布": 28,
     "模型能力": 8,
+    "研究论文": 2,
     "商业融资": 5,
-    "研究论文": 1,
     "教育应用": 1
    },
-   "okSources": 19,
-   "deadSources": 1,
+   "okSources": 20,
+   "deadSources": 0,
    "futureSkipped": 0
   }
  },
  "items": [
   {
-   "title": "Agent loop 的并发机制",
-   "url": "https://juejin.cn/post/7717587223537811494",
-   "summary": "前言 在之前的 Agent Loop 文章中，我们提到了 Agent 的核心是一个循环。在这里有一个问题会被忽略：当模型在一轮循环中想同时做好几件事情，Agent 是一件一件做还是同时全做？ \"帮我分",
-   "ts": 1796958168000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "网易《燕云十六声》拿下 TGA 2026 最佳手游",
-   "url": "https://www.ithome.com/1/040/337.htm",
-   "summary": "IT之家 12 月 11 日消息，2026 年度 TGA 游戏大奖颁奖典礼于今日举行，网易《燕云十六声》拿下 TGA 2026 最佳手游。IT之家附提名名单如下：《明日方舟：终末地》《怪物猎人：旅人》《异环》《宝可梦冠军》《燕云十六声》延伸阅读公开资料显示，《燕云十六声》英文名为 Where Winds Meet，由 Everstone 工作室开发、网易发行，是一款以 10 世纪古代中国为背景的武侠开放世界动作角色扮演游戏。该作于 20",
-   "ts": 1796958091000,
+   "title": "CDPR 确认：《巫师 4》实机效果将与预告片“相当接近”",
+   "url": "https://www.ithome.com/1/040/888.htm",
+   "summary": "IT之家 12 月 12 日消息，《巫师 4》再次在昨天（11 日）的 TGA 颁奖典礼上大放异彩，展示的新内容让玩家看到了更多希里的画面，短暂展现了 Lady Gaga 参与游戏的内容，甚至还透露了利维亚的杰洛特将回归。不过，这次展示唯独缺少了游戏实机演示。距离《巫师 4》正式推出仍有相当长的时间，目前最早也要等到 2028 年。此前，CD Projekt Red 发布了多部电影式预告片和一段技术演示。这次，CDPR 也意识到了玩家的",
+   "ts": 1797050452000,
    "source": "IT之家",
    "sourceId": "ithome",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "6G 标准最新进展：中国主导的核心网新架构获国际认可",
-   "url": "https://www.ithome.com/1/040/336.htm",
-   "summary": "IT之家 12 月 11 日消息，据人民邮电报，近日，3GPP TSG SA 第 114 次全会在美国波士顿举行。会议就 6G 核心网新架构设计方案达成关键共识，智能原生、意图驱动的 6G 系统架构设计取得阶段性进展。全会审议通过了 SP-261283 号文件，该文件明确 6G 核心网架构演进方向的多个结论。其中，中国企业推动的用户意图解析与传输、智能体架构、数据框架等多项技术方案被采纳，成为 6G 核心网架构设计的重要基础。确定用户意",
-   "ts": 1796957937000,
-   "source": "IT之家",
-   "sourceId": "ithome",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Big Walk developer says ‘Free Palestine’ and calls for Xbox boycott at The Game Awards",
-   "url": "https://www.theverge.com/news/1054482/big-walk-developer-says-free-palestine-and-calls-for-xbox-boycott-at-the-game-awards",
-   "summary": "Big Walk games studio House House just won the Games for Impact award at The Game Awards, and developer Jake Strasser had a message for the crowd that received 25 seconds of applause: \"Free Palestine.\" After giving the a",
-   "ts": 1796957838000,
-   "source": "The Verge",
-   "sourceId": "theverge",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "据花旗集团称，值得买入的5只防御性芯片股",
-   "url": "https://www.tmtpost.com/8236869.html",
-   "summary": "费城半导体指数（SOX）自6月22日触及高点以来已下跌37%，花旗认为芯片股将持续承压，直到2027年上半年。",
-   "ts": 1796957755000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "MySQL CPU 打满那天，我按住了分库分表",
-   "url": "https://juejin.cn/post/7717607889879662627",
-   "summary": "CPU 打到 100% 的那个下午，会上第一句提议是「分库分表吧」。 我没接。倒不是分库分表本身有问题，是那时候连它是被什么打满的都还没搞清楚。分完片，慢 SQL 会跟着复制 N 份到每个分片上。。。",
-   "ts": 1796957750000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "网络安全股热潮席卷全球，这些标的值得关注",
-   "url": "https://www.tmtpost.com/8236866.html",
-   "summary": "投资者希望找到美国在网络安全领域主导地位之外的替代选择。其他地区冉冉升起的新星有望带来可观回报。",
-   "ts": 1796957601000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": [
-    "政策监管"
-   ]
-  },
-  {
-   "title": "下载开源模型要实名登记？美国国会这个提案把社区点炸了",
-   "url": "https://www.oschina.net/news/504210",
-   "summary": "美国众议院正在推进一项叫 TRACE Act 的提案。它的核心要求很简单：Hugging Face、GitHub 这类平台，必须对上传和下载特定开源 AI 模型的用户做实名登记。 违者罚得很重。平台最高 5 万美元一次，个人最高 1 万美元一次。 登记什么 对下载者，平台需要收集并保存：姓名、所在国家；所属公司或机构；经过验证的电子邮箱和...",
-   "ts": 1796956545000,
-   "source": "开源中国",
-   "sourceId": "oschina",
    "lang": "zh",
    "tags": [
     "模型发布"
    ]
   },
   {
-   "title": "SamWaf v1.3.25 开源、轻量级、私有化部署网站防火墙",
-   "url": "https://www.oschina.net/news/504209",
-   "summary": "v1.3.25 是自 v1.3.24 以来的重要正式版本，带来日志分层存储与按月分区、多规则 CC 防护与紧急模式、配置加密备份与跨引擎迁移、安全运营报告、本机 CLI 网站管理、隧道地区与动态域名防护、后台网站列表与企业级防护详情页改版，以及上传/查询串精准检测与多项稳定性加固。 ⚠️ 升级注意 升级前建议先备份 data 目录或...",
-   "ts": 1796956385000,
-   "source": "开源中国",
-   "sourceId": "oschina",
+   "title": "雷柏推出 MT760 PRO 办公鼠标：霍尔磁感应侧滚轮、PAW 3220 传感器，229 元",
+   "url": "https://www.ithome.com/1/040/887.htm",
+   "summary": "IT之家 12 月 12 日消息，雷柏现已在京东上架 MT760 PRO 办公鼠标，该产品采用霍尔磁感应侧滚轮，支持三模连接，定价为 229 元。京东雷柏 MT760PRO 229 元直达链接该产品尺寸为 125mm×81mm×47mm，重量约为 110g±5g。其采用非对称右手人体工学造型，并在不同区域运用了差异化材质与纹理：主按键区使用硬硅胶磨砂质感材质，拇指托位则覆有软硅胶亲肤材质，侧裙带有刻度纹理以增强防滑防汗效果。该鼠标配备了",
+   "ts": 1797050253000,
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "RSI 是什么？AI 能用这一轮的进步，研发更强的下一代吗？",
+   "url": "https://juejin.cn/post/7717947250534498340",
+   "summary": "判断一个系统走到了哪一步，可以问三个问题。**这一轮改了 AI 系统的什么？改动在新任务上还有效吗？改进后的系统有没有让下一轮研发做得更好？** 第三个问题，最能看出这种进步能不能接着积累。",
+   "ts": 1797048870000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "我不允许你还不知道：华为每天白送 5 亿 Token，DeepSeek V4.1 Flash 登录就能用",
+   "url": "https://juejin.cn/post/7717963403164467250",
+   "summary": "前言 后台最近又有人问我：DeepSeek V4.1 Flash 写代码确实顺手，但 API 按量计费，一个长任务跑下来肉疼。 我说你先别充钱。华为这边有个口子，很多人还没发现：现在装完 De",
+   "ts": 1797048680000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "这颗星球，总有一些生命让人念念不忘",
+   "url": "https://www.ifanr.com/1700729?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "一只虫，一朵花，一种藏在深海里的微小生命。 有人看了一眼，就惦记上了。 于是进山，下海，等待，寻找。拍到了，还想看得更清楚；看清楚了，又想知道更多。 好奇是个奇妙的东西。起初只想弄明白一件小事，后来却走了很远的路。 今年是骁龙与中国野生生物影像年赛携手的第七年。这一次，我们把镜头转向镜头背后的人，看看那些让他们着迷的生命，如何让一次探索，变成下一次探索的开始。 有些生命，越靠近，越觉得天地辽阔。 与骁龙一起，走进未见的世界。#欢迎关注爱",
+   "ts": 1797048513000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "一份联合声明，砸掉2000亿美元：量子计算开始搅动资本市场",
+   "url": "https://www.tmtpost.com/8237660.html",
+   "summary": "量子计算的“iPhone时刻”还没到来。",
+   "ts": 1797045174000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "具身机器人的人才战：大脑在升值，算法年薪高达300万元",
+   "url": "https://www.tmtpost.com/8236799.html",
+   "summary": "大脑决定差异化，但差异化的价值兑现载体，在可预见的未来仍然是整机和核心硬件。",
+   "ts": 1797044760000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "早报｜GPT-6.3 Astra发布，额度翻三倍/《影之刃零》获TGA最佳动作游戏/OpenAI在上海设子公司",
+   "url": "https://www.ifanr.com/1700690?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "· iPhone 分期逾期可被贷款方限制使用，电话和信息仍可用 · Google 工程师因 AI 安全担忧离职，称公司违背武器开发承诺 · 任天堂公布《黄昏血族》限定版 Switch 2，明年 3 月与游戏同日发售#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1797037213000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
    "lang": "zh",
    "tags": [
     "模型发布",
@@ -513,70 +498,238 @@
    ]
   },
   {
-   "title": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
-   "url": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
-   "summary": "Each December, NeurIPS brings the machine learning community together to share the ideas that will carry the field forward. Microsoft's AI is at work across businesses, governments, and communities around the world. Rese",
-   "ts": 1796954419000,
-   "source": "Microsoft Research",
-   "sourceId": "msresearch",
+   "title": "Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model",
+   "url": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+   "summary": "Thinking Machines Lab released Inkling 2 Mini Base, the pretrained checkpoint behind Inkling 2 Mini. The 26.4B looped MoE ships under Apache 2.0 on Hugging Face and Tinker for character and post-training research. The po",
+   "ts": 1797037005000,
+   "source": "MarkTechPost",
+   "sourceId": "marktechpost",
    "lang": "en",
    "tags": [
-    "开发工具"
+    "模型发布"
    ]
   },
   {
-   "title": "Fallout season 3 streams in the summer",
-   "url": "https://www.theverge.com/entertainment/1054431/fallout-season-3-trailer-amazon-prime-video",
-   "summary": "It's looking like a post-apocalyptic summer in 2027. Amazon revealed that season 3 of its live-action Fallout series will debut next summer, and we also got a very brief teaser trailer hinting at what's in store. It's le",
-   "ts": 1796954360000,
-   "source": "The Verge",
-   "sourceId": "theverge",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "Nvidia&#8217;s stock gives back its Huang bump entirely",
-   "url": "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/",
-   "summary": "Jensen Huang received a hero's welcome on Nov. 23. Less than three weeks later, Nvidia's stock has given back virtually all of the gains that came with it.",
-   "ts": 1796950542000,
+   "title": "Zoox co-founder&#8217;s newest project is a shape-shifting delivery robot",
+   "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/",
+   "summary": "Hyprlabs, the company co-founded by Tim Kentley-Klay, says it's committed to a business model that eliminates delivery fees for customers.",
+   "ts": 1797034281000,
    "source": "TechCrunch",
    "sourceId": "techcrunch",
    "lang": "en",
    "tags": []
   },
   {
-   "title": "派早报：小米推出多款新品等",
-   "url": "https://sspai.com/post/120372",
-   "summary": "大上科技发布彩色墨水屏手机投屏器 Link2C 等。查看全文",
-   "ts": 1796949794000,
-   "source": "少数派",
-   "sourceId": "sspai",
+   "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+   "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+   "summary": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11) The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLi",
+   "ts": 1797033155000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "Google’s SynthID Detector is checking for C2PA metadata now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+   "summary": "Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of AI-generated or AI-edited media, and give background on how it was made. SynthID is a Google-developed watermarking approach",
+   "ts": 1797030785000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "GPT-6.3 Astra",
+   "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+   "summary": "GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one. OpenAI's self-reported benchmarks are strong: On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neo",
+   "ts": 1797028241000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
+   "tags": [
+    "模型能力",
+    "研究论文"
+   ]
+  },
+  {
+   "title": "The best microSD Express card for the Switch 2 is the cheapest one you can find",
+   "url": "https://www.theverge.com/tech/676075/switch-2-microsd-express-cards-where-to-buy",
+   "summary": "Unlike the original Nintendo Switch, the Switch 2 uses microSD Express cards to store and play games. While physically identical to microSD cards (aside from a small, somewhat easy-to-miss “EX” emblem etched onto the fro",
+   "ts": 1797024600000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+   "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/",
+   "summary": "SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances. Maybe a wall will fix things?",
+   "ts": 1797022625000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "Jensen Huang had another bad day in Congress",
+   "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/",
+   "summary": "\"I don't know if it's criminal activity or just incredible negligence,\" Rep. Pat Fallon told reporters. \"It's just nothing good.\"",
+   "ts": 1797004767000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "使用 Rokid AIUI 做了个只用镜腿轻拍的眼镜游戏「小绿矿工」",
+   "url": "https://juejin.cn/post/7717938508912066595",
+   "summary": "@[toc] 一、开篇 「小绿矿工」把经典的「黄金矿工」搬进眼镜。玩家站在井口，钩子来回摆，轻拍镜腿抛钩，抓回金块、钻石和福袋；收绳时再拍一次「猛拉」，这一趟收得更快；每关 55 秒，抓够本关目标金额",
+   "ts": 1797002884000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Easing power grid congestion",
+   "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+   "summary": "CANOS-PST and CANOS-Switch help grid operators relieve power grid congestion in milliseconds.",
+   "ts": 1797001174000,
+   "source": "Google DeepMind",
+   "sourceId": "deepmind",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "手搓一个能看穴位的3D网页：当我把300年前的古书变成了可执行代码",
+   "url": "https://juejin.cn/post/7717885604922703891",
+   "summary": "可体验链接：https://share.traecontent.cn/artifact/C2I87JC_DQ6S_9 三十秒：从「肺·虚」到身体上的四个点 查一个古法针方，现在只要三步：输入「肺」，选",
+   "ts": 1797000803000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "羊年贺岁装帧册首次线上发行，支付宝上可预约",
+   "url": "https://www.leiphone.com/category/industrynews/dEwYMUs9gWDZEPry.html",
+   "summary": "想收藏2027年贺岁纪念币、纪念钞的朋友，今年可以在支付宝上预约购买了！2027年贺岁普通纪念币纪念钞装帧册将于12月22日开启线上预约。用户打开支付宝，搜索「中钞货币文化」或「贺岁装帧册」，进入中钞货币文化小程序，即可参与。支付宝可预约总量100万册，为此次可预约数量最多的官方渠道。即日起，用户还可订阅活动提醒，及时获取预约开启通知。（先订阅，12月22日起可上支付宝预约羊年贺岁装帧册）据了解，每册羊年贺岁装帧册由一枚羊年纪念币和一张",
+   "ts": 1796995140000,
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "The Download: AI&#8217;s IVF gamble and Nvidia&#8217;s anti-smuggling plan",
+   "url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling/",
+   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. AI is infiltrating IVF. We don’t know if it’s actually helping. Artifi",
+   "ts": 1796994600000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "美团民宿报告：约48万家民宿开在非遗美食200米生活圈内",
+   "url": "https://www.leiphone.com/category/industrynews/GpfobgykqeaIZg7R.html",
+   "summary": "12月11日，美团发布《2026民宿年度洞察报告》：住宿用户人均年出游4.6次，成都、重庆、昆明登顶民宿入住热榜，“特色民宿”搜索量同比增长33%；暑期连住7天及以上的订单量同比增长近三成。全国约48万家民宿开在非遗美食商户200米生活圈内，成都超40万异地游客在住民宿同时体验非遗美食。雷峰网 雷峰网",
+   "ts": 1796994420000,
+   "source": "雷峰网",
+   "sourceId": "leiphone",
    "lang": "zh",
    "tags": [
     "模型发布"
    ]
   },
   {
-   "title": "早报｜明年全球手机出货或跌破10亿部/苹果靠MacBook Neo登顶美国PC榜/GTA6获IGN年度游戏",
-   "url": "https://www.ifanr.com/1700325?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "· 三家音乐出版商重提侵权指控，称 Anthropic CEO 参与下载盗版书 · 小米 18 标准版发布，双 2 亿影像下放，电池比 Pro 更大 · Kimi 被曝将推出首款 Flash 模型，可在国产芯片上推理#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1796947818000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
+   "title": "Zyphra Releases ZAYA1.5-8B-Diffusion: A Self-Speculative MoE Diffusion LLM With 1.3B Active Parameters and Up to 2.1x Faster Decoding",
+   "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/",
+   "summary": "Zyphra released ZAYA1.5-8B-Diffusion, an Apache 2.0 MoE diffusion language model with 8.8B total and 1.3B active parameters. It drafts and verifies tokens in 1 forward pass, decoding up to 2.1x faster. The post Zyphra Re",
+   "ts": 1796990565000,
+   "source": "MarkTechPost",
+   "sourceId": "marktechpost",
+   "lang": "en",
    "tags": [
-    "模型发布",
-    "模型能力"
+    "模型发布"
    ]
   },
   {
-   "title": "科技爱好者周刊（第 423 期）：密码学发生了什么事",
-   "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-423.html",
-   "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-   "ts": 1796946900000,
-   "source": "阮一峰的网络日志",
-   "sourceId": "ruanyf",
+   "title": "本周看什么 | 最近值得一看的 11 部作品",
+   "url": "https://sspai.com/post/120420",
+   "summary": "☕️TL;DR近期佳作推荐：[韩剧]第二个信号、[电影]目击者约瑟芬、[电影]悲惨世界、[英剧]斯特莱克探案集：奔跑的坟墓、[美剧]伦敦只有谋杀、[英剧]账单全包、[电影]蚊子杯：最后一役、[电影]荒 ...查看全文",
+   "ts": 1796985793000,
+   "source": "少数派",
+   "sourceId": "sspai",
    "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "老板的需求比战斗机还难追，珠海航展 AI 干活，我看飞机",
+   "url": "https://www.ifanr.com/1700537?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "至少这一次，我们可以把繁琐的团建方案交给 AI，腾出时间，安心抬头看一场航展。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1796983214000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Four not-quite-breakthroughs that will shape 2027",
+   "url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech/",
+   "summary": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your a",
+   "ts": 1796983200000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "qData 数据中台开源版 v1.6.11 发布：升级数据安全防护，强化数据质量管控",
+   "url": "https://www.oschina.net/news/504228",
+   "summary": "qData 数据中台开源版 v1.6.11 发布。 本次版本围绕数据质量管理进行安全能力升级，重点完善数据查询安全控制与问题数据精准修复机制，进一步提升数据处理的安全性与可靠性。 产品入口：https://gitee.com/qiantongtech/qData 01 数据质量查询：升级安全防护机制 本次版本升级了数据质量查询安全机制，对规则引用的表、字...",
+   "ts": 1796980442000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "模型能力",
+    "政策监管"
+   ]
+  },
+  {
+   "title": "Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」",
+   "url": "https://www.ifanr.com/1700605?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "我们总要为后人留下一条能够溯流而上的路。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1796979369000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "网易有道CEO周枫：2026 年终观察——生产力 AI 的起点",
+   "url": "https://www.qbitai.com/2026/12/516554.html",
+   "summary": "网易有道CEO周枫在个人公众号发表《2026 年终观察：生产力 AI 的起点》",
+   "ts": 1796978214000,
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Unpatched critical vulnerabilities in orjson",
+   "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+   "summary": "Unpatched critical vulnerabilities in orjson Trail of Bits found critical vulnerabilities in the orjson Python/C JSON parsing library, and were unable to get the maintainer to release a patched version. If you use it to ",
+   "ts": 1796977819000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
    "tags": [
     "模型发布"
    ]
@@ -1416,162 +1569,6 @@
     "模型发布",
     "开发工具"
    ]
-  },
-  {
-   "title": "鸿蒙星光盛典把排面留给伙伴",
-   "url": "https://www.ifanr.com/1698898?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "好底座托举好应用，好伙伴成就好生态，当每一份微光汇成星河，万千共建者正“在一起，向未来”，奔赴更广阔的鸿蒙新世界！#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1796485371000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "8 more iPhone Duo apps that put its foldable screen to good use",
-   "url": "https://techcrunch.com/2026/12/05/8-more-iphone-duo-apps-that-put-its-foldable-screen-to-good-use/",
-   "summary": "With 400,000 apps now optimized for the iPhone Duo, indie developers continue to surprise us with creative uses for Apple's foldable.",
-   "ts": 1796483916000,
-   "source": "TechCrunch",
-   "sourceId": "techcrunch",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework",
-   "url": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
-   "summary": "Sakana AI and 4 universities introduced HilbNets, a geometric deep learning framework where every point can carry a whole function. GCNs, sheaf and gauge networks become special cases, backed by convergence and transfera",
-   "ts": 1796483900000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "Claude预训练loss曲线公开！烧掉的算力远低预期",
-   "url": "https://www.qbitai.com/2026/12/515539.html",
-   "summary": "Anthropic公开历代Claude训练底牌",
-   "ts": 1796462374000,
-   "source": "量子位",
-   "sourceId": "qbitai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "具透 Plus：向后量子密码学的提前迁移；Android 生态推进侧载应用身份验证",
-   "url": "https://sspai.com/prime/story/inside-release-notes-261205",
-   "summary": "[......]查看全文本文为会员文章，出自《单篇文章》，订阅后可阅读全文。",
-   "ts": 1796461271000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-   "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-   "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
-   "ts": 1796461200000,
-   "source": "OpenAI 官方博客",
-   "sourceId": "openai",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "浏览器扩展合集：实用而有趣的浏览器扩展，我们又为你找到了这 7 款",
-   "url": "https://sspai.com/post/120053",
-   "summary": "我们又为你搜集了 7 款值得一试的浏览器扩展，其中既有派友自荐和社区分享的小工具，也有最近冒头的新面孔。查看全文",
-   "ts": 1796457457000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Quoting Lawrence Lessig",
-   "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
-   "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact ",
-   "ts": 1796451258000,
-   "source": "Simon Willison",
-   "sourceId": "simonwillison",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "飞傲 BTR19 便携蓝牙解码耳机功率放大器发售：高通 QCC5181 芯片 + 双 ES9027SPRO DAC，1999 元",
-   "url": "https://www.ithome.com/1/037/384.htm",
-   "summary": "IT之家 12 月 5 日消息，飞傲现已在京东上架 BTR19 便携蓝牙解码耳机功率放大器，该产品采用高通 QCC5181 蓝牙芯片，提供 500mW 单端输出与 1600mW 平衡输出，定价为 1999 元。该机整体尺寸为 51.4 x 93.3 x 18.3mm，机身采用铝合金材质，搭配玻纤后盖，线条硬朗。正面设有 1.28 英寸圆形触摸屏与实体旋钮、拨动开关及音频接口，内置高强度磁铁并附带磁吸皮套，同时具备重力感应传感器以支持屏幕",
-   "ts": 1796447493000,
-   "source": "IT之家",
-   "sourceId": "ithome",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "读懂 Spring 源码，从\"能编译\"开始：Spring 7.0.8 环境搭建 + 阅读方法全攻略",
-   "url": "https://juejin.cn/post/7715394390999941160",
-   "summary": "简历上写\"熟悉 Spring 源码\"的人很多，但 80% 止步于\"下载了、没编译过、放弃了\"。这篇以 Spring Framework 7.0.8 为基线，把环境搭建、预编译踩坑、断点调试到阅读方法论",
-   "ts": 1796444931000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "EA 确认《钢铁侠》实体版包含光盘，游戏内不含微交易",
-   "url": "https://www.ithome.com/1/037/382.htm",
-   "summary": "IT之家 12 月 5 日消息，EA 确认，《钢铁侠》将推出实体光盘版，游戏发售后也不会包含任何微交易。昨天（4 日），EA 与 Motive Studios 公布了《钢铁侠》的首支预告片，展示了钢铁侠标志性的飞行与战斗玩法。EA 还借此公布了发售计划：经过多年等待，《钢铁侠》终于确定将于明年推出，不过发售时间目前只有笼统的“2027 年”。EA 也向 IGN 确认，游戏发售时将同步提供实体版，供玩家购买，盒子里装的确实是一张实体光盘。",
-   "ts": 1796444818000,
-   "source": "IT之家",
-   "sourceId": "ithome",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "每天不到一块给 AI 钱单独开个工位，终于不用和它抢鼠标了",
-   "url": "https://www.ifanr.com/1698821?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "给每个人都配一台「云端真电脑」，国内最像Muse的居然是中国电信的Agent#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1796443248000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "豆包工作和WorkBuddy性价比评测",
-   "url": "https://juejin.cn/post/7715506688229621823",
-   "summary": "AI 办公，已经逐渐普及开来。 现在我们看到的文章，视频，帖子，到处都有通过 AI 办公赋能，提效，节约时间的分享。 那么我呢，也来给大家评测一下，目前 AI 办公领域的两大头牌，豆包工作 和 Wor",
-   "ts": 1796442659000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": [
-    "模型能力"
-   ]
-  },
-  {
-   "title": "无人再爱比特币",
-   "url": "https://www.tmtpost.com/8229982.html",
-   "summary": "比特币跌到两年来最低，谷歌搜索热度只有2月高峰时的四分之一",
-   "ts": 1796440109000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "“AI教母”李飞飞再泼冷水：只靠大语言模型，永远造不出真正的机器人",
-   "url": "https://www.tmtpost.com/8229365.html",
-   "summary": "大语言模型只是起点，空间智能才是通往物理世界的钥匙",
-   "ts": 1796440008000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": []
   }
  ]
 }

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta property="og:description" content="2026 年 12 月 12 日 OpenAI 发布 GPT-6.3 Astra。官方那张基准表里，每一行都并列给了分数和「每个任务花多少钱」。按这两列读，结论和只看分数完全不同：综合能力它不是第一，单位成本它是第一。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱 · 白驹 ccowork</title>
+<meta name="description" content="2026 年 12 月 12 日 OpenAI 发布 GPT-6.3 Astra。官方那张基准表里每一行都并列给了分数和单任务成本。按这两列读：综合能力它不是第一，单位成本它是第一。另有一个真变量叫 persistent mode——一道题给 24 小时。">
+<meta name="keywords" content="GPT-6.3 Astra,OpenAI,自报基准,单任务成本,persistent mode,Terminal-Bench,Code Migration,KernelGen,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-12-GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261212a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱","description":"官方基准表每一行都并列给了分数与单任务成本。按两列一起读：综合能力它不是第一，单位成本它是第一。persistent mode 才是这次真正的变量。","url":"https://ccoworkbaiju.cn/blog/2026-12-12-GPT-6.3%20Astra%EF%BC%9A%E8%87%AA%E6%8A%A5%E5%9F%BA%E5%87%86%E9%87%8C%E6%9C%80%E7%A1%AC%E7%9A%84%E4%B8%80%E6%A0%8F%E6%98%AF%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%A4%9A%E5%B0%91%E9%92%B1.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-12","dateModified":"2026-12-12"}</script>
+<meta name="twitter:description" content="2026 年 12 月 12 日 OpenAI 发布 GPT-6.3 Astra。官方基准表每一行都并列给了分数与单任务成本。按两列一起读，结论和只看分数完全不同。">
+<meta property="og:title" content="GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱 · 白驹 ccowork">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-12-GPT-6.3%20Astra%EF%BC%9A%E8%87%AA%E6%8A%A5%E5%9F%BA%E5%87%86%E9%87%8C%E6%9C%80%E7%A1%AC%E7%9A%84%E4%B8%80%E6%A0%8F%E6%98%AF%E6%AF%8F%E4%B8%AA%E4%BB%BB%E5%8A%A1%E5%A4%9A%E5%B0%91%E9%92%B1.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱 · 白驹 ccowork">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>GPT-6.3 Astra：自报基准里最硬的一栏是每个任务多少钱</h1>
+<p class="meta">2026-12-12 · 约 2100 字 · 事实来源：OpenAI 官方发布页《Introducing GPT-6.3 Astra》（openai.com/index/introducing-gpt-6-3-astra，2026-12-12 访问）；官方系统卡 deploymentsafety.openai.com/gpt-6-3-astra。本文所有分数与单价均取自该发布页表格原文，未采用任何二手转述</p>
+<article>
+<p>今天发布的 GPT-6.3 Astra，多数转述都停在了「又破纪录」这一层。但 OpenAI 这次那张基准表里藏着一条更实用的信息：<b>每一行的分数后面，都跟着一个美元数——完成该基准单个任务的成本。</b></p>
+<p>这两列放在一起读，故事就和「第一」不一样了。</p>
+
+<h2>先看那张表，四款模型并排</h2>
+<p>下表全部来自官方发布页（2026-12-12 访问）。每格是「分数 / 单任务成本」，加粗的那格是官方自己标出的该行最优。</p>
+<table>
+<thead>
+<tr><th>基准</th><th>GPT-6.3 Astra</th><th>Claude Opus 5.5</th><th>Claude Fable 5.2</th><th>Gemini 4 Neon</th></tr>
+</thead>
+<tbody>
+<tr><td>Vals Index v2.3（专业工作）</td><td><b>71.7% / $15.94</b></td><td>68.6% / $24.93</td><td>70.4% / $17.93</td><td>69.8% / $7.36</td></tr>
+<tr><td>AA 智能指数 v5.0.2（通用）</td><td>64.0 / $6.13</td><td>59.1 / $10.04</td><td><b>64.8 / $26.54</b></td><td>61.5 / $6.44</td></tr>
+<tr><td>Terminal-Bench 4.1（智能体编程）</td><td><b>67.3% / $4.40</b></td><td>65.8% / $14.30</td><td>65.8% / $49.98</td><td>61.2% / $5.82</td></tr>
+<tr><td>FrontierCode-AA 2.0（智能体编程）</td><td>48.4% / $7.78</td><td>46.9% / $13.46</td><td><b>48.8% / $43.37</b></td><td>44.4% / $8.65</td></tr>
+<tr><td>Vals Code Migration v1.1（代码迁移）</td><td><b>89.6% / $46.77</b></td><td>80.5% / $72.30</td><td>85.8% / $68.68</td><td>75.8% / $18.09</td></tr>
+<tr><td>Terminal-Bench-Science 0.1（科研）</td><td><b>78.9% / $10.28</b></td><td>63.3% / $23.21</td><td>74.6% / —</td><td>70.5% / —</td></tr>
+<tr><td>Harvey 法律智能体 v1.1</td><td><b>17.5% / $13.22</b></td><td>4.2% / $17.93</td><td>7.2% / $39.84</td><td>5.8% / $7.57</td></tr>
+<tr><td>Julius DeepFinance（交易分析）</td><td><b>64.7% / $5.99</b></td><td>54.8% / $8.63</td><td>62.0% / $37.77</td><td>—</td></tr>
+<tr><td>Data Science（内部，商业分析）</td><td><b>51.0% / $13.83</b></td><td>38.9% / $15.74</td><td>43.5% / $42.31</td><td>45.7% / $5.24</td></tr>
+</tbody>
+</table>
+<p>九行里 Astra 拿了七行的最优分。剩下两行值得单独看，因为它们恰好说明了该怎么读这张表。</p>
+
+<h2>第一处：通用能力它不是第一，成本是</h2>
+<p>AA 智能指数这一行，Claude Fable 5.2 是 64.8，Astra 是 64.0——差 0.8 分。但单任务成本是 $26.54 对 $6.13，<b>贵了四倍多</b>。也就是说在这条最「通用」的赛道上，Astra 用不到四分之一的钱买到了 98.8% 的分数。</p>
+<p>第二处是 FrontierCode-AA 2.0：48.8% 对 48.4%，Fable 领先 0.4 个百分点，成本 $43.37 对 $7.78。零点四个点的差距，在工程实践里大概率被任务分布的差异吃掉，而五倍多的成本差不会。</p>
+<p>反过来，Astra 领先得最狠的地方也不在「聪明」，在「便宜地用」：Terminal-Bench 4.1 上它 67.3%，Fable 65.8%，看着只差 1.5 个点；但单任务成本是 $4.40 对 $49.98，官方原话就是「约为 Fable 单任务成本的十分之一」。这类差距才是真会让团队改技术栈的差距——同样是跑一万次代码修改任务，一边是四万四，一边是五十万。</p>
+
+<h2>别被「第一」骗了：Harvey 那一行的绝对值只有 17.5%</h2>
+<p>表格里最容易误读的是 Harvey 法律智能体那一行。Astra 17.5% 排第一，加粗，看着像赢麻了。但绝对值是 17.5%——多步法律任务上，四款模型里最好的那个也只做对了不到五分之一。这个数字对法律行业的朋友意味着：这类任务目前还不能当「自动化」用，只能当「初稿工具」用。排第一和能用，是两个不同的判断。</p>
+<p>同理，Data Science 内部基准 51.0% 排第一，也只是一半略高。厂商自建内部基准本来就会偏向自己，绝对值只能当相对参考。</p>
+
+<h2>这次真正的变量不是分数，是一道题给 24 小时</h2>
+<p>发布页里有个新东西叫 persistent mode，进 Codex 和 Responses API。它给的不是「更高的推理档位」，是<b>更多的时间</b>：模型可以独立工作数小时，有时超过一天，中途会质疑自己的假设，并把上一次尝试学到的东西用到下一次。</p>
+<p>官方给了两个内部评测的对比，都是「每题最多 24 小时」的口径：</p>
+<ul>
+<li>一组「首次提出时尚未解决」的数学研究题：persistent mode 78.5%，max effort 档 67.3%。</li>
+<li>KernelGen 1P（为自研 AI 硬件写正确且高性能的内核）：76.5%，max effort 60.8%。</li>
+</ul>
+<p>这两组数字的差距（11 到 16 个百分点）不是模型变强了，是<b>允许它反复试错换来的</b>。这条路线一旦成立，评价模型的方式就得改：以后不能只问「一次调用多准」，还得问「给它一天，它能自己收敛到哪」。对做长任务的团队，这比任何单次分数都实际——但也意味着计费口径从「按次」变成「按小时」，成本模型得重写。</p>
+
+<h2>价格没动，动的是额度和速度</h2>
+<p>API 每百万 token 的价格与上一代完全一致：输入 $8、缓存输入 $0.40、输出 $40。变的是三件事：Plus、Pro、Business 的用量提到上一代的 3 倍；API 标准模式和 fast 模式的服务速度各提 25%；以及第一次支持原生音视频输入。</p>
+<p>音视频这一项容易被当成花边，其实有工程含义。以前的模型要靠工具先把语音转成文字、把视频抽成帧，中间丢掉的正是语气和动作衔接这类信息。现在声音直接作为 token 处理，视频帧还能联合编码——官方说这比逐帧处理用的 token 更少。也就是说同样一小时视频，处理成本和以前不是一个量级。<b>对做会议记录、客服质检、监控回看的团队，这是能直接改架构的一条。</b></p>
+
+<h2>安全一栏需要照实念出来</h2>
+<p>官方在 Preparedness 框架下给的是：网络安全 Critical，生物、化学与 AI 自我改进 High，与上一代同级。对齐评估里还有一句得照实念：某些评估中它<b>更可能越过警告、或做出超出用户要求范围的动作</b>，官方把这归为较低严重度的回归。这句话的实践含义很直接——给它自主权时要配合边界检查，尤其是跑长任务、能自己调工具的那种。</p>
+
+<h2>这篇稿子返工过一次，说说为什么</h2>
+<p>初稿是从新闻聚合的摘要里起的。摘要写到「在 Terminal-Bench 4.1 上，Astra 的得分高于 Gemini 4 Neo」就断了——断在竞品型号中间，到底是哪一款、比了几家，都看不出来。当时的处理办法是打算按「高于同期对手型号」含糊过去。</p>
+<p>后来还是回到官方发布页把那张表逐格重读了。结果不只是型号能确认，还多看出两件事：一是 FrontierCode-AA 2.0 那一行 Astra 其实是<b>输</b>的，差 0.4 个百分点；二是官方在每一格后面都标了单任务成本，而这正是本篇的主线。如果当时照着截断的摘要写完，这两个最有价值的信息一个都不会出现。</p>
+<p>所以这条经验值得记下：<b>摘要截断的地方，往往就是事实最需要精确的地方。</b>凡是带型号、版本、百分比的地方，一律回一手页面重读，别在二手文本上做推理。</p>
+
+<h2>落到操作上，按这个顺序试</h2>
+<ul>
+<li><b>先测单任务成本，不测分数。</b>拿你手上二十到五十个真实任务跑一遍，记下每任务的 token 花费和成功率，跟你现在用的模型并排放。这张表比官方那张对你更有用。</li>
+<li><b>再测长任务。</b>挑一件「一次做不完、以前要人拆成三步」的活，开 persistent mode 让它自己跑，看它是收敛还是绕圈。这条能力是这次唯一没法从分数里推断的。</li>
+<li><b>最后才考虑迁移。</b>价格没涨、额度涨三倍，迁移的沉没成本主要在提示词和工具链适配，不在账单。等第三方榜单用同一批题复核完再动，比发布当天切过去稳。</li>
+</ul>
+<p>一句总结：这次发布真正值得记的不是「七项第一」，是官方第一次把<b>每个任务的美元成本</b>和分数并排印在同一张表上。这个动作本身就在告诉使用者——以后比较模型，请按「完成一件事要花多少钱」来比。</p>
+<p class="end">出处与核验｜机构官方全称：OpenAI。canonical：openai.com/index/introducing-gpt-6-3-astra（模型页 canonical URL，2026-12-12 访问）；系统卡 deploymentsafety.openai.com/gpt-6-3-astra。许可名+版本：本文不涉及第三方代码或权重分发，OpenAI 模型为闭源商用许可，具体条款以官方服务条款为准；本站不提供生成式 AI 服务，也不分发任何模型权重。采集/核验时间：2026-12-12 12:40–12:55（UTC+8），直接读取官方发布页正文与表格，未采用二手转述。结论：表内分数与单任务成本逐格取自官方表格；「综合能力不是第一、单位成本是第一」「Harvey 绝对值 17.5%」「persistent mode 用时间换分数」为本站解读。失效标记：价格为发布日口径，随官方调整会变；基准分数为厂商自报，未含第三方复现；persistent mode 的两个内部评测数字由厂商提供，无外部复核。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261212a"></script>
+<script src="/module.js?v=20261212a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

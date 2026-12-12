@@ -1,18 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta property="og:description" content="12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审。全部标注来源，可点回原文。">
-<meta name="keywords" content="每日观察 · 12 月 11 日三件事,开源模型下载要登记,AI 眼镜单独融资,白驹 ccowork,ccowork,AI 工具,智能体">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>每日观察 · 12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审 · 白驹 ccowork</title>
-<meta name="description" content="12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审。全部标注来源，可点回原文。">
+<title>每日观察 · 12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了 · 白驹 ccowork</title>
+<meta name="description" content="12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了。全部标注来源，可点回原文。">
 <link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks.html">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/theme-cloud.css?v=20261211a">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261212a">
 <link rel="stylesheet" href="/site-nav.css">
 <link rel="stylesheet" href="/design-norms.css?v=20261030b">
-<link rel="stylesheet" href="/site-redesign.css?v=20261211a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261212a">
 <link rel="stylesheet" href="/site-page.css?v=20261030b">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 <style>
@@ -67,13 +65,6 @@ article.merged-content{max-width:1080px!important}
   .pk-point{padding:12px 13px}
 }
 </style>
-<meta name="twitter:description" content="12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审。全部标注来源，可点回原文。">
-<meta property="og:title" content="每日观察 · 12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审 · 白驹 ccowork">
-<meta property="og:image" content="/assets/img/og-cover.png">
-<meta property="og:url" content="https://ccoworkbaiju.cn/feed/picks.html">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="每日观察 · 12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审 · 白驹 ccowork">
-<meta name="twitter:image" content="/assets/img/og-cover.png">
 </head>
 <body data-ccnav="feed" data-cctitle="每日观察">
 
@@ -81,81 +72,96 @@ article.merged-content{max-width:1080px!important}
   <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
 
   <div class="fk-hero">
-    <a class="fk-back" href="/feed/#post-2026-12-11">← 返回每日前沿</a>
-    <span class="fk-date">2026-12-11 · 每日观察</span>
-    <h1>12 月 11 日三件事：开源模型下载要登记、AI 眼镜单独融资、AI 写的代码没人审</h1>
+    <a class="fk-back" href="/feed/#post-2026-12-12">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-12 · 每日观察</span>
+    <h1>12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了</h1>
     <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
     <hr class="fk-rule">
   </div>
 
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">政策监管</span></div>
-    <p class="pk-hook">「下个开源大模型还要实名」——一份 11 页的草案，把金融业的 KYC 直接搬到了模型下载页。</p>
-    <p class="pk-fact">开源中国 12 月 11 日报道：美国众议院正在推进一项叫 TRACE Act 的提案，核心要求是 Hugging Face、GitHub 这类平台必须对上传和下载特定开源 AI 模型的用户做实名登记。罚则写得很硬——平台最高 5 万美元一次，个人最高 1 万美元一次。报道同时点明，登记范围覆盖的不只是原版模型，还包括量化、蒸馏、微调之后的衍生版本。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>这件事对国内开发者的实际杀伤点不在「要不要填表」，而在两处：一是权重本身是可以复制的数字文件，出了托管平台就脱离记录，登记只能管住入口、管不住流转，所以它的真实作用是「事后溯源」而不是「事前拦截」；二是衍生模型一并纳入，等于把二次开发的整条链都算进监管对象。今天该做的准备不是找替代站点，而是给自己的模型资产留一份可解释的来路台账——用了哪个基座、改了什么、许可证怎么继承，这三件事以前靠自觉，以后可能变成要能出示的东西。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504210" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型发布</span></div>
+    <p class="pk-hook">所有厂商都说自己是第一，所以这条消息里最该被看见的是「自报」两个字。</p>
+    <p class="pk-fact">Simon Willison 12 月 11 日的记录写道：OpenAI 自报的基准成绩很强，并判断这大概是 OpenAI 2026 年的最后一款旗舰模型。记录举的第一个例子是 Terminal-Bench 4.1 这项评测，称 GPT-6.3 Astra 在该项上高于同期对手型号。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>自报基准的正确用法是当候选清单，不是当结论。能自己验证的只有两件事：把它塞进你手上那批真实任务跑一遍，以及算清它和上一代在你这种负载下的单任务成本。分数是别人选的题，账单才是你出的钱。等第三方榜单把同一批题跑完再决定要不要迁移，比发布会当天就切过去省事得多。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener noreferrer nofollow">原文 · Simon Willison ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">商业落地</span></div>
-    <p class="pk-hook">一副卖了十万副的眼镜，先被拆出来独立融资了——产品验证和技术成熟，在这条线上是两件事。</p>
-    <p class="pk-fact">雷峰网 12 月 10 日报道：理想汽车内部孵化的 AI 眼镜 Livis 业务正在筹备独立运营，由范皓宇担任负责人，或将于 2027 年初启动融资。调整的基础是市场进展——第一代 Livis 累计出货量已超过 10 万套，完成了产品从 0 到 1 的验证；接下来该业务将面向理想车主之外更广泛的用户群体，第二代产品预计 2027 年底推出。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>十万套这个数字值得单独拎出来看：它说明 AI 眼镜已经过了「能不能卖出去」这一关，不再是发布会上的概念。但拆分独立融资这个动作，反过来暴露了它的处境——留在车企体内，它的估值逻辑永远挂在整车销量上；单独出去，它得自己证明复购和留存。对做硬件的团队，这是一个可以抄的节奏判断：先在一个有天然渠道的场景里把量跑起来（车主），拿到十万级验证，再谈脱离母体。真正决定下一步的不是出货量，而是这十万人里有多少人第二个月还在戴。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.leiphone.com/category/transportation/0APvM4FYc5RAYGzj.html" target="_blank" rel="noopener noreferrer nofollow">原文 · 雷峰网 ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">开放权重</span></div>
+    <p class="pk-hook">放出来的不是成品，是成品背后那个检查点——这两样东西的用法正好相反。</p>
+    <p class="pk-fact">MarkTechPost 12 月 11 日报道：Thinking Machines Lab 放出了 Inkling 2 Mini Base，也就是 Inkling 2 Mini 背后的预训练检查点。26.4B 的 looped MoE 架构，Apache 2.0 许可，已在 Hugging Face 与 Tinker 上提供，面向角色研究与后训练研究。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>Base 和 Instruct 的差别不在效果，在用途：前者是给你改的，后者是给你用的。想直接上线就下成品；想做后训练、想把某种说话风格压进权重，必须从 base 起，否则你是在别人对齐过的分布上再对齐一次，越改越偏。26.4B 这个体量也说明现实边界——微调能在单机多卡上跑完，全量预训练仍然不是个人能碰的事。挑开源模型时先看它给的是哪一版，比看分数重要。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">安全研究</span></div>
-    <p class="pk-hook">AI 把代码产量拉上去了，安全团队拿到的不是帮手，是更多待办。</p>
-    <p class="pk-fact">MarkTechPost 12 月 10 日报道：Mend.io 为《2026 年应用安全中的 AI 状况》报告调查了 500 名安全从业者。结论有两条——AI 在抬高代码产出，但同期安全发现、依赖问题与积压量也在增长；而在组织分工上，应用安全团队很少真正拥有 AI 安全这一块职责。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>这份调查最有价值的不是「AI 有风险」，而是那句职责归属：AI 生成的代码在流水线里滚，发现问题的是安全团队，决定怎么用 AI 的却是研发团队——中间那段没人签字。500 人样本不大，但它把很多团队的真实体感量化了：产量翻倍之后，瓶颈从「写不出来」整体挪到了「审不过来」。如果你们正在推 AI 编码，最该先补的不是提示词规范，而是把「AI 产出的代码由谁审、审到什么程度」写成流程，否则积压会以依赖漏洞的形式在半年后集中爆发。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/10/mend-io-2026-state-of-ai-in-appsec-report/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">内容溯源</span></div>
+    <p class="pk-hook">水印和凭证是两条完全不同的路，现在检测器把它们并进了同一个输入框。</p>
+    <p class="pk-fact">The Verge 12 月 12 日报道：谷歌的 SynthID Detector 现在也能识别 C2PA 内容凭证，用来标出更多由 AI 生成或被 AI 编辑过的素材，并给出它是怎么被做出来的背景。SynthID 是谷歌自家的水印方案。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>两者的失效方式不一样：水印藏在像素和波形里，转码、截图、翻拍都可能把它磨掉；凭证是随文件走的元数据，能完整保留，也最容易被一键剥离。所以真实场景里它们是互补的——凭证告诉你「这个文件经历过什么」，水印回答「这段画面本身是不是合成的」。只接一种，等于给自己留一个缺口；对创作者，更该关心的是导出链路上哪一步会把这些字段清干净。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener noreferrer nofollow">原文 · The Verge ↗</a></div>
   </article>
 
   <div class="fl-hd">
-    <h2>12 月 11 日其余 5 条</h2>
+    <h2>12 月 12 日其余 8 条</h2>
     <span>按类归档 · 全部可点回原文 ── 共收 105 条</span>
   </div>
 
   <section class="fl-sec">
     <h3>模型发布<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://www.oschina.net/news/504210" target="_blank" rel="noopener noreferrer nofollow">
-        <b>下载开源模型要实名登记？美国国会这个提案把社区点炸了</b>
-        <small>美国众议院正在推进一项叫 TRACE Act 的提案。它的核心要求很简单：Hugging Face、GitHub 这类平台，必须对上传和下载特定开源 AI 模型的用户做实名登记。 违者罚得很重</small>
-        <i>开源中国</i>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model</b>
+        <small>Thinking Machines Lab released Inkling 2 Mini Base, the pretrained checkpoint behind Inkling 2 M</small>
+        <i>MarkTechPost</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
     <h3>模型能力<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://www.tmtpost.com/8233844.html" target="_blank" rel="noopener noreferrer nofollow">
-        <b>知识复利：AI 时代，企业如何持续变强</b>
-        <small>企业AI建设需要回答一个比效率更长远的问题：今天的工作，是否扩大了明天的能力边界？</small>
+      <a class="fl-row" href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>GPT-6.3 Astra</b>
+        <small>GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good </small>
+        <i>Simon Willison</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>开发工具<em>2</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://juejin.cn/post/7717963403164467250" target="_blank" rel="noopener noreferrer nofollow">
+        <b>我不允许你还不知道：华为每天白送 5 亿 Token，DeepSeek V4.1 Flash 登录就能用</b>
+        <small>前言 后台最近又有人问我：DeepSeek V4.1 Flash 写代码确实顺手，但 API 按量计费，一个长任务跑下来肉疼。 我说你先别充钱。华为这边有个口子，很多人还没发现：现在装完 De</small>
+        <i>稀土掘金</i>
+      </a>
+      <a class="fl-row" href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</b>
+        <small>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</small>
+        <i>Simon Willison</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>4</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://juejin.cn/post/7717947250534498340" target="_blank" rel="noopener noreferrer nofollow">
+        <b>RSI 是什么？AI 能用这一轮的进步，研发更强的下一代吗？</b>
+        <small>判断一个系统走到了哪一步，可以问三个问题。**这一轮改了 AI 系统的什么？改动在新任务上还有效吗？改进后的系统有没有让下一轮研发做得更好？** 第三个问题，最能看出这种进步能不能接着积累。</small>
+        <i>稀土掘金</i>
+      </a>
+      <a class="fl-row" href="https://www.tmtpost.com/8236799.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>具身机器人的人才战：大脑在升值，算法年薪高达300万元</b>
+        <small>大脑决定差异化，但差异化的价值兑现载体，在可预见的未来仍然是整机和核心硬件。</small>
         <i>钛媒体</i>
       </a>
-    </div>
-  </section>
-  <section class="fl-sec">
-    <h3>开发工具<em>1</em></h3>
-    <div class="fl-list">
-      <a class="fl-row" href="https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Research Shaping the Future of AI: Microsoft at NeurIPS 2026</b>
-        <small>Each December, NeurIPS brings the machine learning community together to share the ideas that wi</small>
-        <i>Microsoft Research</i>
-      </a>
-    </div>
-  </section>
-  <section class="fl-sec">
-    <h3>其他<em>2</em></h3>
-    <div class="fl-list">
-      <a class="fl-row" href="https://www.theverge.com/entertainment/1054431/fallout-season-3-trailer-amazon-prime-video" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Fallout season 3 streams in the summer</b>
-        <small>It's looking like a post-apocalyptic summer in 2027. Amazon revealed that season 3 of its live-a</small>
+      <a class="fl-row" href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Google’s SynthID Detector is checking for C2PA metadata now</b>
+        <small>Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of </small>
         <i>The Verge</i>
       </a>
-      <a class="fl-row" href="https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Nvidia&amp;#8217;s stock gives back its Huang bump entirely</b>
-        <small>Jensen Huang received a hero's welcome on Nov. 23. Less than three weeks later, Nvidia's stock h</small>
+      <a class="fl-row" href="https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>SpaceX is building a 64-foot wall around its data center. Will it stop complaints?</b>
+        <small>SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances</small>
         <i>TechCrunch</i>
       </a>
     </div>
@@ -170,7 +176,7 @@ article.merged-content{max-width:1080px!important}
 </div>
 
 <script src="/site-nav.js"></script>
-<script src="/ccowork.js?v=20261211a"></script>
+<script src="/ccowork.js?v=20261212a"></script>
   <script src="/baiju-assistant.js" defer></script>
 </body>
 </html>

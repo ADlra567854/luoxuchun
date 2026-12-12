@@ -101,11 +101,11 @@
   try {
     var scr = document.currentScript || (function () { var s = document.getElementsByTagName('script'); return s[s.length - 1] })()
     /* ★ base 必须剥掉查询串再取目录。
-       旧写法 src.replace(/[^/]*$/, '') 遇到 '/ccowork.js?v=20261211a' 会算出 '/?v=21'，
+       旧写法 src.replace(/[^/]*$/, '') 遇到 '/ccowork.js?v=20261212a' 会算出 '/?v=21'，
        导致后续所有 base+'xxx' 拼出 '/?v=21/xxx' 而 404。
        这次挂图标系统时实测暴露，按标准 URL 解析重写。 */
     var base = (function () {
-      /* src 可能是 '/ccowork.js?v=20261211a'（要剥掉查询串），也可能拿不到
+      /* src 可能是 '/ccowork.js?v=20261212a'（要剥掉查询串），也可能拿不到
          （异步注入时 currentScript 为空、回退到的 elem 无 src）。
          拿不到时一律按根目录算：ccowork.js 是根级文件，旧写法算出 ''
          会让子目录页面去请求 /website/theme-cloud.css 之类，全是 404。 */
@@ -121,7 +121,7 @@
        site-redesign.css / siteframe.css。手机端无法强刷，换指纹强制取新资源。 */
     /* 2026-11-10 晚：全站统一层（brand-one.css / brand-one.js）——
        唯一助手、一套设置、正式品牌标识。换指纹让手机端也取到新资源。 */
-    var V = '20261211a'   /* 2026-12-11 全量更新：日更到 12-11（博文83/前沿窗口12-05~12-11），修 o-21 溯源 pending→verified（curl 实测200），三审 9/9·8/8·5/5·8/8 全绿；指纹三处同步 */
+    var V = '20261212a'   /* 2026-12-12 全量更新：日更到 12-12（仓库230/精选3条/博文85），修 build-library 探测 v4→自动回退；指纹三处同步 */ /* 2026-12-11 全量更新：日更到 12-11（博文83/前沿窗口12-05~12-11），修 o-21 溯源 pending→verified（curl 实测200），三审 9/9·8/8·5/5·8/8 全绿；指纹三处同步 */
     var q = function (f) { return base + f + '?v=' + V }
 
     /* 朋友门锁：状态层脚本尽早注入（CSS 由它自注入，避免重复 link）。

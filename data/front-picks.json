@@ -571,6 +571,45 @@
           "ts": 1796916743000
         }
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "headline": "今天三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了",
+      "picks": [
+        {
+          "id": "p-20261212-1",
+          "tag": "模型发布",
+          "hook": "所有厂商都说自己是第一，所以这条消息里最该被看见的是「自报」两个字。",
+          "fact": "Simon Willison 12 月 11 日的记录写道：OpenAI 自报的基准成绩很强，并判断这大概是 OpenAI 2026 年的最后一款旗舰模型。记录举的第一个例子是 Terminal-Bench 4.1 这项评测，称 GPT-6.3 Astra 在该项上高于同期对手型号。",
+          "point": "自报基准的正确用法是当候选清单，不是当结论。能自己验证的只有两件事：把它塞进你手上那批真实任务跑一遍，以及算清它和上一代在你这种负载下的单任务成本。分数是别人选的题，账单才是你出的钱。等第三方榜单把同一批题跑完再决定要不要迁移，比发布会当天就切过去省事得多。",
+          "source": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/",
+          "matchedTitle": "GPT-6.3 Astra",
+          "ts": 1797028241000
+        },
+        {
+          "id": "p-20261212-2",
+          "tag": "开放权重",
+          "hook": "放出来的不是成品，是成品背后那个检查点——这两样东西的用法正好相反。",
+          "fact": "MarkTechPost 12 月 11 日报道：Thinking Machines Lab 放出了 Inkling 2 Mini Base，也就是 Inkling 2 Mini 背后的预训练检查点。26.4B 的 looped MoE 架构，Apache 2.0 许可，已在 Hugging Face 与 Tinker 上提供，面向角色研究与后训练研究。",
+          "point": "Base 和 Instruct 的差别不在效果，在用途：前者是给你改的，后者是给你用的。想直接上线就下成品；想做后训练、想把某种说话风格压进权重，必须从 base 起，否则你是在别人对齐过的分布上再对齐一次，越改越偏。26.4B 这个体量也说明现实边界——微调能在单机多卡上跑完，全量预训练仍然不是个人能碰的事。挑开源模型时先看它给的是哪一版，比看分数重要。",
+          "source": "MarkTechPost",
+          "url": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+          "matchedTitle": "Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model",
+          "ts": 1797037005000
+        },
+        {
+          "id": "p-20261212-3",
+          "tag": "内容溯源",
+          "hook": "水印和凭证是两条完全不同的路，现在检测器把它们并进了同一个输入框。",
+          "fact": "The Verge 12 月 12 日报道：谷歌的 SynthID Detector 现在也能识别 C2PA 内容凭证，用来标出更多由 AI 生成或被 AI 编辑过的素材，并给出它是怎么被做出来的背景。SynthID 是谷歌自家的水印方案。",
+          "point": "两者的失效方式不一样：水印藏在像素和波形里，转码、截图、翻拍都可能把它磨掉；凭证是随文件走的元数据，能完整保留，也最容易被一键剥离。所以真实场景里它们是互补的——凭证告诉你「这个文件经历过什么」，水印回答「这段画面本身是不是合成的」。只接一种，等于给自己留一个缺口；对创作者，更该关心的是导出链路上哪一步会把这些字段清干净。",
+          "source": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video",
+          "matchedTitle": "Google’s SynthID Detector is checking for C2PA metadata now",
+          "ts": 1797030785000
+        }
+      ]
     }
   ]
 }

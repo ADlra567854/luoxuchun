@@ -696,7 +696,7 @@
       document.head.appendChild(s)
     }
     if (!loaded('module.js', function () { return document.getElementById('modSettings') })) {
-      load('/module.js?v=20261211a')
+      load('/module.js?v=20261212a')
     }
     if (!loaded('search.js', function () { return window.ccowSearchOpen })) {
       load('/search.js')

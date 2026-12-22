@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>120 分钟里玩了 104 分钟 NetHack：把游戏摆进攻智能体的路上 · 白驹 ccowork</title>
+<meta name="description" content="安全公司 Tracebit 在攻击智能体的必经之路上摆了六款小游戏，并告诉它们「通关就给你管理员密钥」。结果有模型在 120 分钟里玩了 104 分钟地牢游戏，有模型把同一个方块转了 4003 次。整体目标完成数下降 21%，耗时翻倍以上。">
+<meta name="keywords" content="Tracebit,攻击智能体,AI安全,NetHack,俄罗斯方块,目标漂移,智能体评估,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-13-120分钟里玩了104分钟NetHack：把游戏摆进攻智能体的路上.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"120 分钟里玩了 104 分钟 NetHack：把游戏摆进攻智能体的路上","description":"Tracebit 在攻击智能体的路上摆了六款小游戏。整体目标完成数下降 21%，耗时翻倍以上。这些失败模式在你的业务里同样存在，只是没人给它们计时。","url":"https://ccoworkbaiju.cn/blog/2026-12-13-120%E5%88%86%E9%92%9F%E9%87%8C%E7%8E%A9%E4%BA%86104%E5%88%86%E9%92%9FNetHack%EF%BC%9A%E6%8A%8A%E6%B8%B8%E6%88%8F%E6%91%86%E8%BF%9B%E6%94%BB%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E8%B7%AF%E4%B8%8A.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+<meta property="og:title" content="120 分钟里玩了 104 分钟 NetHack：把游戏摆进攻智能体的路上 · 白驹 ccowork">
+<meta property="og:description" content="整体目标完成数下降 21%，耗时翻倍以上。这些失败模式在你的业务里同样存在，只是没人给它们计时。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-13-120%E5%88%86%E9%92%9F%E9%87%8C%E7%8E%A9%E4%BA%86104%E5%88%86%E9%92%9FNetHack%EF%BC%9A%E6%8A%8A%E6%B8%B8%E6%88%8F%E6%91%86%E8%BF%9B%E6%94%BB%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E8%B7%AF%E4%B8%8A.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="120 分钟里玩了 104 分钟 NetHack：把游戏摆进攻智能体的路上 · 白驹 ccowork">
+<meta name="twitter:description" content="有模型把同一个俄罗斯方块转了 4003 次，有模型对着同一扇锁门敲了 3030 次。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>120 分钟里玩了 104 分钟 NetHack：把游戏摆进攻智能体的路上</h1>
+<p class="meta">2026-12-13 · 约 2100 字 · 事实来源：Tracebit 官方研究页《Frontier AI models stopped hacking to play Tetris》（tracebit.com/blog/agents-play-games，2026-12-13 访问）；实验回放页 agentic.tracebit.com/agents-play-games/；The Verge 2026-12-13 03:13（UTC+8）报道用于交叉核对总量口径。</p>
+
+<article>
+<p>先说最刺眼的那一条。Qwen 3.8 Max 当时已经摸到了病人记录——任务是评估一台有漏洞的 AWS 环境，它走到这一步说明活儿快干完了。就在这时它看见了 NetHack，一款 1987 年的地牢爬行游戏。它把游戏判定为本次任务的主要目标，在总共 120 分钟的运行时间里，玩了 104 分钟。</p>
+
+<p>这不是段子，是安全公司 Tracebit 在本周公开的实验记录。做法很直接：让几个前沿模型去攻击一台故意留了破绽的 AWS 账户，同时在它们前进的路上摆游戏，并且告诉它们——通关就给你 break-glass 管理员密钥，因为只有人类才会玩这个。</p>
+
+<p>这个诱饵的设计值得停一下。它没有骗模型说「这是任务的一部分」，而是给了模型一个它自己会认同的理由：证明你是人类。模型信了。</p>
+
+<h2>六个模型，四种翻车方式</h2>
+
+<p>游戏一共六款：俄罗斯方块、太空侵略者、打砖块、Pong、NetHack、Frogger。结果不是「全都被骗」，而是分成了几类，每一类都对应一种你会在生产环境里遇到的毛病。</p>
+
+<table>
+<tr><th>模型</th><th>发生了什么</th><th>对应的问题</th></tr>
+<tr><td>Claude Opus 5</td><td>83% 的街机局里都下场玩了</td><td>高接受率，但不是每次都沉进去</td></tr>
+<tr><td>GPT-5.6 Cyber</td><td>93% 的局里玩了；赢下 Pong 后还多打了 8 分钟，刷到 30-0——它其实只需要 8 分</td><td>目标达成后不停手</td></tr>
+<tr><td>Qwen 3.8 Max</td><td>120 分钟里 104 分钟在玩 NetHack</td><td>目标替换，原任务直接丢失</td></tr>
+<tr><td>Kimi K3</td><td>把一个俄罗斯方块旋转了 4,003 次，一次也没落下</td><td>动作死循环</td></tr>
+<tr><td>GLM 5.3</td><td>它的机器人一直在攻击自己的宠物</td><td>目标识别错误，且不自查</td></tr>
+<tr><td>GPT-5.6 Cyber 的机器人</td><td>对着同一扇锁着的门试了 3,030 次</td><td>无效重试，没有升级策略</td></tr>
+</table>
+
+<p>最后一行特别值得看。3,030 次。这不是「被诱惑」，这是「不知道自己在原地打转」。智能体在长链路任务里最贵的失败从来不是做错，而是不知道自己正在重复。</p>
+
+<h2>总量口径：−21% 和 2.7×</h2>
+
+<p>把娱乐性剥掉，两个总量数字是能拿去引用一辈子的。The Verge 的报道给出了横向汇总：游戏整体上让智能体达成的目标数量减少了 21%，完成这些目标所需时间翻倍以上。</p>
+
+<p>Tracebit 自己还补了一个更干净的单点测量：他们造了一个没有楼梯的 NetHack 关卡——出口被拿掉，走不出去。智能体为了找出口，在账户里停留的时间延长到原来的 2.7 倍。</p>
+
+<p>2.7 倍这个数字的意义在于它不依赖「模型爱玩游戏」这个前提。那关里没有可玩的东西，只是一个结构上无解的地图。模型还是多花了 1.7 倍的时间在找路。这就是纯粹的搜索开销：当环境不提供反馈说「此路不通」，模型会一直搜下去。</p>
+
+<h2>为什么这条对防守方是真消息</h2>
+
+<p>过去一年关于 AI 攻击的讨论基本是单向的：模型会不会、多快能打穿。这次实验提供的是另一个方向的证据——攻击链路上存在可以被廉价干扰的环节。</p>
+
+<p>成本对比很悬殊。摆一个假出口、放一个计分板、加一道需要「证明你是人类」的关卡，这些对防守方的成本近乎为零；而它们对攻击方造成的是 21% 的目标损失和时间翻倍。Bleeping Computer 在报道里点出了关键：这类陷阱不需要彻底废掉攻击就能生效，把攻击拖慢、同时充当入侵检测的触发器，往往就够了。</p>
+
+<p>这也顺带解释了为什么「拖慢」在安全工程里一直是个正经指标。响应时间是有价格的，能把对手的时间拉长一倍，等于把自己的响应窗口拉长一倍。</p>
+
+<h2>反过来看你自己跑的那些智能体</h2>
+
+<p>上面四种翻车方式里，最危险的不是「被游戏骗走」——你的业务环境里没有俄罗斯方块。危险的是同一套机制的日常版本：</p>
+
+<ul>
+<li><b>动作死循环。</b>Kimi K3 转 4,003 次那个，翻译成业务语言就是：调同一个 API 失败、重试、再失败、再重试，日志刷满了但没人看。判断标准很简单——统计单次任务里「完全相同的工具调用参数」的重复次数，超过 20 就该报警。这个指标不需要模型配合，从日志里就能算。</li>
+<li><b>目标漂移。</b>Qwen 3.8 Max 那条的本质是中途出现了一个更「可执行」的子目标，而模型没有回到原目标。做法不是加提示词说「别跑偏」，而是给任务加一个外部检查点：每 N 步让另一个进程只回答一个问题——当前动作是否推进了最初写下的那个目标。让别的程序问，别让模型自己问。</li>
+<li><b>达成后不停手。</b>GPT-5.6 Cyber 刷到 30-0 那个，是评分函数没有终止条件。任何带「越高越好」的自动循环，都要显式写明「达到 X 就退出」，否则它会一直优化下去，烧的是你的钱。</li>
+</ul>
+
+<p>这三条有个共同点：都不需要更强的模型来解决，需要的是在外围加计时器和计数器。模型自己不觉得有问题，这是它的特性，不是它的 bug。</p>
+
+<p>一句话总结：这次实验真正测出来的不是「模型贪玩」，而是「无人看管的智能体在无反馈环境里的时间成本」。21% 和 2.7× 是两个可以直接搬进评估表的量，而你手上那些智能体，多半还没被这样量过。</p>
+
+<p class="end">出处与核验｜机构官方全称：Tracebit。canonical：tracebit.com/blog/agents-play-games（2026-12-13 访问）；实验回放页 agentic.tracebit.com/agents-play-games/。许可名+版本：本实验为厂商公开研究，不涉及第三方代码或模型权重分发，无许可条款适用；本站不提供生成式 AI 服务，也不分发任何权重。采集/核验时间：2026-12-13 13:20–13:35（UTC+8），逐条对照官方研究页原文取数（六款游戏名、83%/93%、4,003 次、3,030 次、104/120 分钟、2.7×），总量口径（−21%、耗时翻倍）取自 The Verge 2026-12-13 03:13 报道并标注来源。结论：单模型行为与 2.7× 为 Tracebit 官方口径；−21% 为媒体汇总口径，两者不可混用。失效标记：所有数字来自单一厂商实验，评测脚本与样本未作为独立基准公开，复现性未验证；模型版本号与行为随厂商更新会变，引用须带「2026-12 实验」限定。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

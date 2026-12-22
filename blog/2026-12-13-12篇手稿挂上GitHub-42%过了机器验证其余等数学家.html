@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 篇手稿挂上 GitHub：42% 过了机器验证，其余等数学家 · 白驹 ccowork</title>
+<meta name="description" content="OpenAI 一次挂出 12 篇数学手稿，宣称碰到 abc 猜想、Schanuel 猜想与扩展黎曼猜想。仓库自己把这批文件定性为「原始研究数据」，并写明全库只有约 42% 的顶层结果配了 Lean 形式化。这个比例比任何一条猜想都更值得先看。">
+<meta name="keywords" content="OpenAI,openai/math,abc猜想,Schanuel猜想,扩展黎曼猜想,Lean形式化,数学手稿,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-13-12篇手稿挂上GitHub-42%过了机器验证其余等数学家.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"12 篇手稿挂上 GitHub：42% 过了机器验证，其余等数学家","description":"OpenAI 一次挂出 12 篇数学手稿。仓库自己写明了两个数字：全库 748 篇手稿、约 42% 的顶层结果配了 Lean 形式化。后者比任何一条猜想都更该先看。","url":"https://ccoworkbaiju.cn/blog/2026-12-13-12%E7%AF%87%E6%89%8B%E7%A8%BF%E6%8C%82%E4%B8%8AGitHub-42%25%E8%BF%87%E4%BA%86%E6%9C%BA%E5%99%A8%E9%AA%8C%E8%AF%81%E5%85%B6%E4%BD%99%E7%AD%89%E6%95%B0%E5%AD%A6%E5%AE%B6.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-13","dateModified":"2026-12-13"}</script>
+<meta property="og:title" content="12 篇手稿挂上 GitHub：42% 过了机器验证，其余等数学家 · 白驹 ccowork">
+<meta property="og:description" content="仓库自己把这批文件定性为「原始研究数据」，并写明全库只有约 42% 的顶层结果配了 Lean 形式化。这个比例比任何一条猜想都更值得先看。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-13-12%E7%AF%87%E6%89%8B%E7%A8%BF%E6%8C%82%E4%B8%8AGitHub-42%25%E8%BF%87%E4%BA%86%E6%9C%BA%E5%99%A8%E9%AA%8C%E8%AF%81%E5%85%B6%E4%BD%99%E7%AD%89%E6%95%B0%E5%AD%A6%E5%AE%B6.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12 篇手稿挂上 GitHub：42% 过了机器验证，其余等数学家 · 白驹 ccowork">
+<meta name="twitter:description" content="OpenAI 一次挂出 12 篇数学手稿。真正该先看的是仓库首页那两个数字：748 篇手稿、约 42% 配了 Lean 形式化。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>12 篇手稿挂上 GitHub：42% 过了机器验证，其余等数学家</h1>
+<p class="meta">2026-12-13 · 约 2200 字 · 事实来源：GitHub 官方仓库 openai/math（元数据经 GitHub API 于 2026-12-13 直读：19,584 stars、Apache-2.0、最后推送 2026-12-12T17:28:33Z）；仓库内 history.md 与 preprints 目录；各家报道仅用于交叉核对份量与页码。</p>
+
+<article>
+<p>一天挂出 12 篇手稿，横跨三组编号：382 组 8 篇攻超越数论，383 组 3 篇攻丢番图，384 组 1 篇单独挑战扩展黎曼猜想。数字先摆在这儿——abc 猜想那份 82 页，扩展黎曼猜想那份 145 页，Schanuel 猜想的核心论文 21 页。任何一个名字单拎出来，都够数学界讨论几年。</p>
+
+<p>但仓库首页还有一行字，比这三组编号更该先读。OpenAI 自己把 <code>openai/math</code> 里这批文件定性为「原始研究数据，而非成熟的学术论文」。同一页写明：全库累计 748 篇手稿、379 组结果，其中约 <b>42%</b> 的顶层结果配了 Lean 形式化材料。</p>
+
+<p>42%。这个数比任何一条猜想都更能说明现状。</p>
+
+<h2>三组编号，各自的分量</h2>
+
+<table>
+<tr><th>组号</th><th>篇数</th><th>方向</th><th>对外宣称的核心结论</th></tr>
+<tr><td>382</td><td>8</td><td>超越数论与算术张量几何</td><td>Schanuel 猜想；导出的结果是 e、π、log π、e^π、π^e 彼此代数无关</td></tr>
+<tr><td>383</td><td>3</td><td>丢番图问题</td><td>abc 猜想，并给出显式可算的上界；另有 Vojta 与强 Bombieri–Lang 相关结果</td></tr>
+<tr><td>384</td><td>1</td><td>扩展黎曼猜想</td><td>所有数域上 Dedekind ζ 函数的非平凡零点实部为 1/2；K 取有理数域即经典黎曼猜想</td></tr>
+</table>
+
+<p>值得单独提一句的是三组之间的关系。OpenAI 在更新说明里点明，这批判证工具的源头不在数论，而在 11 月 24 日那批计算复杂度论文：当时研究矩阵乘法用的「张量欧几里得几何」，后来长成了 104 页的「算术张量几何」，才被拿来打超越数。一条方法在三个方向上复用，这比「又破一个百年猜想」更接近可复用的东西。</p>
+
+<h2>「配了 Lean」和「过了 Lean」不是一回事</h2>
+
+<p>报道里最常见的一句话是「部分成果附有 Lean 形式化证明」。这句话没错，但它省略了动作主体——附件是有人挂上去的，验证是另一件事。</p>
+
+<p>仓库合并记录里有一条值得抄下来：PR #8 的准备阶段没有运行 Lean 与 Comparator，仓库的 Actions 只负责锁 PR。也就是说，「挂了 Lean 链接」和「Lean 跑过并返回通过」之间存在一段无人值守的空隙。这段空隙不是 OpenAI 独有的问题，任何把形式化验证当质量门禁的团队都会踩。</p>
+
+<p>再往下还有一层。即使 Lean 全过，形式化证明验证的是「从公理到结论的推导没有漏洞」，它不验证「这个结论是不是学界公认的那个猜想」。命题表述错一个字，证明再干净也没用。数学界真正的门禁一直是同行审阅，而这次 12 篇手稿目前没有任何一位独立数学家公开背书。</p>
+
+<p>所以 42% 这个数字的正确读法是：它标记了「机器能替人挡掉一部分错」的边界。剩下 58% 连这层挡板都没有，只能靠人。</p>
+
+<h2>这批手稿的成本口径</h2>
+
+<p>OpenAI 披露的另一个数字更容易被忽略：平均每项成果消耗的算力，相当于该内部模型在 ChatGPT Pro 思考模式下连续跑 3 小时；整个项目累计向模型提出约 4000 个数学问题。</p>
+
+<p>把这两个数放在一起看，能算出一个粗糙的单价——一次「研究成果」的价格，约等于三小时的高强度推理。对做长任务的人来说，这个量级值得记住：它不是「问一句答一句」的成本结构，而是「让一个东西自己在难题上磨三个小时」的成本结构。你的预算模型如果是按 token 线性外推的，在这种用法上会严重低估。</p>
+
+<p>截止 2026-12-13 本轮核验，该仓库 19,584 stars，2026-10-06 建库，两个月零一周。这个建库日期值得一并记住：从建库到今天，它已经因为一个符号错误撤回过三篇代数几何手稿。有过撤回记录的仓库，比从没撤过的仓库更值得信任——因为它证明自己会撤。</p>
+
+<h2>落到操作上，按这个顺序看</h2>
+
+<ul>
+<li><b>先看 history.md，不看新闻标题。</b>仓库的更新记录是唯一能给出「什么时候加了什么、撤了什么」的地方。媒体报道的份量、页码、篇数都能在这里对上；对不上的部分，一律按仓库为准。</li>
+<li><b>再确认你要引用的那条有没有 Lean。</b>没有形式化的结论，在你自己写东西时只能写成「OpenAI 宣称」，不能写成「已证明」。这一个词的差别，决定了你半年后要不要回来改稿。</li>
+<li><b>最后才看方法。</b>如果你关心的是能不能复用，那 382 组那条路径才是重点：一个为矩阵乘法造出来的几何工具，18 天后被搬去解超越数。这种「方法跨领域搬运」的可行性，比任何一个单独结论都更容易在你自己的活里复现。</li>
+</ul>
+
+<p>一句话总结：这批手稿真正公开的不是 12 个结论，而是一套工作流的成本结构和它的质检边界。42% 是边界线，3 小时是单价，748 篇是库存量。三个数字凑起来，才是一份能拿去判断「这事离我多远」的材料。</p>
+
+<p class="end">出处与核验｜机构官方全称：OpenAI。canonical：github.com/openai/math（2026-12-13 访问）；仓库内 history.md 与 preprints/The-abc-conjecture-December-11-2026/paper.pdf。许可名+版本：仓库代码与材料以 Apache-2.0 发布（GitHub API 直读 license.spdx_id = Apache-2.0）；本文不涉及任何模型权重分发，本站不提供生成式 AI 服务。采集/核验时间：2026-12-13 13:05–13:30（UTC+8），仓库元数据由 GitHub API 直读（19,584 stars / 最后推送 2026-12-12T17:28:33Z / 建库 2026-10-06），篇数、页码、748 篇与 379 组、42% 形式化比例取自仓库 history.md 与多个独立报道交叉一致的表述。结论：手稿份量与分组可核验为真；「42% 顶层结果配 Lean」与「官方定位为原始研究数据」为仓库自述口径；三组结论均未经独立数学家审阅，本文一律按「宣称」处理。失效标记：42% 会随后续提交变动，748 篇为 2026-12-12 更新后的库存数，引用需带日期；若相关手稿被撤回，本条以仓库 history.md 为准。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

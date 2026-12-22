@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="OpenRouter 一周 308 万亿 Token，DeepSeek V4.1 Flash 1214 占 35.7%。数字很亮，但把聚合路由的周榜当能力排名，是这一周最容易犯的错。">
+<meta name="keywords" content="模型观察,数据判读,白驹">
+<title>308 万亿 Token 的一周：从 OpenRouter 周榜读懂调用量的三个陷阱 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<h1>308 万亿 Token 的一周：从 OpenRouter 周榜读懂调用量的三个陷阱</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-22 · 白驹 · 模型观察 / 数据判读</p>
+<p>一周 308 万亿 Token，环比涨了 23.20%。12 月 14 日才更新的 DeepSeek V4.1 Flash 1214，首周就处理 110 万亿，占平台当周总量的 35.7%。数字很亮。可把它读成「模型能力排行榜」，是这周最容易犯的错。</p>
+<p>先把口径摆清楚。据开源中国 12 月 22 日援引的 OpenRouter 数据，统计窗口是 12 月 14 日至 20 日，对象是这一家聚合路由平台转发的请求。它不是全网调用量，也没有按任务难度加权。同样一次请求，跑一段分类和跑一轮长链推理，落在榜上都是一笔 Token。</p>
+<p>第一个陷阱，是把路由份额当成能力名次。开发者选择经由哪条通道调用，受价格、延迟、可用性和默认配置影响，能力只是其中一个变量。一个模型在聚合平台上占比高，先说明它便宜、稳、接得上。至于它能不能解决你手上那个具体问题，榜单给不出答案。</p>
+<p>第二个陷阱，是忽略了榜单里同时出现的新旧版本。排在前三的除了 V4.1 Flash 1214，还有 DeepSeek 自己的旧版 V4.1 Flash 1017。这说明迁移摩擦很小，用户在同一家族里平滑切换。对做产品的人，这反而是比「谁第一」更有用的信号：换版本的成本已经低到不需要仪式感。</p>
+<p>第三个陷阱，是盯着环比 23.20% 推导增长曲线。单周环比受节假日、新模型上线、某家供应商限流影响很大。拿一周的斜率去预测下个季度，通常比不预测更危险。要看趋势，至少得连着看四到六周，并且把新增模型的上线日标在同一张图上。</p>
+<p>那这份数据真正值得拿走什么？我的判断是三条。看价格带，110 万亿 Token 集中在一个 Flash 档位，说明单位成本已经压到能承载大规模常驻调用的水平。看迁移速度，新模型首周就能吃到三成以上份额，说明生态对版本更新是开放的。看集中度，一个家族占据前三，选型时就得把供应商单点风险写进方案。</p>
+<p>落到具体动作，别照抄榜单换供应商。先取自己业务里最有代表性的五十条真实请求，把延迟、失败率和单次成本三列量出来。再挑两到三个候选模型跑同一批输入，只比这三列。榜单负责告诉你「谁值得进对照」，不负责替你决定「谁上线」。</p>
+<p>还有一层容易被忽略：聚合路由的调用量里有相当一部分来自测试、重试与自动编排。同一个任务失败后重跑两次，账上就算了三笔 Token。把周榜换算成「有多少真实用户」之前，得先扣掉这部分机器自己的开销，否则换算出来的故事会偏得很远。</p>
+<p>对自建服务的人，这条数据也有个务实提醒。单价下降让长上下文和常驻任务变得可负担，但账单不会因为单价低就自动变乖。给每个任务设预算上限、给每条链路留调用明细，比月底对着总额惊讶要省心得多。</p>
+<p>这周的数据还提醒一件事：Token 总量涨得快，不等于单位产出涨得快。把调用量当 KPI 的团队，容易在账单上去找答案，却忘了回头问一句这些调用到底替换掉了什么。先把任务定义清楚，再谈模型，顺序反了，省下来的钱往往又被返工吃掉。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

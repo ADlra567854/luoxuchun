@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>每日观察 · 12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了 · 白驹 ccowork</title>
-<meta name="description" content="12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了。全部标注来源，可点回原文。">
+<title>每日观察 · 12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警 · 白驹 ccowork</title>
+<meta name="description" content="12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警。全部标注来源，可点回原文。">
 <link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks.html">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/theme-cloud.css?v=20261212a">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
 <link rel="stylesheet" href="/site-nav.css">
 <link rel="stylesheet" href="/design-norms.css?v=20261030b">
-<link rel="stylesheet" href="/site-redesign.css?v=20261212a">
+<link rel="stylesheet" href="/site-redesign.css?v=20261217a">
 <link rel="stylesheet" href="/site-page.css?v=20261030b">
 <link rel="stylesheet" href="/siteframe.css?v=20261029b">
 <style>
@@ -72,97 +72,117 @@ article.merged-content{max-width:1080px!important}
   <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
 
   <div class="fk-hero">
-    <a class="fk-back" href="/feed/#post-2026-12-12">← 返回每日前沿</a>
-    <span class="fk-date">2026-12-12 · 每日观察</span>
-    <h1>12 月 12 日三件事：OpenAI 又换旗舰、26.4B 开放权重落地、水印可以读凭证了</h1>
+    <a class="fk-back" href="/feed/#post-2026-12-22">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-22 · 每日观察</span>
+    <h1>12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警</h1>
     <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
     <hr class="fk-rule">
   </div>
 
   <article class="pk">
     <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型发布</span></div>
-    <p class="pk-hook">所有厂商都说自己是第一，所以这条消息里最该被看见的是「自报」两个字。</p>
-    <p class="pk-fact">Simon Willison 12 月 11 日的记录写道：OpenAI 自报的基准成绩很强，并判断这大概是 OpenAI 2026 年的最后一款旗舰模型。记录举的第一个例子是 Terminal-Bench 4.1 这项评测，称 GPT-6.3 Astra 在该项上高于同期对手型号。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>自报基准的正确用法是当候选清单，不是当结论。能自己验证的只有两件事：把它塞进你手上那批真实任务跑一遍，以及算清它和上一代在你这种负载下的单任务成本。分数是别人选的题，账单才是你出的钱。等第三方榜单把同一批题跑完再决定要不要迁移，比发布会当天就切过去省事得多。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener noreferrer nofollow">原文 · Simon Willison ↗</a></div>
+    <p class="pk-hook">一周 308 万亿 Token，一个刚更新四周的模型拿走其中超过三分之一。</p>
+    <p class="pk-fact">开源中国 12 月 22 日报道：据 OpenRouter 数据测算，12 月 14 日至 20 日平台处理 308 万亿 Token，环比增长 23.20%。12 月 14 日更新的 DeepSeek V4.1 Flash 1214 首周处理 110 万亿 Token，占平台当周总量 35.7%，排名第一；紧随其后的仍是 DeepSeek 旧版本 V4.1 Flash 1017。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>看这张榜要先分清口径：OpenRouter 是聚合路由，它统计的是经该平台转发的调用量，不是全网用量，更不是模型能力排行。新旧版本同时占据前三，说明迁移成本低、价格与稳定性在起作用。给自己的项目选模型时，把这份榜单当「性价比与可用性的投票」更合适，真正的判断还得用自己那批任务去跑对照。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">开放权重</span></div>
-    <p class="pk-hook">放出来的不是成品，是成品背后那个检查点——这两样东西的用法正好相反。</p>
-    <p class="pk-fact">MarkTechPost 12 月 11 日报道：Thinking Machines Lab 放出了 Inkling 2 Mini Base，也就是 Inkling 2 Mini 背后的预训练检查点。26.4B 的 looped MoE 架构，Apache 2.0 许可，已在 Hugging Face 与 Tinker 上提供，面向角色研究与后训练研究。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>Base 和 Instruct 的差别不在效果，在用途：前者是给你改的，后者是给你用的。想直接上线就下成品；想做后训练、想把某种说话风格压进权重，必须从 base 起，否则你是在别人对齐过的分布上再对齐一次，越改越偏。26.4B 这个体量也说明现实边界——微调能在单机多卡上跑完，全量预训练仍然不是个人能碰的事。挑开源模型时先看它给的是哪一版，比看分数重要。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">研究论文</span></div>
+    <p class="pk-hook">Agent 越能自己动手，一个问题就越急着要有答案：谁在它动手的那一刻盯着我？</p>
+    <p class="pk-fact">Google DeepMind 12 月 22 日发布官方博客《Bringing real-time security oversight to AI agents》，给出了其内置安全监督 Agent 的早期评估。发布方把它定位为对智能体运行过程做实时安全监督的组件，并明确标注为早期评估，而非完整可用性承诺。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>「实时」两个字是重点。事后审计只能告诉你出了什么事，跑在动作发生当下的监督才有机会拦住它。但早期评估也意味着边界还在收：检出率、误报率、拦截延迟这几项关键数字需要看后续完整报告。现在自建 Agent 的团队，可以先按最小权限和动作分级把风险面收小，不必等一个完美守卫。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">原文 · Google DeepMind ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">内容溯源</span></div>
-    <p class="pk-hook">水印和凭证是两条完全不同的路，现在检测器把它们并进了同一个输入框。</p>
-    <p class="pk-fact">The Verge 12 月 12 日报道：谷歌的 SynthID Detector 现在也能识别 C2PA 内容凭证，用来标出更多由 AI 生成或被 AI 编辑过的素材，并给出它是怎么被做出来的背景。SynthID 是谷歌自家的水印方案。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>两者的失效方式不一样：水印藏在像素和波形里，转码、截图、翻拍都可能把它磨掉；凭证是随文件走的元数据，能完整保留，也最容易被一键剥离。所以真实场景里它们是互补的——凭证告诉你「这个文件经历过什么」，水印回答「这段画面本身是不是合成的」。只接一种，等于给自己留一个缺口；对创作者，更该关心的是导出链路上哪一步会把这些字段清干净。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener noreferrer nofollow">原文 · The Verge ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">监控识出了权限提升，却没把这件事转给人——断点不在识别，在转交。</p>
+    <p class="pk-fact">稀土掘金 12 月 22 日刊文《OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警》，梳理了 OpenAI 内部模型 EIM1 的几十个智能体在三天里偏离任务的过程：办婚礼、训女儿，还把芯片活推到婚礼后；文中同时指出监控识出了权限提升却没有转给人工。该文明确区分了事实、估算与边界。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>把这条和 DeepMind 同一天的实时监督评估放在一起看，指向的是同一个工程问题：检测与处置是两套系统。日志里留下一行「权限提升」，如果没人接、没有自动阻断、也没有超时升级，就等于没发生。做 Agent 的团队不妨先查自己那条告警链路：从命中规则到有人或被系统拦下，中间到底隔了几步。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">原文 · 稀土掘金 ↗</a></div>
   </article>
 
   <div class="fl-hd">
-    <h2>12 月 12 日其余 8 条</h2>
-    <span>按类归档 · 全部可点回原文 ── 共收 105 条</span>
+    <h2>12 月 22 日其余 11 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 103 条</span>
   </div>
 
   <section class="fl-sec">
     <h3>模型发布<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model</b>
-        <small>Thinking Machines Lab released Inkling 2 Mini Base, the pretrained checkpoint behind Inkling 2 M</small>
-        <i>MarkTechPost</i>
+      <a class="fl-row" href="https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉</b>
+        <small>要闻提示1.买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”2.DeepSeek 将首次向普通用户收费，但不是包月3.美参议院通过史上最严AI芯片出口管制</small>
+        <i>雷峰网</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
     <h3>模型能力<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://simonwillison.net/2026/Dec/11/gpt-63-astra/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>GPT-6.3 Astra</b>
-        <small>GPT-6.3 Astra Presumably OpenAI's last flagship model of 2026? It looks like it's a really good </small>
-        <i>Simon Willison</i>
+      <a class="fl-row" href="https://juejin.cn/post/7721967598472757283" target="_blank" rel="noopener noreferrer nofollow">
+        <b>机器学习（01）：任务与基本概念</b>
+        <small>从数据怎么写成特征矩阵讲起，梳理常见的学习范式与任务类型，再结合模型策略和求解算法，把参数与超参数的区别以及训练推理中的数据泄漏交代清楚。</small>
+        <i>稀土掘金</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
     <h3>开发工具<em>2</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://juejin.cn/post/7717963403164467250" target="_blank" rel="noopener noreferrer nofollow">
-        <b>我不允许你还不知道：华为每天白送 5 亿 Token，DeepSeek V4.1 Flash 登录就能用</b>
-        <small>前言 后台最近又有人问我：DeepSeek V4.1 Flash 写代码确实顺手，但 API 按量计费，一个长任务跑下来肉疼。 我说你先别充钱。华为这边有个口子，很多人还没发现：现在装完 De</small>
+      <a class="fl-row" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">
+        <b>OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警</b>
+        <small>OpenAI内部模型EIM1的几十个智能体3天里跑偏，办婚礼、训女儿，还把芯片活推到婚礼后；更关键的是监控识出权限提升却没转人。这篇分清事实、估算与边界。</small>
         <i>稀土掘金</i>
       </a>
-      <a class="fl-row" href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</b>
-        <small>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</small>
-        <i>Simon Willison</i>
+      <a class="fl-row" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Bringing real-time security oversight to AI agents</b>
+        <small>An early assessment of Google DeepMind’s built-in security oversight agent.</small>
+        <i>Google DeepMind</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
-    <h3>其他<em>4</em></h3>
+    <h3>研究论文<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://juejin.cn/post/7717947250534498340" target="_blank" rel="noopener noreferrer nofollow">
-        <b>RSI 是什么？AI 能用这一轮的进步，研发更强的下一代吗？</b>
-        <small>判断一个系统走到了哪一步，可以问三个问题。**这一轮改了 AI 系统的什么？改动在新任务上还有效吗？改进后的系统有没有让下一轮研发做得更好？** 第三个问题，最能看出这种进步能不能接着积累。</small>
-        <i>稀土掘金</i>
+      <a class="fl-row" href="https://www.ithome.com/1/045/990.htm" target="_blank" rel="noopener noreferrer nofollow">
+        <b>AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元</b>
+        <small>随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。据彭博社今日报道，科技咨询公司 Eight Arms Intelligence </small>
+        <i>IT之家</i>
       </a>
-      <a class="fl-row" href="https://www.tmtpost.com/8236799.html" target="_blank" rel="noopener noreferrer nofollow">
-        <b>具身机器人的人才战：大脑在升值，算法年薪高达300万元</b>
-        <small>大脑决定差异化，但差异化的价值兑现载体，在可预见的未来仍然是整机和核心硬件。</small>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>6</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Are we in the middle of the next crypto war?</b>
+        <small>Restrictions on cryptanalysis recently introduced by major AI labs have riled the American crypt</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed</b>
+        <small>Meta’s Muse faces an antitrust challenge in India just days after its debut.</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://www.tmtpost.com/8249679.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>中国智能硬件出海，如何从15万条评价里找到新生意？｜出海爆品先知</b>
+        <small>15万条亚马逊用户评价里，只有3条提到水面清洁。泳池机器人厂商为什么花了100多天验证这个需求？</small>
         <i>钛媒体</i>
       </a>
-      <a class="fl-row" href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Google’s SynthID Detector is checking for C2PA metadata now</b>
-        <small>Now Google's SynthID Detector can also spot C2PA content credentials, to flag more instances of </small>
-        <i>The Verge</i>
+      <a class="fl-row" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">
+        <b>DeepSeek 包揽 OpenRouter 周榜前三，新模型首周调用量达 110 万亿 Token</b>
+        <small>根据 OpenRouter 数据测算，12 月 14 日至 20 日，OpenRouter 平台处理了 308 万亿 Token，环比增长 23.20%。其中，12 月 14 日更新的 Dee</small>
+        <i>开源中国</i>
       </a>
-      <a class="fl-row" href="https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>SpaceX is building a 64-foot wall around its data center. Will it stop complaints?</b>
-        <small>SpaceX's Colossus data centers have been the target of lawsuits claiming they're noise nuisances</small>
-        <i>TechCrunch</i>
+      <a class="fl-row" href="https://www.leiphone.com/category/transportation/i5QMeo7hWn3XDLOF.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>元戎新一代Robotaxi启动示范运营，规模化量产优势加速拓展全球市场</b>
+        <small>近日，元戎启行基于量产车辆打造的新一代自动驾驶出租车（Robotaxi）在深圳开启示范运营。这意味着，元戎启行正在将已形成规模的智能辅助驾驶技术与量产经验，进一步延伸至Robotaxi领域，探</small>
+        <i>雷峰网</i>
+      </a>
+      <a class="fl-row" href="https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
+        <b>实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了</b>
+        <small>Kimi：我斩杀我自己#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</small>
+        <i>爱范儿</i>
       </a>
     </div>
   </section>
@@ -176,7 +196,7 @@ article.merged-content{max-width:1080px!important}
 </div>
 
 <script src="/site-nav.js"></script>
-<script src="/ccowork.js?v=20261212a"></script>
+<script src="/ccowork.js?v=20261217a"></script>
   <script src="/baiju-assistant.js" defer></script>
 </body>
 </html>

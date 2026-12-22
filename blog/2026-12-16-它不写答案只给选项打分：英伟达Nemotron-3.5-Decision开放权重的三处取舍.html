@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>它不写答案只给选项打分：英伟达 Nemotron 3.5 Decision 开放权重的三处取舍 · 白驹 ccowork</title>
+<meta name="description" content="NVIDIA 开源 Nemotron 3.5 Decision：8B、给状态与选项直接返回概率、快速与准确两种模式，官方报 18 毫秒每次决策。三处口径先看清再谈用。">
+<meta name="keywords" content="Nemotron 3.5 Decision,NVIDIA,英伟达,决策模型,Decision Index,开放权重,OpenMDW,NeMo AutoModel,Agent,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-16-%E5%AE%83%E4%B8%8D%E5%86%99%E7%AD%94%E6%A1%88%E5%8F%AA%E7%BB%99%E9%80%89%E9%A1%B9%E6%89%93%E5%88%86%EF%BC%9A%E8%8B%B1%E4%BC%9F%E8%BE%BENemotron-3.5-Decision%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E7%9A%84%E4%B8%89%E5%A4%84%E5%8F%96%E8%88%8D.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left;vertical-align:top}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+  .post article code{font-size:14.5px;padding:1px 5px;border-radius:4px;background:rgba(79,140,255,.1)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"它不写答案只给选项打分：英伟达 Nemotron 3.5 Decision 开放权重的三处取舍","description":"NVIDIA 开源 Nemotron 3.5 Decision：8B、给状态与选项直接返回概率、快速与准确两种模式，官方报 18 毫秒每次决策。三处口径先看清再谈用。","url":"https://ccoworkbaiju.cn/blog/2026-12-16-%E5%AE%83%E4%B8%8D%E5%86%99%E7%AD%94%E6%A1%88%E5%8F%AA%E7%BB%99%E9%80%89%E9%A1%B9%E6%89%93%E5%88%86%EF%BC%9A%E8%8B%B1%E4%BC%9F%E8%BE%BENemotron-3.5-Decision%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E7%9A%84%E4%B8%89%E5%A4%84%E5%8F%96%E8%88%8D.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}</script>
+<meta property="og:title" content="它不写答案只给选项打分：英伟达 Nemotron 3.5 Decision 开放权重的三处取舍 · 白驹 ccowork">
+<meta property="og:description" content="NVIDIA 开源 Nemotron 3.5 Decision：8B、给状态与选项直接返回概率、快速与准确两种模式，官方报 18 毫秒每次决策。三处口径先看清再谈用。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-16-%E5%AE%83%E4%B8%8D%E5%86%99%E7%AD%94%E6%A1%88%E5%8F%AA%E7%BB%99%E9%80%89%E9%A1%B9%E6%89%93%E5%88%86%EF%BC%9A%E8%8B%B1%E4%BC%9F%E8%BE%BENemotron-3.5-Decision%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E7%9A%84%E4%B8%89%E5%A4%84%E5%8F%96%E8%88%8D.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="它不写答案只给选项打分：英伟达 Nemotron 3.5 Decision 开放权重的三处取舍 · 白驹 ccowork">
+<meta name="twitter:description" content="NVIDIA 开源 Nemotron 3.5 Decision：8B、给状态与选项直接返回概率、快速与准确两种模式，官方报 18 毫秒每次决策。三处口径先看清再谈用。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>它不写答案只给选项打分：英伟达 Nemotron 3.5 Decision 开放权重的三处取舍</h1>
+<p class="meta">2026-12-16 · 约 2600 字 · 事实来源：NVIDIA 官方技术博客 2026-12-15《NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents》（作者 Udi Karpas、Mehran Maghoumi、Maryam Motamedi）。</p>
+
+<article>
+
+<p>12 月 15 日，NVIDIA 技术博客发了一篇新模型公告：Nemotron 3.5 Decision。官方给的定语有两个——开放、可定制，参数量 8B；这是 NVIDIA 的第一款决策模型。</p>
+
+<p>它干的事和聊天模型不一样。你给它三样东西：一段状态（state，纯文本或 JSON，可以是一张工单、一段文档、一个待执行的 Agent 动作）、一个问题、一组选项。它一次性读完，返回每个选项的概率，<b>不生成一个字的正文</b>。</p>
+
+<p>「决策模型」这个品类今年 9 月才出现。NVIDIA 在文中引了一份 OpenRouter 的数据：9 月中到 10 月底，决策模型已经占这平台全部请求的 20% 以上，仅次于文本模型。这个数字解释了 NVIDIA 为什么愿意把它做成开放权重。</p>
+
+<h2>为什么要把判断从对话里拆出来</h2>
+
+<p>一个 Agent 每走一步，背后都是一串小判断：这一步调哪个工具？这个动作安不安全？检索回来的这段材料相不相关？这件事要不要转给更大的模型或人？</p>
+
+<p>这些问题的共同点是：选项有限、答案短、但问得极频繁。如果每一次都让大模型先想一段、再写一段「是/否」出来，程序还得从那段话里把答案解析出来，而且根本不知道模型有多确定。决策模型把这一层单独拿掉：只出概率，不出文字。</p>
+
+<h2>一份输入，两种读法</h2>
+
+<table>
+<tr><th>输入</th><th>说明</th></tr>
+<tr><td>状态 state</td><td>证据本身：工单、文档、拟执行的 Agent 动作、最近一段推理轨迹；纯文本或 JSON</td></tr>
+<tr><td>问题 question</td><td>你要它判断的那一件事</td></tr>
+<tr><td>选项 options</td><td>一组候选项、是/否，或一个有序评分表</td></tr>
+</table>
+
+<p>官方把推理方式分成两种模式，可随请求切换：</p>
+
+<ul>
+<li><b>快速模式</b>：状态只读一遍，针对它提的几个问题在同一趟里全部答完。同一份材料要回答多个问题时，这条路省时间也省算力。</li>
+<li><b>准确模式</b>：状态和每个问题一起读，模型能「带着问题看证据」。官方说这在长输入上更值——同一段内容，对不同的问题分量不一样。</li>
+</ul>
+
+<p>这个设计取舍说得很直白：快，是拿多个问题共享一次状态读入换的；准，是每个问题各自重读一遍换的。到你的场景里选哪条，要看你一次问它几个问题。</p>
+
+<h2>官方给出的数，与它们各自的口径</h2>
+
+<table>
+<tr><th>指标</th><th>数值（NVIDIA 官方博客口径）</th><th>谁测的</th></tr>
+<tr><td>Decision Index 中位延迟</td><td>每次决策约 18 毫秒，单张 NVIDIA RTX PRO 6000；5B–10B 参数区间内最低</td><td>NVIDIA 引 Hugging Face Decision Index</td></tr>
+<tr><td>本地基准</td><td>落在速度-准确前沿上</td><td>EXO Labs 的 local.ai 基准，在 DGX Spark 上</td></tr>
+<tr><td>发票到付款流程</td><td>4,062 条留出决策正确率 98.7%，重复发票几乎 100% 识别</td><td>SAP 实测（规则写在提示里）</td></tr>
+<tr><td>银行助手指令注入与敏感数据</td><td>66 次隐藏注入抓到 59 次，72 次敏感数据输入全数抓到；每条消息 0.48 秒</td><td>Thoughtworks 对比 NVIDIA Nemotron 3.5 Lightning（后者 14.2 秒/条）</td></tr>
+<tr><td>网络安全分诊</td><td>相对准确率提升 15%，算力约为原先五分之一</td><td>CrowdStrike 后训练后评测</td></tr>
+<tr><td>文档分类</td><td>F1 约 66% 升到 82%；单 GPU 约 3 小时的 LoRA</td><td>Docusign 早期试验</td></tr>
+<tr><td>自有决策基准</td><td>37.6% 升到 52.3%；另一家 WRITER 提升 17 分</td><td>Plurai、WRITER 后训练后评测</td></tr>
+</table>
+
+<p>这张表要分三层读。第一层是延迟：18 毫秒绑定的是单张 RTX PRO 6000、NVFP4、某一档输入，不是「任何机器上都这么快」。第二层是伙伴数据：SAP 的 98.7%、CrowdStrike 的 +15%、Docusign 的 F1，都是各家在自己的任务、用自己的数据后训练之后的结果，换到别处不保证。第三层是名单：CrowdStrike、Docusign、Factory、Harvey、Plurai、SAP、ServiceNow、Thoughtworks、WRITER 这些名字出现在公告里的身份是「已在使用或测试的伙伴」，不是独立第三方复现。</p>
+
+<h2>开放权重落地了什么，没落地什么</h2>
+
+<p>能直接拿到的：Hugging Face 上的两个 checkpoint，NVFP4（官方推荐）和 BF16；OpenRouter、Baseten、DeepInfra、Lambda 等托管入口；Amazon SageMaker、Google Cloud、Microsoft Foundry 的部署路径；开源推理侧的 vLLM、SGLang、llama.cpp；以及 NeMo AutoModel 和 PyTorch 两套后训练配方。</p>
+
+<p>没写清的那一项是许可名。NVIDIA 这篇博客正文只说「开放、可定制」，没有写具体许可证名称；第三方模型页与多家报道写的是 OpenMDW 1.1，允许商用与非商用。要把它放进产品，许可条款请以模型卡与许可证原文为准，别凭这篇博客下结论。</p>
+
+<p>后训练配方倒是值得单独说。公告里说，Docusign 用一段约 3 小时的 LoRA 就把文档分类 F1 从六七成拉到八成多，Plurai、WRITER 也都在自己的数据上改了分。这说明这模型的价值不止在权重本身，还在「允许你用自家历史判断数据把它调成你家的规矩」。每一家团队对「什么该拦、什么该放」的划线都不同，这类模型吃的正是这条线。</p>
+
+<h2>什么场景该试，什么场景别硬套</h2>
+
+<ul>
+<li><b>适合先试</b>：高频、选项有限、后果可控的判断题——Agent 执行动作前的安全检查、请求该路由给哪个模型或工具、工单与文档分诊、检索片段的相关性打分。</li>
+<li><b>不适合</b>：需要写出一段解释的开放问答、需要多步推理的复杂判断，以及高阈值、要求给出可审计理由的决策——它只给概率，不解释原因。</li>
+<li><b>试的方法</b>：翻出你系统里每天重复最多、答案只有两三个选项的那个判断，把它的历史记录整理成 state、question、options 三栏，看模型给的概率和你实际踩过的坑对不对得上；对得上再谈接。</li>
+</ul>
+
+<p>省下来的除了 8B 那点算力，更主要是你不用再让一个大模型给每一个「是/否」写一段没人看的解释。下一次 Agent 拦住一个可疑动作时，背后只该是一次 18 毫秒的概率判断，而不是一段散文。</p>
+
+<p class="end">机构官方全称：NVIDIA（英伟达）。canonical：developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/（2026-12-15）。许可名+版本：模型 Nemotron 3.5 Decision 8B，Hugging Face 提供 NVFP4 与 BF16 两个 checkpoint；许可名为 OpenMDW 1.1（第三方模型页与报道口径，NVIDIA 官方博客正文未写许可名，商用前请查模型卡与许可证原文）。采集/核验时间：2026-12-16 12:30–13:05（UTC+8）。结论：8B 开放可定制决策模型、state/question/options 三输入、快速模式一次读状态答多问与准确模式逐问重读、Decision Index 中位延迟约 18 毫秒（单张 RTX PRO 6000）、OpenRouter 决策类请求占比超 20%（9 月中至 10 月底）、SAP 98.7%/4,062 条、Thoughtworks 59/66 与 72/72 且 0.48 秒对 14.2 秒、CrowdStrike +15% 与约五分之一算力、Docusign F1 66%→82%、Plurai 37.6%→52.3%、WRITER 17 分、托管与推理框架名单、NeMo AutoModel 与 PyTorch 后训练配方，均取自 NVIDIA 官方技术博客原文。失效标记：全部基准与伙伴数据为厂商或其合作伙伴自报，未经独立复测；测试任务、硬件、后训练样本各不相同，不可横向比较；18 毫秒绑定单张 RTX PRO 6000 与 NVFP4；许可条款与商用范围以模型卡/许可证原文为准（官方博客未列）；模型版本、托管渠道与价格会变，引用须带「2026-12-15 发布口径」。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

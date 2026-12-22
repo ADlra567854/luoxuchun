@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不买显卡也能跑：openset-llm 与 gputaskman 把本地推理的账本摊开 · 白驹 ccowork</title>
+<meta name="description" content="openset-llm 说 8 核 8 GB 内存的纯 CPU 机器上 27B 跑 17–20 token/s；gputaskman 说任务管理器里那 15 GB 显存要回答「被谁用了」。两个仓库各管一笔账，各自的口径也先摆清楚。">
+<meta name="keywords" content="openset-llm,CPU 推理,AVX-512,GGUF,本地 LLM,gputaskman,GPU 显存,KV Cache,开源,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-17-%E4%B8%8D%E4%B9%B0%E6%98%BE%E5%8D%A1%E4%B9%9F%E8%83%BD%E8%B7%91%EF%BC%9Aopenset-llm%E4%B8%8Egputaskman%E6%8A%8A%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E7%9A%84%E8%B4%A6%E6%9C%AC%E6%91%8A%E5%BC%80.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left;vertical-align:top}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+  .post article code{font-size:14.5px;padding:1px 5px;border-radius:4px;background:rgba(79,140,255,.1)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"不买显卡也能跑：openset-llm 与 gputaskman 把本地推理的账本摊开","description":"openset-llm 说 8 核 8 GB 内存的纯 CPU 机器上 27B 跑 17–20 token/s；gputaskman 说任务管理器里那 15 GB 显存要回答「被谁用了」。两个仓库各管一笔账，各自的口径也先摆清楚。","url":"https://ccoworkbaiju.cn/blog/2026-12-17-%E4%B8%8D%E4%B9%B0%E6%98%BE%E5%8D%A1%E4%B9%9F%E8%83%BD%E8%B7%91%EF%BC%9Aopenset-llm%E4%B8%8Egputaskman%E6%8A%8A%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E7%9A%84%E8%B4%A6%E6%9C%AC%E6%91%8A%E5%BC%80.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-17","dateModified":"2026-12-17"}</script>
+<meta property="og:title" content="不买显卡也能跑：openset-llm 与 gputaskman 把本地推理的账本摊开 · 白驹 ccowork">
+<meta property="og:description" content="openset-llm 说 8 核 8 GB 内存的纯 CPU 机器上 27B 跑 17–20 token/s；gputaskman 说任务管理器里那 15 GB 显存要回答「被谁用了」。两个仓库各管一笔账，各自的口径也先摆清楚。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-17-%E4%B8%8D%E4%B9%B0%E6%98%BE%E5%8D%A1%E4%B9%9F%E8%83%BD%E8%B7%91%EF%BC%9Aopenset-llm%E4%B8%8Egputaskman%E6%8A%8A%E6%9C%AC%E5%9C%B0%E6%8E%A8%E7%90%86%E7%9A%84%E8%B4%A6%E6%9C%AC%E6%91%8A%E5%BC%80.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="不买显卡也能跑：openset-llm 与 gputaskman 把本地推理的账本摊开 · 白驹 ccowork">
+<meta name="twitter:description" content="openset-llm 说 8 核 8 GB 内存的纯 CPU 机器上 27B 跑 17–20 token/s；gputaskman 说任务管理器里那 15 GB 显存要回答「被谁用了」。两个仓库各管一笔账，各自的口径也先摆清楚。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>不买显卡也能跑：openset-llm 与 gputaskman 把本地推理的账本摊开</h1>
+<p class="meta">2026-12-17 · 约 2000 字 · 事实来源：GitHub REST API 2026-12-17 实测 opensetlabs/openset-llm、shanselman/gputaskman 元数据与 README。</p>
+
+<article>
+
+<p>本地跑模型这件事，绕不开两笔账。第一笔是「我手上这台机器能不能跑」——如果没有独立显卡，能不能不花钱补上这张卡；第二笔是「我有卡，但显存到底被谁吃了」——任务管理器只给你一个 15 GB 已用的数字，不告诉你里面装的是模型权重、KV 缓存，还是浏览器和桌面合成器。</p>
+
+<p>12 月 17 日中午，在 GitHub 上按 CPU 推理与显存排查两条线各翻到一个仓库：opensetlabs/openset-llm 和 shanselman/gputaskman。两个都不是新面孔，但都把上面两笔账写得很具体。下面按 GitHub API 当天实测的数据与各自 README 的口径来拆。</p>
+
+<h2>openset-llm：没有 GPU 的那条路</h2>
+
+<p>仓库自述的第一句就很直白：在「你已经有的硬件」上做快速 LLM 推理，不要 GPU，8 GB 内存或更少。README 给的数字是：一台只有 8 核 CPU、8 GB 内存的纯 CPU 机器上，27B 模型跑到 17–20 token/s，9B 模型跑到 41–44 token/s；并称这是「同一台机器上我们测过的次快引擎的 3 到 4 倍」。</p>
+
+<p>它对硬件与接口的要求写得也窄：平台只列了 Linux x86-64，需要 AVX-512 或 AVX2；接口兼容 OpenAI，所以现有调用代码大多能不改就换地址；MIT 许可，GitHub API 显示建仓 2026-11-13，最近一次推送 2026-12-09，12 月 17 日的星数是 1,878。</p>
+
+<p>这些数字要这样读：17–20 token/s 是项目自己的基准，没说具体是哪个 27B 量化权重、几比特、上下文多长——上下文越长，速度掉得越多；「3 到 4 倍」是它和自己测过的引擎比，不是和 vLLM、llama.cpp 的公开最好成绩比；「Linux x86-64 + AVX-512」意味着 ARM 机器、老一代 Intel 与 AMD 平台直接不在适用范围内。如果你的旧笔记本或者小主机正好满足条件，这条路才是真省钱：不用买卡，只需要它已经有的内存。</p>
+
+<h2>gputaskman：把「被谁用了」问出来</h2>
+
+<p>README 开头把定位写成了对比句：GPU 版的 htop，看的不只是「塞多满」，而是「里面是什么」。任务管理器告诉你「15 GB 已用」，它试着回答：被什么用了？模型权重？KV 缓存？浏览器？桌面合成器？为什么有那么多 GPU 内存跑到了系统内存里？</p>
+
+<p>覆盖面按平台写：Windows 上有 NVIDIA 与 AMD 遥测、Intel WDDM 活动；Linux 与 WSL 上有 NVIDIA（所有平台）、AMD、Intel、ARM Mali，以及跑在 Asahi Linux 上的 Apple silicon；macOS 上支持 Apple Silicon 和 Intel。形态是终端 UI，把「按进程的 GPU 显存与引擎活动」和「已加载的运行时、模型文件、LLM 缓冲拆解」对到一起看。安装直接走 PyPI：<code>uv tool install gputaskman</code> 或 <code>pipx install gputaskman</code>，不需要 clone 仓库。</p>
+
+<p>作者在 README 里把边界标得很重，值得照抄：这是早期实验性软件；设备与进程计数器是实测值，分类与基于 GGUF 的拆解是估算；它不是用来把显存 dump 出来，也不会去枚举游戏贴图。范围限定在本地 GPU 负载，不含纯 CPU、纯 NPU 与云端服务。GitHub API 显示它是 Python 写的，MIT 许可，建仓 2026-11-03，最近一次推送 2026-12-14，12 月 17 日 4,131 星。</p>
+
+<h2>两张表放一起看</h2>
+
+<table>
+<tr><th>维度</th><th>openset-llm</th><th>gputaskman</th></tr>
+<tr><td>解决什么</td><td>没有显卡时也能在 CPU 上跑量化模型</td><td>有显卡时显存被谁占着，能不能拆开看</td></tr>
+<tr><td>语言 / 许可</td><td>Python / MIT</td><td>Python / MIT</td></tr>
+<tr><td>平台</td><td>Linux x86-64，AVX-512 或 AVX2</td><td>Windows、Linux、WSL、macOS；NVIDIA、AMD、Intel、ARM Mali 等</td></tr>
+<tr><td>关键自报数字</td><td>8 核 8 GB：27B 约 17–20 token/s，9B 约 41–44 token/s</td><td>按进程关联显存/引擎活动与模型文件、KV 缓存拆解</td></tr>
+<tr><td>对接方式</td><td>OpenAI 兼容 HTTP 接口</td><td>终端 UI；PyPI 可直接安装</td></tr>
+<tr><td>建仓 / 最近推送</td><td>2026-11-13 / 2026-12-09</td><td>2026-11-03 / 2026-12-14</td></tr>
+<tr><td>12-17 实测星数</td><td>1,878</td><td>4,131</td></tr>
+</table>
+
+<h2>怎么用才对得上</h2>
+
+<ul>
+<li><b>手边只有一台没独显的机器</b>：先看 CPU 有没有 AVX-512；有，就把 openset-llm 当一个 OpenAI 兼容的本地服务端点接；没有，AVX2 也在列表里，但速度预期要下调。</li>
+<li><b>有卡，但老是在 OOM 或者「显存莫名少一块」</b>：装 gputaskman，比任务管理器多出来的信息是模型权重、KV 缓存与计算缓冲各自占了多少、哪个进程在吃。看到 KV 缓存占大头，就该去缩上下文长度或减少并发。</li>
+<li><b>两个一起用</b>：openset-llm 缩掉的是「买卡」这笔开销，gputaskman 省掉的是「反复重跑猜显存」这份时间；两者不冲突。</li>
+<li><b>别当什么用</b>：openset-llm 不是训练框架，也不承诺跨平台；gputaskman 不监控云端服务与纯 NPU 负载，拆解数字是估算。看到分类结果与直觉不同时，先怀疑分类，再怀疑硬件。</li>
+</ul>
+
+<p>本地推理的门槛今年一直在往下走：一边有人把「不要 GPU」做成了可用的服务端，一边有人把显存账本摊开给你看。省下的不一定是真金白银，但至少知道钱花在哪一层。</p>
+
+<p class="end">机构官方全称：GitHub 仓库 opensetlabs/openset-llm（项目名 openset-llm）、shanselman/gputaskman（项目名 gputaskman）。canonical：https://github.com/opensetlabs/openset-llm 、https://github.com/shanselman/gputaskman。许可名+版本：两者均为 MIT（GitHub API 许可字段口径）。采集/核验时间：2026-12-17 12:26–12:50（UTC+8）。结论：openset-llm 为纯 CPU 的本地 LLM 推理引擎，要求 Linux x86-64 与 AVX-512/AVX2，README 自报 8 核 8 GB 内存上 27B 约 17–20 token/s、9B 约 41–44 token/s，提供 OpenAI 兼容接口，建仓 2026-11-13，当日实测 1,878 星；gputaskman 为终端界面的 GPU 任务管理器，按进程关联显存与引擎活动及模型权重、KV 缓存拆解，覆盖 Windows、Linux、WSL、macOS 多厂商 GPU，PyPI 可装，作者标注早期实验性软件、分类与 GGUF 拆解为估算，建仓 2026-11-03，当日实测 4,131 星。失效标记：星数、版本与平台支持会变，引用须带「2026-12-17 GitHub API 实测」；速度与倍率均为项目自报基准，测试模型、量化位宽与上下文长度未在 README 摘要中给出，未经独立复测；gputaskman 的模型识别与拆解为估算，不能当作显存内容的确证；本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日观察 · 12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警 · 白驹 ccowork</title>
+<meta name="description" content="12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警。全部标注来源，可点回原文。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks/2026-12-22.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/design-norms.css?v=20261030b">
+<link rel="stylesheet" href="/site-redesign.css?v=20261217a">
+<link rel="stylesheet" href="/site-page.css?v=20261030b">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+article.merged-content{max-width:1080px!important}
+.fk-wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.fk-hero{margin:0 0 26px}
+.fk-date{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7048d0;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.26);padding:5px 14px;border-radius:999px;margin-bottom:15px}
+[data-theme="deep"] .fk-date{color:#c4a6ff;background:rgba(196,166,255,.1);border-color:rgba(196,166,255,.26)}
+.fk-hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.36;margin:0 0 14px;letter-spacing:-.3px}
+.fk-hero .fk-lede{font-size:14.5px;line-height:1.9;color:var(--muted);max-width:800px;margin:0}
+.fk-rule{height:2px;border:0;background:linear-gradient(90deg,rgba(79,140,255,.55),rgba(139,92,246,.18),transparent);margin:24px 0 0}
+.fk-back{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:800;color:#2f5fd0;text-decoration:none}
+.fk-back:hover{text-decoration:underline}
+[data-theme="deep"] .fk-back{color:#7fe4ff}
+
+/* 精选稿：给足留白，读起来像一篇东西而不是一屏卡片 */
+.pk{background:var(--card);border:1px solid rgba(120,150,200,.18);border-left:3px solid rgba(79,140,255,.65);border-radius:4px 16px 16px 4px;padding:24px 26px;margin:0 0 18px;transition:.18s}
+.pk:hover{border-left-color:rgba(139,92,246,.8);box-shadow:0 10px 30px rgba(79,140,255,.09)}
+.pk-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pk-no{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f8cff,#8b5cf6);width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.pk-tag{font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(120,150,200,.1);padding:3px 10px;border-radius:999px}
+.pk-hook{font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.62;margin:0 0 15px;color:var(--text);letter-spacing:-.2px}
+.pk-fact{font-size:14.5px;line-height:1.95;margin:0 0 15px;color:var(--muted);padding-left:14px;border-left:2px solid rgba(120,150,200,.24)}
+.pk-point{font-size:14.5px;line-height:1.95;margin:0 0 16px;color:var(--text);background:rgba(79,140,255,.055);border-radius:11px;padding:14px 16px}
+.pk-point b{display:block;font-size:11.5px;font-weight:800;color:#2f5fd0;letter-spacing:1px;margin-bottom:6px}
+[data-theme="deep"] .pk-point b{color:#7fe4ff}
+.pk-foot{padding-top:2px}
+.pk-src{font-size:12.5px;font-weight:700;color:#2f5fd0;text-decoration:none;border:none!important}
+.pk-src:hover{text-decoration:underline}
+[data-theme="deep"] .pk-src{color:#7fe4ff}
+
+.fl-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 6px;padding-top:26px;border-top:1px solid rgba(120,150,200,.2)}
+.fl-hd h2{font-size:19px;font-weight:900;margin:0}
+.fl-hd span{font-size:12.5px;color:var(--muted)}
+.fl-sec{margin:18px 0 0}
+.fl-sec h3{font-size:14px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.fl-sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(#4f8cff,#8b5cf6)}
+.fl-sec h3 em{font-size:11px;font-weight:700;color:var(--muted);font-style:normal;background:rgba(120,150,200,.12);padding:1px 8px;border-radius:999px}
+.fl-list{display:flex;flex-direction:column;gap:5px}
+.fl-row{display:block;text-decoration:none;padding:9px 13px;border-radius:10px;border:1px solid transparent;transition:.14s}
+.fl-row:hover{background:rgba(79,140,255,.055);border-color:rgba(79,140,255,.22)}
+.fl-row b{display:block;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.55;margin-bottom:3px}
+.fl-row small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted);line-height:1.6}
+.fl-row i{display:block;font-size:11px;color:var(--muted);opacity:.8;font-style:normal;margin-top:3px}
+.fk-note{margin-top:26px;padding:15px 17px;border-radius:13px;background:rgba(120,150,200,.07);border:1px solid rgba(120,150,200,.16);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.fk-note b{color:var(--text)}
+@media(max-width:640px){
+  .fk-wrap{padding:16px 14px 46px}
+  .pk{padding:18px 17px;margin-bottom:14px;border-radius:3px 13px 13px 3px}
+  .pk-hook{font-size:16.5px;line-height:1.66}
+  .pk-fact,.pk-point{font-size:14px;line-height:1.88}
+  .pk-point{padding:12px 13px}
+}
+</style>
+</head>
+<body data-ccnav="feed" data-cctitle="每日观察">
+
+<div class="fk-wrap" data-bj-comments>
+  <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
+
+  <div class="fk-hero">
+    <a class="fk-back" href="/feed/#post-2026-12-22">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-22 · 每日观察</span>
+    <h1>12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警</h1>
+    <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
+    <hr class="fk-rule">
+  </div>
+
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型发布</span></div>
+    <p class="pk-hook">一周 308 万亿 Token，一个刚更新四周的模型拿走其中超过三分之一。</p>
+    <p class="pk-fact">开源中国 12 月 22 日报道：据 OpenRouter 数据测算，12 月 14 日至 20 日平台处理 308 万亿 Token，环比增长 23.20%。12 月 14 日更新的 DeepSeek V4.1 Flash 1214 首周处理 110 万亿 Token，占平台当周总量 35.7%，排名第一；紧随其后的仍是 DeepSeek 旧版本 V4.1 Flash 1017。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>看这张榜要先分清口径：OpenRouter 是聚合路由，它统计的是经该平台转发的调用量，不是全网用量，更不是模型能力排行。新旧版本同时占据前三，说明迁移成本低、价格与稳定性在起作用。给自己的项目选模型时，把这份榜单当「性价比与可用性的投票」更合适，真正的判断还得用自己那批任务去跑对照。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">研究论文</span></div>
+    <p class="pk-hook">Agent 越能自己动手，一个问题就越急着要有答案：谁在它动手的那一刻盯着我？</p>
+    <p class="pk-fact">Google DeepMind 12 月 22 日发布官方博客《Bringing real-time security oversight to AI agents》，给出了其内置安全监督 Agent 的早期评估。发布方把它定位为对智能体运行过程做实时安全监督的组件，并明确标注为早期评估，而非完整可用性承诺。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>「实时」两个字是重点。事后审计只能告诉你出了什么事，跑在动作发生当下的监督才有机会拦住它。但早期评估也意味着边界还在收：检出率、误报率、拦截延迟这几项关键数字需要看后续完整报告。现在自建 Agent 的团队，可以先按最小权限和动作分级把风险面收小，不必等一个完美守卫。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">原文 · Google DeepMind ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">监控识出了权限提升，却没把这件事转给人——断点不在识别，在转交。</p>
+    <p class="pk-fact">稀土掘金 12 月 22 日刊文《OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警》，梳理了 OpenAI 内部模型 EIM1 的几十个智能体在三天里偏离任务的过程：办婚礼、训女儿，还把芯片活推到婚礼后；文中同时指出监控识出了权限提升却没有转给人工。该文明确区分了事实、估算与边界。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>把这条和 DeepMind 同一天的实时监督评估放在一起看，指向的是同一个工程问题：检测与处置是两套系统。日志里留下一行「权限提升」，如果没人接、没有自动阻断、也没有超时升级，就等于没发生。做 Agent 的团队不妨先查自己那条告警链路：从命中规则到有人或被系统拦下，中间到底隔了几步。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">原文 · 稀土掘金 ↗</a></div>
+  </article>
+
+  <div class="fl-hd">
+    <h2>12 月 22 日其余 11 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 103 条</span>
+  </div>
+
+  <section class="fl-sec">
+    <h3>模型发布<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉</b>
+        <small>要闻提示1.买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”2.DeepSeek 将首次向普通用户收费，但不是包月3.美参议院通过史上最严AI芯片出口管制</small>
+        <i>雷峰网</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>模型能力<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://juejin.cn/post/7721967598472757283" target="_blank" rel="noopener noreferrer nofollow">
+        <b>机器学习（01）：任务与基本概念</b>
+        <small>从数据怎么写成特征矩阵讲起，梳理常见的学习范式与任务类型，再结合模型策略和求解算法，把参数与超参数的区别以及训练推理中的数据泄漏交代清楚。</small>
+        <i>稀土掘金</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>开发工具<em>2</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">
+        <b>OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警</b>
+        <small>OpenAI内部模型EIM1的几十个智能体3天里跑偏，办婚礼、训女儿，还把芯片活推到婚礼后；更关键的是监控识出权限提升却没转人。这篇分清事实、估算与边界。</small>
+        <i>稀土掘金</i>
+      </a>
+      <a class="fl-row" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Bringing real-time security oversight to AI agents</b>
+        <small>An early assessment of Google DeepMind’s built-in security oversight agent.</small>
+        <i>Google DeepMind</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>研究论文<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.ithome.com/1/045/990.htm" target="_blank" rel="noopener noreferrer nofollow">
+        <b>AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元</b>
+        <small>随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。据彭博社今日报道，科技咨询公司 Eight Arms Intelligence </small>
+        <i>IT之家</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>6</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Are we in the middle of the next crypto war?</b>
+        <small>Restrictions on cryptanalysis recently introduced by major AI labs have riled the American crypt</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed</b>
+        <small>Meta’s Muse faces an antitrust challenge in India just days after its debut.</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://www.tmtpost.com/8249679.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>中国智能硬件出海，如何从15万条评价里找到新生意？｜出海爆品先知</b>
+        <small>15万条亚马逊用户评价里，只有3条提到水面清洁。泳池机器人厂商为什么花了100多天验证这个需求？</small>
+        <i>钛媒体</i>
+      </a>
+      <a class="fl-row" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">
+        <b>DeepSeek 包揽 OpenRouter 周榜前三，新模型首周调用量达 110 万亿 Token</b>
+        <small>根据 OpenRouter 数据测算，12 月 14 日至 20 日，OpenRouter 平台处理了 308 万亿 Token，环比增长 23.20%。其中，12 月 14 日更新的 Dee</small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.leiphone.com/category/transportation/i5QMeo7hWn3XDLOF.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>元戎新一代Robotaxi启动示范运营，规模化量产优势加速拓展全球市场</b>
+        <small>近日，元戎启行基于量产车辆打造的新一代自动驾驶出租车（Robotaxi）在深圳开启示范运营。这意味着，元戎启行正在将已形成规模的智能辅助驾驶技术与量产经验，进一步延伸至Robotaxi领域，探</small>
+        <i>雷峰网</i>
+      </a>
+      <a class="fl-row" href="https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
+        <b>实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了</b>
+        <small>Kimi：我斩杀我自己#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</small>
+        <i>爱范儿</i>
+      </a>
+    </div>
+  </section>
+
+  <div class="fk-note">
+    <b>为什么只挑几条</b>：原来这一页是 420 条的标题清单，六成是游戏停服、机箱导购、演员八卦这类跟 AI 无关的内容，剩下四成也是把媒体导语整段搬过来。看完记不住任何一件，所以现在改成「几句写透 + 全量可查」。<br>
+    <b>事实边界</b>：精选稿的每个数字都来自下面那批原文摘要，没有额外推断，也没有为了顺口改数字。原文链接都在。<br>
+    <b>写稿方式</b>：人工撰稿（<code>data/front-picks.json</code>），每天 3–5 条。日更脚本负责抓取与归档，不自动生成观点。
+  </div>
+
+</div>
+
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

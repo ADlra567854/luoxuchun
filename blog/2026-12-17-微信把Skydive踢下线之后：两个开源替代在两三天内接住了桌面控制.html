@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>微信把 Skydive 踢下线之后：两个开源替代在两三天内接住了桌面控制 · 白驹 ccowork</title>
+<meta name="description" content="OpenAI 12 月 14 日发布 Skydive，两天后有用户反馈让 Skydive 操作电脑时微信被强制退出登录。opensky 与 DeskDive 两个开源替代分别在 12 月 14 日、15 日建仓，先把参数与口径摆清楚。">
+<meta name="keywords" content="Skydive,OpenAI,微信,opensky,DeskDive,桌面 Agent,computer use,MCP,Rust,Ollama,Whisper,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-17-%E5%BE%AE%E4%BF%A1%E6%8A%8ASkydive%E8%B8%A2%E4%B8%8B%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%BC%80%E6%BA%90%E6%9B%BF%E4%BB%A3%E5%9C%A8%E4%B8%A4%E4%B8%89%E5%A4%A9%E5%86%85%E6%8E%A5%E4%BD%8F%E4%BA%86%E6%A1%8C%E9%9D%A2%E6%8E%A7%E5%88%B6.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left;vertical-align:top}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+  .post article code{font-size:14.5px;padding:1px 5px;border-radius:4px;background:rgba(79,140,255,.1)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"微信把 Skydive 踢下线之后：两个开源替代在两三天内接住了桌面控制","description":"OpenAI 12 月 14 日发布 Skydive，两天后有用户反馈让 Skydive 操作电脑时微信被强制退出登录。opensky 与 DeskDive 两个开源替代分别在 12 月 14 日、15 日建仓，先把参数与口径摆清楚。","url":"https://ccoworkbaiju.cn/blog/2026-12-17-%E5%BE%AE%E4%BF%A1%E6%8A%8ASkydive%E8%B8%A2%E4%B8%8B%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%BC%80%E6%BA%90%E6%9B%BF%E4%BB%A3%E5%9C%A8%E4%B8%A4%E4%B8%89%E5%A4%A9%E5%86%85%E6%8E%A5%E4%BD%8F%E4%BA%86%E6%A1%8C%E9%9D%A2%E6%8E%A7%E5%88%B6.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-17","dateModified":"2026-12-17"}</script>
+<meta property="og:title" content="微信把 Skydive 踢下线之后：两个开源替代在两三天内接住了桌面控制 · 白驹 ccowork">
+<meta property="og:description" content="OpenAI 12 月 14 日发布 Skydive，两天后有用户反馈让 Skydive 操作电脑时微信被强制退出登录。opensky 与 DeskDive 两个开源替代分别在 12 月 14 日、15 日建仓，先把参数与口径摆清楚。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-17-%E5%BE%AE%E4%BF%A1%E6%8A%8ASkydive%E8%B8%A2%E4%B8%8B%E7%BA%BF%E4%B9%8B%E5%90%8E%EF%BC%9A%E4%B8%A4%E4%B8%AA%E5%BC%80%E6%BA%90%E6%9B%BF%E4%BB%A3%E5%9C%A8%E4%B8%A4%E4%B8%89%E5%A4%A9%E5%86%85%E6%8E%A5%E4%BD%8F%E4%BA%86%E6%A1%8C%E9%9D%A2%E6%8E%A7%E5%88%B6.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="微信把 Skydive 踢下线之后：两个开源替代在两三天内接住了桌面控制 · 白驹 ccowork">
+<meta name="twitter:description" content="OpenAI 12 月 14 日发布 Skydive，两天后有用户反馈让 Skydive 操作电脑时微信被强制退出登录。opensky 与 DeskDive 两个开源替代分别在 12 月 14 日、15 日建仓，先把参数与口径摆清楚。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>微信把 Skydive 踢下线之后：两个开源替代在两三天内接住了桌面控制</h1>
+<p class="meta">2026-12-17 · 约 2500 字 · 事实来源：开源中国 2026-12-17 报道《微信拒绝与 OpenAI Skydive 共存，若观测到就强制退出登录》；GitHub REST API 2026-12-17 实测 saadkamal/opensky、lymvista/DeskDive 元数据与 README。</p>
+
+<article>
+
+<p>12 月 14 日，OpenAI 上线了 ChatGPT 的新功能 Skydive。按开源中国 12 月 17 日报道里的描述，它是 Mac 版 ChatGPT 的新交互界面：用语音或文字下指令，让 AI 直接操作电脑桌面，支持点击、打字、跨应用切换，官方称响应速度最高可达旧版的 26 倍。</p>
+
+<p>两天之后，它撞上的不是竞品，是微信。报道说社交平台上陆续有人反馈：让 Skydive 操作电脑的时候，微信会被强制退出登录。文章标题把这件事写成了「微信拒绝与 OpenAI Skydive 共存」。</p>
+
+<p>这条新闻有两层。表层是一个新功能被一个国民级客户端挡在门外；里层是桌面控制这件事的边界——谁在动你的鼠标键盘、你的账号还能不能稳稳挂着。下面只谈能查证的部分，再把同一周冒出来的两个开源替代摊开看。</p>
+
+<h2>冲突是怎么发生的</h2>
+
+<p>先把已知的事实与未证实的部分分开。报道原文给的信息有三条：Skydive 是 12 月 14 日发布的 Mac 版 ChatGPT 新交互界面；它靠语音或文字指令操作桌面，能力包括点击、打字、跨应用切换；官方自报响应速度最高为旧版的 26 倍。至于微信侧，报道写的是用户反馈「让 Skydive 操作电脑时微信被强制退出登录」，标题用「若观测到就强制退出登录」来概括。</p>
+
+<p>机制上并不神秘。桌面 Agent 要替你干活，就得往系统里注入输入事件、读屏幕内容、切换前台窗口——这些动作在客户端看来和一台被远程操控的机器没有区别。微信这类同时承载聊天、支付、登录态的客户端，对异常输入来源与运行环境的风控向来保守；检测到不寻常的操控就切断会话，是最省事的处理。要强调的是：这属于对现象的常理解释，微信官方公告的原文不在这次报道里，具体判定依据也没有公开。</p>
+
+<p>对普通用户，结论很直接：别在挂着微信的同一台机器上让桌面 Agent 满屏跑。真要试，单独开一个系统账户、或者丢进虚拟机，比事后找回登录态省事。</p>
+
+<h2>两三天里长出来的两个开源替代</h2>
+
+<p>同一个周末，GitHub 上出现了两个直接对标 Skydive 的仓库。下面这组数来自 12 月 17 日中午对的 GitHub REST API 实测，不是转载。</p>
+
+<table>
+<tr><th>仓库</th><th>语言</th><th>许可（API 口径）</th><th>建仓日</th><th>星数</th><th>仓库自述的定位</th></tr>
+<tr><td>saadkamal/opensky</td><td>JavaScript</td><td>MIT</td><td>2026-12-14</td><td>3,319</td><td>OpenAI Skydive 的开源替代，三平台桌面 Agent，可离线</td></tr>
+<tr><td>lymvista/DeskDive</td><td>Rust</td><td>Apache-2.0</td><td>2026-12-15</td><td>1,347</td><td>16.3 MB 的 Rust 原生替代，毫秒级本地点击，任意模型</td></tr>
+</table>
+
+<p>opensky 建仓在 Skydive 发布的同一天，README 第一句就是「The best open-source alternative to OpenAI Skydive」。它把自己定位成面向 macOS、Windows、Linux 三平台的免费桌面 Agent：用语音或文字告诉它要做什么，它可以打开应用、指着按钮、点击、滚动、跨窗口打字。模型接法给得比较全——通过 Codex 用 ChatGPT、用 Gemini Live 推流屏幕，或者走 Ollama 加 Whisper 在本机离线跑；README 还写了 74 种语言的界面支持。</p>
+
+<p>DeskDive 晚一天，路线完全相反：用 Rust 写，把自己压成一个 16.3 MB 的原生二进制，README 标题写的是「Millisecond local clicks with any model」，并标注需要 Rust 1.89+。仓库给的发布记录停在 v0.2.0，README 有简体中文版，对外同时提供 stdio MCP 服务，可以被别的 Agent 当工具调用。它的仓库描述里写了一个具体数字：采集延迟低于 6 毫秒，模型侧可接 DeepSeek、Gemini Live、Ollama 或任意模型。</p>
+
+<h2>几个容易被热闹盖住的口径</h2>
+
+<p>第一，星数是事件驱动的，不是质量评分。opensky 建仓三天到 3,319 星，DeskDive 两天 1,347 星，都是「Skydive 被挡」这条新闻带来的流量。翻成常用的话：这类数字只能说明关注度，不说明稳定可用。</p>
+
+<p>第二，「26 倍」「低于 6 毫秒」「毫秒级点击」都是自报数。Skydive 的 26 倍是 OpenAI 对旧版的对比；两个开源项目各自的延迟是作者在自己机器上测的，硬件、屏幕分辨率、是否走网络模型都没统一。你机器上快不快，只能自己跑一遍才知道。</p>
+
+<p>第三，两个许可证不是一回事。GitHub API 给 opensky 标的是 MIT，给 DeskDive 标的是 Apache-2.0，而 DeskDive 的 README 徽章写的是「MIT OR Apache-2.0」双许可——以仓库内 LICENSE 文件原文为准。要放进公司流程，MIT 与 Apache-2.0 都允许商用，但要留意后者带专利与声明条款。</p>
+
+<p>第四，桌面 Agent 的能力等于你账号的全部权限。它能点开你的邮箱、银行页面、聊天窗口，也能替你把附件发出去。开源只是让你能看它怎么做的，不等于它做的每个动作都安全。</p>
+
+<h2>现在要不要装</h2>
+
+<ul>
+<li><b>值得先试</b>：想摸清桌面 Agent 到底是什么手感的人。直接拿 Skydive 的风险在于与现有客户端冲突，开源替代的好处是出事能停、能看代码、能换模型。</li>
+<li><b>先别装</b>：工作主力机、装着微信和网银的机器。如果一定要试，单独的系统账户或一台虚拟机，比任何「只点我让它点的东西」的承诺都可靠。</li>
+<li><b>试的方法</b>：先跑一个只开记事本的场景，看它打开应用、定位按钮、打字的准确率；再换成有登录态的网页，看会不会把你踢出去。两步都过了，再谈给它更敏感的东西。</li>
+</ul>
+
+<p>Skydive 被微信挡在门外这件事，本质上在提醒一件事：桌面控制这一类工具，能力边界不在模型有多聪明，而在你愿意把多少账号交给它。两个开源替代能在两三天内接住这个需求，是好事；但它们接住的只是「能操控桌面」这件事，风险还是得你自己决定放不放。</p>
+
+<p class="end">机构官方全称：OpenAI（ChatGPT 及 Skydive）；GitHub 仓库 saadkamal/opensky、lymvista/DeskDive；报道来源：开源中国（oschina.net）。canonical：https://www.oschina.net/news/504363 、https://github.com/saadkamal/opensky 、https://github.com/lymvista/DeskDive。许可名+版本：opensky 为 MIT；DeskDive 的 GitHub API 标注为 Apache-2.0，README 徽章为 MIT OR Apache-2.0，以仓库 LICENSE 原文为准。采集/核验时间：2026-12-17 12:26–12:50（UTC+8）。结论：Skydive 12 月 14 日发布，为 Mac 版 ChatGPT 新交互界面，官方称响应速度最高达旧版 26 倍；报道称两天后有用户反馈让 Skydive 操作电脑时微信被强制退出登录；开源替代 opensky（2026-12-14 建仓，3,319 星，JavaScript，MIT）与 DeskDive（2026-12-15 建仓，1,347 星，Rust，版本记录 v0.2.0，APACHE-2.0/MIT 双许可口径）均由 GitHub REST API 当日实测。失效标记：星数、版本与描述会变，引用须带「2026-12-17 GitHub API 实测」；延迟与响应倍率均为自报数，未经独立复测；微信侧处理机制无官方公告原文，本文只转述报道与常理推断；第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

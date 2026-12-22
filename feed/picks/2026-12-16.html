@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日观察 · 12 月 16 日三件事：一份拿分数换 token 的模型、一道要证据的闸门、一个关住代码的沙箱 · 白驹 ccowork</title>
+<meta name="description" content="12 月 16 日三件事：一份拿分数换 token 的模型、一道要证据的闸门、一个关住代码的沙箱。全部标注来源，可点回原文。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks/2026-12-16.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/design-norms.css?v=20261030b">
+<link rel="stylesheet" href="/site-redesign.css?v=20261217a">
+<link rel="stylesheet" href="/site-page.css?v=20261030b">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+article.merged-content{max-width:1080px!important}
+.fk-wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.fk-hero{margin:0 0 26px}
+.fk-date{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7048d0;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.26);padding:5px 14px;border-radius:999px;margin-bottom:15px}
+[data-theme="deep"] .fk-date{color:#c4a6ff;background:rgba(196,166,255,.1);border-color:rgba(196,166,255,.26)}
+.fk-hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.36;margin:0 0 14px;letter-spacing:-.3px}
+.fk-hero .fk-lede{font-size:14.5px;line-height:1.9;color:var(--muted);max-width:800px;margin:0}
+.fk-rule{height:2px;border:0;background:linear-gradient(90deg,rgba(79,140,255,.55),rgba(139,92,246,.18),transparent);margin:24px 0 0}
+.fk-back{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:800;color:#2f5fd0;text-decoration:none}
+.fk-back:hover{text-decoration:underline}
+[data-theme="deep"] .fk-back{color:#7fe4ff}
+
+/* 精选稿：给足留白，读起来像一篇东西而不是一屏卡片 */
+.pk{background:var(--card);border:1px solid rgba(120,150,200,.18);border-left:3px solid rgba(79,140,255,.65);border-radius:4px 16px 16px 4px;padding:24px 26px;margin:0 0 18px;transition:.18s}
+.pk:hover{border-left-color:rgba(139,92,246,.8);box-shadow:0 10px 30px rgba(79,140,255,.09)}
+.pk-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pk-no{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f8cff,#8b5cf6);width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.pk-tag{font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(120,150,200,.1);padding:3px 10px;border-radius:999px}
+.pk-hook{font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.62;margin:0 0 15px;color:var(--text);letter-spacing:-.2px}
+.pk-fact{font-size:14.5px;line-height:1.95;margin:0 0 15px;color:var(--muted);padding-left:14px;border-left:2px solid rgba(120,150,200,.24)}
+.pk-point{font-size:14.5px;line-height:1.95;margin:0 0 16px;color:var(--text);background:rgba(79,140,255,.055);border-radius:11px;padding:14px 16px}
+.pk-point b{display:block;font-size:11.5px;font-weight:800;color:#2f5fd0;letter-spacing:1px;margin-bottom:6px}
+[data-theme="deep"] .pk-point b{color:#7fe4ff}
+.pk-foot{padding-top:2px}
+.pk-src{font-size:12.5px;font-weight:700;color:#2f5fd0;text-decoration:none;border:none!important}
+.pk-src:hover{text-decoration:underline}
+[data-theme="deep"] .pk-src{color:#7fe4ff}
+
+.fl-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 6px;padding-top:26px;border-top:1px solid rgba(120,150,200,.2)}
+.fl-hd h2{font-size:19px;font-weight:900;margin:0}
+.fl-hd span{font-size:12.5px;color:var(--muted)}
+.fl-sec{margin:18px 0 0}
+.fl-sec h3{font-size:14px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.fl-sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(#4f8cff,#8b5cf6)}
+.fl-sec h3 em{font-size:11px;font-weight:700;color:var(--muted);font-style:normal;background:rgba(120,150,200,.12);padding:1px 8px;border-radius:999px}
+.fl-list{display:flex;flex-direction:column;gap:5px}
+.fl-row{display:block;text-decoration:none;padding:9px 13px;border-radius:10px;border:1px solid transparent;transition:.14s}
+.fl-row:hover{background:rgba(79,140,255,.055);border-color:rgba(79,140,255,.22)}
+.fl-row b{display:block;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.55;margin-bottom:3px}
+.fl-row small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted);line-height:1.6}
+.fl-row i{display:block;font-size:11px;color:var(--muted);opacity:.8;font-style:normal;margin-top:3px}
+.fk-note{margin-top:26px;padding:15px 17px;border-radius:13px;background:rgba(120,150,200,.07);border:1px solid rgba(120,150,200,.16);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.fk-note b{color:var(--text)}
+@media(max-width:640px){
+  .fk-wrap{padding:16px 14px 46px}
+  .pk{padding:18px 17px;margin-bottom:14px;border-radius:3px 13px 13px 3px}
+  .pk-hook{font-size:16.5px;line-height:1.66}
+  .pk-fact,.pk-point{font-size:14px;line-height:1.88}
+  .pk-point{padding:12px 13px}
+}
+</style>
+</head>
+<body data-ccnav="feed" data-cctitle="每日观察">
+
+<div class="fk-wrap" data-bj-comments>
+  <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
+
+  <div class="fk-hero">
+    <a class="fk-back" href="/feed/#post-2026-12-16">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-16 · 每日观察</span>
+    <h1>12 月 16 日三件事：一份拿分数换 token 的模型、一道要证据的闸门、一个关住代码的沙箱</h1>
+    <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
+    <hr class="fk-rule">
+  </div>
+
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型发布</span></div>
+    <p class="pk-hook">分数只掉 0.5，输出 token 省了 35%。</p>
+    <p class="pk-fact">MarkTechPost 12 月 15 日报道：Base Labs 发布 Nibbling，是对 Thinking Machines 的 Inkling 2 Small 做后训练的版本。在 15 个未见过的基准上，Nibbling 得 44.5，基座为 45.0，输出 token 少 35%；原文给出的 SWE-bench Pro 从 60.1 降到 59.0，但只用 34K token（基座 53K），SWE-Atlas RF 从 50.0 降到 44.6。权重为非商业许可，基座 Inkling 2 Small 仍是 Apache 2.0。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>这是一次把目标明写成效率的发布：拿半分换三成输出。要自部署的人先看清两条边界——权重非商业、能力有升有降；把它当「同分更省」的通用替换，会踩在 SWE-Atlas RF 那 5.4 分的回落上。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/15/base-labs-nibbling-inkling-2-small-post-trained-model/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">Agent 要删文件之前，先过一道要证据的闸门。</p>
+    <p class="pk-fact">MarkTechPost 12 月 15 日报道：阿里开源 OpenGuardrail（Apache-2.0），一个自托管服务，把 Agent 提交的证据转成 ALLOW 或 DENY 决定，用在执行工具删文件、改数据库或继续生产发布之前。每个 Spec 含 1 到 20 项检查；只有 PASS 映射为 ALLOW，BLOCKED 与 UNKNOWN 都映射为 DENY，决定绑定到具体参数、冻结策略与过期时间。当前版本 v0.1.0-alpha.1，属开发预览；未匹配的工具默认放行，服务也不验证证据本身是否为真。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>它拦动作不拦文本，这一点比它开没开源更关键。默认放行和不验证据真伪是两处要自己补的洞：拿它当门禁，先把未匹配项改成拒绝，再把「谁给证据、证据从哪来」定清楚，否则它只是把风险换了个地方记账。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/15/alibaba-openguardrail-ai-agent-guardrails/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">给 Agent 一段能随便跑代码、跑坏了也不心疼的地方。</p>
+    <p class="pk-fact">Simon Willison 12 月 15 日写道，Fly.io 当天发布 Sprites 2.0，是他今年 1 月写过的 Sprites 沙箱产品的升级版。他演示了 datasette-agent-sandbox-sprites 插件（0.1a0）——计划中的 datasette-agent-sandbox 抽象层的第一个后端，让 Datasette Agent 能在沙箱里执行代码，用来做「导入任意数据、跑数据清理」这类只靠 SQL 表达不了的操作。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>Agent 处理真实数据，SQL 迟早不够用；与其给它一把能删库的权限，不如把代码执行关进一个随时可弃的沙箱。这条的价值在于后端够薄：一个抽象层加一个插件，换沙箱供应商不用改 Agent 本体。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/" target="_blank" rel="noopener noreferrer nofollow">原文 · Simon Willison ↗</a></div>
+  </article>
+
+  <div class="fl-hd">
+    <h2>12 月 16 日其余 10 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 103 条</span>
+  </div>
+
+  <section class="fl-sec">
+    <h3>模型发布<em>5</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/16/google-lyria-4-music-model-stem-editing/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Google Releases Lyria 4: Music Model With Stem Edits and 5-Minute Songs</b>
+        <small>Google Lyria 4 is a music model that edits sections, stems and lyrics without regenerating the w</small>
+        <i>MarkTechPost</i>
+      </a>
+      <a class="fl-row" href="https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>The Download: The internet&amp;#8217;s bot takeover and introducing AI @ Work</b>
+        <small>This is today&amp;#8217;s edition of The Download, our weekday newsletter that provides a daily dose</small>
+        <i>MIT Technology Review</i>
+      </a>
+      <a class="fl-row" href="https://www.oschina.net/news/504357" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Go Port Forward 全新v2.0.0发布</b>
+        <small>Go Port Forward 自v1发布以来，陆陆续续收到很多网友们的建议，经过层层筛选，我们重新设计和实现了v2版本。因为个人资源有限，可能还有很多功能测试不到位的地方，欢迎大家提出 is</small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.oschina.net/news/504356" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Verre 0.7.3 发布，新增原生会话管理、GPU 语音识别与弱网远程压缩分页</b>
+        <small>开源 AI 编程命令行客户端 Verre 已发布 0.7.3（涵盖 0.6.8 至 0.7.3 多轮更新）。Verre 基于 Rust 和系统原生 WebView（Tauri 2），主程序约 </small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents</b>
+        <small>NVIDIA has released Nemotron 3.5 Decision, an open 8B decision model for AI agents. It returns a</small>
+        <i>MarkTechPost</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>模型能力<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.leiphone.com/category/yanxishe/BPJtVL91lHdiSlPp.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>碎纸机不再安全？20 分钟还原私密文件残渣，GPT-6.3 Astra 突破了什么？</b>
+        <small>原生多模态的强大，从 “看到什么”，进化到 “还原发生了什么”。 作者丨高允毅 编辑丨岑 峰 这两天，GPT-6.3 Astra 的各类实测在全网刷屏，其中流量最高的“ AI 还原碎纸机碎片”</small>
+        <i>雷峰网</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>商业融资<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Ramp’s valuation nearly doubles in 6 months with $3B raise</b>
+        <small>Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand </small>
+        <i>TechCrunch</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>研究论文<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://sspai.com/prime/story/post-quantum-migration-under-the-hood" target="_blank" rel="noopener noreferrer nofollow">
+        <b>有关后量子加密，你值得了解的这些事</b>
+        <small>在此前的《向后量子密码学的提前迁移》中，我们介绍了最近AI在数学研究上的进展，如何打乱了密码学界原本为应对量子计算而制定的迁移计划。本文中，我们继续这个话题，从一次具体的上网经历出发，聊聊这些</small>
+        <i>少数派</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>2</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Amazon&amp;#8217;s Echo Show 16, shipping now, doubles as an AI-powered family organizer</b>
+        <small>The $499.99 smart display combines shared calendars and tasks with conversational AI, smart home</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://www.qbitai.com/2026/12/517538.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>百曜科技亮出AI虚拟细胞“登月”计划：打造生命科学版EDA</b>
+        <small>AI虚拟细胞有望成为“Bio-EDA”中的核心仿真和预测引擎之一。</small>
+        <i>量子位</i>
+      </a>
+    </div>
+  </section>
+
+  <div class="fk-note">
+    <b>为什么只挑几条</b>：原来这一页是 420 条的标题清单，六成是游戏停服、机箱导购、演员八卦这类跟 AI 无关的内容，剩下四成也是把媒体导语整段搬过来。看完记不住任何一件，所以现在改成「几句写透 + 全量可查」。<br>
+    <b>事实边界</b>：精选稿的每个数字都来自下面那批原文摘要，没有额外推断，也没有为了顺口改数字。原文链接都在。<br>
+    <b>写稿方式</b>：人工撰稿（<code>data/front-picks.json</code>），每天 3–5 条。日更脚本负责抓取与归档，不自动生成观点。
+  </div>
+
+</div>
+
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

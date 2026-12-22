@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="cloud">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先写时间戳大纲再出声：Lyria 4 把改一小节做成了模型自带能力 · 白驹 ccowork</title>
+<meta name="description" content="Google DeepMind 发布 Lyria 4：先生成带时间戳的歌曲大纲再出声，支持局部段落、分轨与整首换风格编辑，45 秒到 5 分钟、48kHz。入口与限制逐条列清。">
+<meta name="keywords" content="Lyria 4,Google DeepMind,音乐生成,Flow Music,Gemini API,SynthID,分轨编辑,歌词翻译,AI 音乐,白驹,ccowork">
+<link rel="canonical" href="https://ccoworkbaiju.cn/blog/2026-12-16-%E5%85%88%E5%86%99%E6%97%B6%E9%97%B4%E6%88%B3%E5%A4%A7%E7%BA%B2%E5%86%8D%E5%87%BA%E5%A3%B0%EF%BC%9ALyria-4%E6%8A%8A%E6%94%B9%E4%B8%80%E5%B0%8F%E8%8A%82%E5%81%9A%E6%88%90%E4%BA%86%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B8%A6%E8%83%BD%E5%8A%9B.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/design-norms.css?v=20261029a">
+<link rel="stylesheet" href="/site-page.css?v=20261029a">
+<link rel="stylesheet" href="/site-nav.css?v=20261217a">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+  .post{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+  .post h1{font-size:clamp(26px,4vw,38px);line-height:1.3;margin:0 0 16px}
+  .post .meta{color:var(--muted);font-size:14px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid rgba(148,163,184,.25)}
+  .post article p{font-size:17px;line-height:1.85;margin:0 0 18px}
+  .post article h2{font-size:20px;margin:34px 0 14px}
+  .post article ul{margin:0 0 18px;padding-left:22px}
+  .post article li{font-size:16.5px;line-height:1.8;margin:0 0 8px}
+  .post article table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:15px}
+  .post article th,.post article td{border:1px solid rgba(148,163,184,.35);padding:8px 10px;text-align:left;vertical-align:top}
+  .post article th{background:rgba(79,140,255,.09);font-weight:600}
+  .post .end{margin-top:36px;padding-top:18px;border-top:1px solid rgba(148,163,184,.25);font-size:15px;color:var(--muted);line-height:1.8}
+  .post article code{font-size:14.5px;padding:1px 5px;border-radius:4px;background:rgba(79,140,255,.1)}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"先写时间戳大纲再出声：Lyria 4 把改一小节做成了模型自带能力","description":"Google DeepMind 发布 Lyria 4：先生成带时间戳的歌曲大纲再出声，支持局部段落、分轨与整首换风格编辑，45 秒到 5 分钟、48kHz。入口与限制逐条列清。","url":"https://ccoworkbaiju.cn/blog/2026-12-16-%E5%85%88%E5%86%99%E6%97%B6%E9%97%B4%E6%88%B3%E5%A4%A7%E7%BA%B2%E5%86%8D%E5%87%BA%E5%A3%B0%EF%BC%9ALyria-4%E6%8A%8A%E6%94%B9%E4%B8%80%E5%B0%8F%E8%8A%82%E5%81%9A%E6%88%90%E4%BA%86%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B8%A6%E8%83%BD%E5%8A%9B.html","author":{"@type":"Organization","name":"白驹 ccowork"},"datePublished":"2026-12-16","dateModified":"2026-12-16"}</script>
+<meta property="og:title" content="先写时间戳大纲再出声：Lyria 4 把改一小节做成了模型自带能力 · 白驹 ccowork">
+<meta property="og:description" content="Google DeepMind 发布 Lyria 4：先生成带时间戳的歌曲大纲再出声，支持局部段落、分轨与整首换风格编辑，45 秒到 5 分钟、48kHz。入口与限制逐条列清。">
+<meta property="og:image" content="/assets/img/og-cover.png">
+<meta property="og:url" content="https://ccoworkbaiju.cn/blog/2026-12-16-%E5%85%88%E5%86%99%E6%97%B6%E9%97%B4%E6%88%B3%E5%A4%A7%E7%BA%B2%E5%86%8D%E5%87%BA%E5%A3%B0%EF%BC%9ALyria-4%E6%8A%8A%E6%94%B9%E4%B8%80%E5%B0%8F%E8%8A%82%E5%81%9A%E6%88%90%E4%BA%86%E6%A8%A1%E5%9E%8B%E8%87%AA%E5%B8%A6%E8%83%BD%E5%8A%9B.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="先写时间戳大纲再出声：Lyria 4 把改一小节做成了模型自带能力 · 白驹 ccowork">
+<meta name="twitter:description" content="Google DeepMind 发布 Lyria 4：先生成带时间戳的歌曲大纲再出声，支持局部段落、分轨与整首换风格编辑，45 秒到 5 分钟、48kHz。入口与限制逐条列清。">
+<meta name="twitter:image" content="/assets/img/og-cover.png">
+</head>
+<body>
+<main class="post">
+<h1>先写时间戳大纲再出声：Lyria 4 把改一小节做成了模型自带能力</h1>
+<p class="meta">2026-12-16 · 约 2400 字 · 事实来源：Google 官方博客 2026-12-15《Lyria 4: Evolving music generation into co-production》（The Lyria Team）与 Lyria 4 模型卡；定价经 Minerka、AI In Context 报道交叉。</p>
+
+<article>
+
+<p>12 月 15 日，Google DeepMind 发布音乐生成模型 Lyria 4。官方博客开头先讲了一个旧流程的毛病：以前的音乐模型是做一首、给一段，听完哪不对就整首重来；但真实的写歌是来回改的——一段鼓、一句重写的歌词、编曲调到你满意才定。</p>
+
+<p>Lyria 4 的说法是把「改」变成模型的原生能力。它的做法是先写一张带时间戳的歌单，再出声。</p>
+
+<h2>第一步：先出一张带时间戳的大纲</h2>
+
+<p>在生成任何一个音符之前，Lyria 4 先把整首曲子拆成结构化的、带时间戳的规划：段落（intro、build-up、verse、chorus、bridge、outro）、BPM、乐器配置、风格过渡、每一段的歌词。长度限定在 45 秒到 5 分钟之间。</p>
+
+<p>这张大纲是后面所有编辑的前提。因为段落、乐器、歌词在时间轴上各有位置，改一个小节才不用碰另一小节。官方给的输出规格是 48kHz。</p>
+
+<h2>三类编辑，各改一层</h2>
+
+<table>
+<tr><th>编辑类型</th><th>做什么</th><th>官方举例</th></tr>
+<tr><td>局部时间窗编辑（in-painting）</td><td>选中一段重写歌词或重塑一段器乐，其余保持不变</td><td>在一段密集的混音里只换掉某几秒的内容</td></tr>
+<tr><td>分轨编辑（stem editing）</td><td>按提示抽取、替换或重新编排人声/旋律周围的乐器层；cover 模式保留人声、换掉伴奏</td><td>留着人声，把伴奏换一套编曲</td></tr>
+<tr><td>整首换风格（genre swap）</td><td>整首换一种曲风，旋律与人声保留</td><td>Island Pop 的律动转 R&B，或把原声情歌改编成电子俱乐部版</td></tr>
+</table>
+
+<p>还有一条跟出海更相关：歌词翻译。官方列出英语、西班牙语、法语、意大利语、葡萄牙语、日语，翻过去以后要求保留歌手的音色、旋律和节奏律动。做音乐的人知道这几项里哪一项最难保持——音色不跑，才算没把这首歌换成别人。</p>
+
+<h2>你手里的录音，可以直接当起点</h2>
+
+<p>不是所有人都从一段文字开始写歌。官方列出的音频参考路径：</p>
+
+<ul>
+<li><b>单条分轨</b>：上传一段鼓点、吉他 loop、合成器线或一条人声轨，在它周围一层一层加乐器或人声，或者以它为锚点生成完整编曲。</li>
+<li><b>哼唱旋律</b>：把哼出来的旋律或人声片段转成乐器，或者以一段人声录音的风格生成一首原创歌。</li>
+<li><b>风格片段</b>：拿 5 到 20 秒的风格片段当参照。</li>
+</ul>
+
+<p>注意两条脚注：含人声的上传不是每个产品都允许（Gemini API 当前只收器乐上传，人声上传「即将支持」，各产品与地区开放程度不同）；在 Gemini API 上，提示里点名某些艺术家或歌曲会被拦截。</p>
+
+<h2>入口与限制，一次说清楚</h2>
+
+<p>发布节奏分得比较细，不是一个开关全打开：</p>
+
+<table>
+<tr><th>入口</th><th>开放形态（官方博客 12-15）</th></tr>
+<tr><td>Google Flow Music</td><td>发布当天即可用：带自己的录音进棚、用对话引导歌曲结构、编辑分轨与段落、导出进 DAW 工作流</td></tr>
+<tr><td>Gemini API / Google AI Studio</td><td>可用生成与编辑，含器乐上传；Gemini for business 通过 API 私有预览，未来数月更广开放</td></tr>
+<tr><td>Gemini app</td><td>当天起早期预览，面向符合条件的 Google AI Ultra 订阅者；编辑能力与更大范围开放「未来数月」才到</td></tr>
+<tr><td>YouTube</td><td>Dream Track 在 Shorts 上线，Studio 随后</td></tr>
+</table>
+
+<p>官方自己列的局限也一并抄在这里：密集混音里的极短局部修改、精细的混音旋钮、复杂拍号变化、部分语言的歌词发音，都还在改进。官方没有发布与其他音乐模型的量化对比成绩；模型卡的对比对象是自己上一代 Lyria 3.5，口径是人工评估中整体偏好、音频保真度、连贯性更好，人声幻觉与发音问题更少。</p>
+
+<p>责任那一节有三句话值得单拎：每一条生成或编辑的音轨都嵌有不可感知的 SynthID 音频水印，可在 Gemini 应用里做音频核验或到 SynthID 检测门户查；提示里点名某位艺术家，模型只当作宽泛的灵感；输出的音频要过与现有内容比对的过滤器。训练素材的表述是「YouTube 与 Google 依据服务条款、合作协议与适用法律有权使用的内容」。</p>
+
+<h2>按次收费怎么算账</h2>
+
+<p>官方博客没有列价格。按模型卡与 Gemini API 文档的口径（经 Minerka、AI In Context 等 12 月 15–16 日报道核对）：Lyria 4 每次生成或编辑请求 0.10 美元，每一次修改请求单独计费，没有免费层；前代 Lyria 3.5 是单次生成每条 0.08 美元、最长约三分钟、单轮生成。这组价格本次没能直接从 Gemini API 定价页取回（抓取失败），用前请回官方定价页确认。</p>
+
+<p>算一笔账就明白按次收费意味着什么：先出一首歌、再改一小节、再延长结尾，三次请求就是 0.30 美元；如果一首歌想磨二十轮，那就是 2.00 美元，还不含分发和版权成本。它奖励精准，不奖励乱试。</p>
+
+<h2>做产品的人该看的三点</h2>
+
+<ul>
+<li><b>大纲即接口</b>：Lyria 4 把「结构、BPM、乐器、歌词、时间戳」放在生成之前，这意味着未来音乐应用的交互核心会从一句提示词，挪到一份可编辑的结构化歌单上。谁把这份歌单做成用户能看懂、能改的界面，谁就握住入口。</li>
+<li><b>编辑能力在各入口不同</b>：Gemini app 首日只有生成与音频上传，编辑要等后续；Gemini API 目前只收器乐上传。做方案时先把「哪个入口支持哪项能力」写成表，不要按发布会的完整能力对客户承诺。</li>
+<li><b>水印与训练素材表述是合规起点</b>：SynthID 程序化嵌入每条输出，提示点名艺术家只算灵感，输出过相似度过滤——需要对外交付音乐的平台，这三条要写进自己的审核流程里。</li>
+</ul>
+
+<p>音乐模型从「生成一首」走到「编辑一首」之后，门槛从抽卡换成了判断力：哪一段该动、动多大、什么时候停手。按次计费的模型会把每次犹豫都记进账单，这未必是坏事——它逼你先想清楚要改哪里，再按下去。</p>
+
+<p class="end">机构官方全称：Google DeepMind（谷歌旗下）。canonical：blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/（2026-12-15）、deepmind.google/models/model-cards/lyria-4/。许可名+版本：闭源模型，无开源许可；模型名 Lyria 4，上一代对比对象 Lyria 3.5；付费 API 按次计费。采集/核验时间：2026-12-16 12:30–13:10（UTC+8）。结论：先规划带时间戳的歌曲大纲（段落、BPM、乐器、风格、歌词）再生成音频、时长 45 秒至 5 分钟、48kHz 输出、音频参考（单条分轨/哼唱/5–20 秒风格片段）、局部时间窗编辑与分轨编辑及整首换风格、歌词翻译六种语言、四个投放入口的开放节奏、SynthID 水印与艺术家提示过滤、官方列出的局限，均取自 Google 官方博客原文；模型卡对比 Lyria 3.5 的结论取自 Lyria 4 模型卡。定价（每次生成或编辑 0.10 美元、每次编辑单独计费、无免费层；Lyria 3.5 单次生成约 0.08 美元）为模型卡与 Gemini API 文档口径，经 Minerka、AI In Context 12 月 15–16 日报道交叉；本次未能直接抓取 Gemini API 定价页。失效标记：性能表述为官方与测试者主观评价，无公开量化对比成绩；各入口功能与地区开放随时间变化，「未来数月」为官方措辞非承诺日期；价格以 Gemini API 官方定价页实时为准；引用须带「2026-12-15 发布口径」。本文为自有解读，第三方品牌保留原称。</p>
+</article>
+</main>
+<script src="/ccowork.js?v=20261217a"></script>
+<script src="/module.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日观察 · 12 月 20 日三件事：四个 Agent 框架怎么选、59 个 C 文件自举，以及微调先路由再审计 · 白驹 ccowork</title>
+<meta name="description" content="12 月 20 日三件事：四个 Agent 框架怎么选、59 个 C 文件自举，以及微调先路由再审计。全部标注来源，可点回原文。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks/2026-12-20.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/design-norms.css?v=20261030b">
+<link rel="stylesheet" href="/site-redesign.css?v=20261217a">
+<link rel="stylesheet" href="/site-page.css?v=20261030b">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+article.merged-content{max-width:1080px!important}
+.fk-wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.fk-hero{margin:0 0 26px}
+.fk-date{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7048d0;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.26);padding:5px 14px;border-radius:999px;margin-bottom:15px}
+[data-theme="deep"] .fk-date{color:#c4a6ff;background:rgba(196,166,255,.1);border-color:rgba(196,166,255,.26)}
+.fk-hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.36;margin:0 0 14px;letter-spacing:-.3px}
+.fk-hero .fk-lede{font-size:14.5px;line-height:1.9;color:var(--muted);max-width:800px;margin:0}
+.fk-rule{height:2px;border:0;background:linear-gradient(90deg,rgba(79,140,255,.55),rgba(139,92,246,.18),transparent);margin:24px 0 0}
+.fk-back{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:800;color:#2f5fd0;text-decoration:none}
+.fk-back:hover{text-decoration:underline}
+[data-theme="deep"] .fk-back{color:#7fe4ff}
+
+/* 精选稿：给足留白，读起来像一篇东西而不是一屏卡片 */
+.pk{background:var(--card);border:1px solid rgba(120,150,200,.18);border-left:3px solid rgba(79,140,255,.65);border-radius:4px 16px 16px 4px;padding:24px 26px;margin:0 0 18px;transition:.18s}
+.pk:hover{border-left-color:rgba(139,92,246,.8);box-shadow:0 10px 30px rgba(79,140,255,.09)}
+.pk-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pk-no{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f8cff,#8b5cf6);width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.pk-tag{font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(120,150,200,.1);padding:3px 10px;border-radius:999px}
+.pk-hook{font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.62;margin:0 0 15px;color:var(--text);letter-spacing:-.2px}
+.pk-fact{font-size:14.5px;line-height:1.95;margin:0 0 15px;color:var(--muted);padding-left:14px;border-left:2px solid rgba(120,150,200,.24)}
+.pk-point{font-size:14.5px;line-height:1.95;margin:0 0 16px;color:var(--text);background:rgba(79,140,255,.055);border-radius:11px;padding:14px 16px}
+.pk-point b{display:block;font-size:11.5px;font-weight:800;color:#2f5fd0;letter-spacing:1px;margin-bottom:6px}
+[data-theme="deep"] .pk-point b{color:#7fe4ff}
+.pk-foot{padding-top:2px}
+.pk-src{font-size:12.5px;font-weight:700;color:#2f5fd0;text-decoration:none;border:none!important}
+.pk-src:hover{text-decoration:underline}
+[data-theme="deep"] .pk-src{color:#7fe4ff}
+
+.fl-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 6px;padding-top:26px;border-top:1px solid rgba(120,150,200,.2)}
+.fl-hd h2{font-size:19px;font-weight:900;margin:0}
+.fl-hd span{font-size:12.5px;color:var(--muted)}
+.fl-sec{margin:18px 0 0}
+.fl-sec h3{font-size:14px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.fl-sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(#4f8cff,#8b5cf6)}
+.fl-sec h3 em{font-size:11px;font-weight:700;color:var(--muted);font-style:normal;background:rgba(120,150,200,.12);padding:1px 8px;border-radius:999px}
+.fl-list{display:flex;flex-direction:column;gap:5px}
+.fl-row{display:block;text-decoration:none;padding:9px 13px;border-radius:10px;border:1px solid transparent;transition:.14s}
+.fl-row:hover{background:rgba(79,140,255,.055);border-color:rgba(79,140,255,.22)}
+.fl-row b{display:block;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.55;margin-bottom:3px}
+.fl-row small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted);line-height:1.6}
+.fl-row i{display:block;font-size:11px;color:var(--muted);opacity:.8;font-style:normal;margin-top:3px}
+.fk-note{margin-top:26px;padding:15px 17px;border-radius:13px;background:rgba(120,150,200,.07);border:1px solid rgba(120,150,200,.16);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.fk-note b{color:var(--text)}
+@media(max-width:640px){
+  .fk-wrap{padding:16px 14px 46px}
+  .pk{padding:18px 17px;margin-bottom:14px;border-radius:3px 13px 13px 3px}
+  .pk-hook{font-size:16.5px;line-height:1.66}
+  .pk-fact,.pk-point{font-size:14px;line-height:1.88}
+  .pk-point{padding:12px 13px}
+}
+</style>
+</head>
+<body data-ccnav="feed" data-cctitle="每日观察">
+
+<div class="fk-wrap" data-bj-comments>
+  <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
+
+  <div class="fk-hero">
+    <a class="fk-back" href="/feed/#post-2026-12-20">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-20 · 每日观察</span>
+    <h1>12 月 20 日三件事：四个 Agent 框架怎么选、59 个 C 文件自举，以及微调先路由再审计</h1>
+    <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
+    <hr class="fk-rule">
+  </div>
+
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">四个框架摆在一起，差别比宣传小，调试体验比跑分大。</p>
+    <p class="pk-fact">MarkTechPost 12 月 20 日刊文对比四款 Agent 框架。文中给出：LangGraph 1.3.5（MIT）在持久化、检查点与人工介入的图编排上最成熟；OpenAI Agents SDK 0.28.0 同样采用 MIT 许可。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>选框架先看你要不要「中断后接着跑」。需要长流程与人工审批，检查点机制比一句「支持多智能体」实在得多。版本号和许可证一起看，MIT 对自有项目更友好；真正拉开差距的往往是失败回放和可观测性，不是示例里能跑通几个工具。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">开源项目</span></div>
+    <p class="pk-hook">59 个 C 文件自举出自己的编译器，这件事比版本号更硬。</p>
+    <p class="pk-fact">开源中国 12 月 20 日报道：带语言扩展的自举 C 编译器 c6 发布 0.9.0。该版把基于 std AST 的 public C99 后端从覆盖常用扩展的子集补齐到完整 c6 语言面，并首次用这个后端多文件自举出 c6c 自身。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>自举是编译器最朴素的校验：能编译自己，说明语言面和后端对得上。0.9.0 还未到 1.0，生产环境替换 gcc 或 clang 不现实，但作为读懂编译链路的样本非常合适。想学自举，59 个 C 文件比一本厚书更直接。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504413" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">研究论文</span></div>
+    <p class="pk-hook">微调该交给谁？Google 的实验系统先做路由再做审计。</p>
+    <p class="pk-fact">MarkTechPost 12 月 20 日报道：Google Research 推出实验性系统 Model Specializer，用于 Agent 驱动的 LLM 微调。它在 SFT 与提示词优化之间做路由，并对每一步做审计。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>「先路由再审计」比一股脑上 SFT 更务实。很多团队一遇到效果不好就微调，其实问题出在提示词或工具描述上。把两条路径的成本与审计记录摆在同一张表里，才谈得上选择；实验性系统的边界也要如实看，别当成稳定产品。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/" target="_blank" rel="noopener noreferrer nofollow">原文 · MarkTechPost ↗</a></div>
+  </article>
+
+  <div class="fl-hd">
+    <h2>12 月 20 日其余 8 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 102 条</span>
+  </div>
+
+  <section class="fl-sec">
+    <h3>模型发布<em>2</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.oschina.net/news/504409" target="_blank" rel="noopener noreferrer nofollow">
+        <b>XXL-AI v2.1.0 发布｜AI应用开发平台（多模态支持、性能增强、工具整合/Token压缩）</b>
+        <small>Release Notes 【本地版（Desk 桌面端）】 1、【多模态】模型会话支持图片：模型会话需要传递文件给LLM时，当会话模型支持多模态时，图片直接传递给LLM处理；其他情况下仅传递给</small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/19/inworld-realtime-stt-1-5-speech-to-text/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Inworld AI Releases Realtime STT-1.5: 58 ms Speech-to-Text at $0.10 an Hour</b>
+        <small>Inworld AI released Realtime STT-1.5, a streaming speech-to-text model for voice agents. It cuts</small>
+        <i>MarkTechPost</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>开发工具<em>3</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra</b>
+        <small>Key Takeaways LangGraph (1.3.5, MIT) is the most mature option for durable, checkpointed, human-</small>
+        <i>MarkTechPost</i>
+      </a>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning</b>
+        <small>Google Research's Model Specializer is an experimental agent system for LLM fine-tuning. It rout</small>
+        <i>MarkTechPost</i>
+      </a>
+      <a class="fl-row" href="https://www.oschina.net/news/504408/bun-v1-5" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Bun 1.5 来了，这次不用 Rust 重写</b>
+        <small>Bun 1.5 来了，这次不用 Rust 重写 导语： 过去几年，每当 JavaScript 服务端或命令行工具撞上冷启动慢、内存占用高的天花板，技术圈的“标准答案”几乎总是同一句话：用 Go</small>
+        <i>开源中国</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>3</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.ifanr.com/1702743?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
+        <b>OpenAI 宣称攻克 BSD 秩猜想，千禧年难题快被 AI 包圆了</b>
+        <small>数学进入了一个新纪元。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</small>
+        <i>爱范儿</i>
+      </a>
+      <a class="fl-row" href="https://simonwillison.net/2026/Dec/19/maciej-ceglowski/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Quoting Maciej Cegłowski</b>
+        <small>There was a sharp divide between participants who used AI coding assistants in their work, and t</small>
+        <i>Simon Willison</i>
+      </a>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/19/mixture-of-experts-explained/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Mixture of Experts Explained: Why a 1.1T Model Only Uses 55B Parameters</b>
+        <small>A complete guide to mixture of experts (MoE). Learn how routers, shared experts and load balanci</small>
+        <i>MarkTechPost</i>
+      </a>
+    </div>
+  </section>
+
+  <div class="fk-note">
+    <b>为什么只挑几条</b>：原来这一页是 420 条的标题清单，六成是游戏停服、机箱导购、演员八卦这类跟 AI 无关的内容，剩下四成也是把媒体导语整段搬过来。看完记不住任何一件，所以现在改成「几句写透 + 全量可查」。<br>
+    <b>事实边界</b>：精选稿的每个数字都来自下面那批原文摘要，没有额外推断，也没有为了顺口改数字。原文链接都在。<br>
+    <b>写稿方式</b>：人工撰稿（<code>data/front-picks.json</code>），每天 3–5 条。日更脚本负责抓取与归档，不自动生成观点。
+  </div>
+
+</div>
+
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

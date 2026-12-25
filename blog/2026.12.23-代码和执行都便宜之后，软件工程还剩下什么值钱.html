@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="InfoQ 中国 12 月 23 日刊文《当代码和执行不再昂贵，软件工程需要怎样的新范式？》。标题里那两个「不再昂贵」很扎眼。生成代码快了，跑一次验证也快了，那工程师每天到底在为什么付时间？">
+<meta name="keywords" content="软件工程 / 新范式,白驹">
+<title>代码和执行都便宜之后，软件工程还剩下什么值钱 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>代码和执行都便宜之后，软件工程还剩下什么值钱</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-23 · 白驹 · 软件工程 / 新范式</p>
+</header>
+<p>InfoQ 中国 12 月 23 日刊文《当代码和执行不再昂贵，软件工程需要怎样的新范式？》。标题里那两个「不再昂贵」很扎眼。生成代码快了，跑一次验证也快了，那工程师每天到底在为什么付时间？</p>
+<p>先把成本结构拆开。过去最贵的环节是「把想法写成能跑的代码」，语法、接口、样板代码都要人一点点敲。现在这段被大幅压缩，瓶颈顺势挪到了前面和后面：前面是问题定义，后面是验收。</p>
+<p>问题定义为什么变贵？因为代码便宜之后，试错次数变多。同一个需求可以让工具生成五个版本，但如果连「什么算做对了」都没写清，五个版本只会把模糊放大五倍。</p>
+<p>验收为什么变贵？因为生成速度超过了人工审阅速度。一段两百行的改动，人扫一眼觉得没问题，真正的边界条件藏在第三次重试和空输入里。执行便宜意味着可以多跑测试，不意味着测试会自动变全。</p>
+<p>同一天 InfoQ 中国另一篇谈 Opus 5.6 的文章提到，性能跑赢同类的同时，开发者也等来了更多限制。能力与可用性要分开记账，这句话放在新范式里同样成立。</p>
+<p>我的判断是，接下来值钱的不是「写得出」，而是「说得准、验得严、收得住」。说得准是把输入输出和不允许发生的事写成条款；验得严是给每条链路留可复现的样本；收得住是给自动改动划出权限和回滚点。</p>
+<p>落到日常动作，建议每个小任务开工前先写三行：这次改什么、怎么算通过、出错退到哪。三行写完再让工具动手，返工次数通常会明显下降。这三行不是流程负担，是替你省下后面十轮对话。</p>
+<p>InfoQ 原文没有把「便宜」等同于「没人要看代码」。恰恰相反，生成量上来之后，审阅的密度要求更高。一次提交里三百行自动生成改动，人若只扫标题，等于把风险留给了下一次上线。</p>
+<p>这也是为什么我更愿意把验收标准写成可运行的样本，而不是一段自然语言描述。样本能重复跑，能对比新旧版本，还能在换模型时当回归基线。描述会歧义，样本不会。</p>
+<p>再往下一步，文档的位置也变了。过去文档帮人理解代码，现在文档还要帮下一轮工具理解约束。把「为什么不能这么做」写进仓库，比只写「这个接口怎么用」更能挡住自动改动越界。</p>
+<p>还有一条别忽略：代码变便宜，不等于理解变便宜。出了事故，最终还是要有人能读懂那段代码为什么这么写。建议把关键决策的理由留在仓库里，哪怕只是一条简短说明。</p>
+<p>所以别把「少写代码」当成目标。把省下来的时间放到验收标准、边界样本和回滚方案上，才是这轮成本变化真正给的机会。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

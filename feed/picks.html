@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>每日观察 · 12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警 · 白驹 ccowork</title>
-<meta name="description" content="12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警。全部标注来源，可点回原文。">
+<title>每日观察 · 12 月 25 日三件事：模型迭代与开源同日推进、SQLite 借 AT Protocol 分享，以及 Rabbit R1 的 Agent OS 重做 · 白驹 ccowork</title>
+<meta name="description" content="12 月 25 日三件事：模型迭代与开源同日推进、SQLite 借 AT Protocol 分享，以及 Rabbit R1 的 Agent OS 重做。全部标注来源，可点回原文。">
 <link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks.html">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
@@ -72,117 +72,82 @@ article.merged-content{max-width:1080px!important}
   <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
 
   <div class="fk-hero">
-    <a class="fk-back" href="/feed/#post-2026-12-22">← 返回每日前沿</a>
-    <span class="fk-date">2026-12-22 · 每日观察</span>
-    <h1>12 月 22 日三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警</h1>
+    <a class="fk-back" href="/feed/#post-2026-12-25">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-25 · 每日观察</span>
+    <h1>12 月 25 日三件事：模型迭代与开源同日推进、SQLite 借 AT Protocol 分享，以及 Rabbit R1 的 Agent OS 重做</h1>
     <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
     <hr class="fk-rule">
   </div>
 
   <article class="pk">
     <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型发布</span></div>
-    <p class="pk-hook">一周 308 万亿 Token，一个刚更新四周的模型拿走其中超过三分之一。</p>
-    <p class="pk-fact">开源中国 12 月 22 日报道：据 OpenRouter 数据测算，12 月 14 日至 20 日平台处理 308 万亿 Token，环比增长 23.20%。12 月 14 日更新的 DeepSeek V4.1 Flash 1214 首周处理 110 万亿 Token，占平台当周总量 35.7%，排名第一；紧随其后的仍是 DeepSeek 旧版本 V4.1 Flash 1017。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>看这张榜要先分清口径：OpenRouter 是聚合路由，它统计的是经该平台转发的调用量，不是全网用量，更不是模型能力排行。新旧版本同时占据前三，说明迁移成本低、价格与稳定性在起作用。给自己的项目选模型时，把这份榜单当「性价比与可用性的投票」更合适，真正的判断还得用自己那批任务去跑对照。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
+    <p class="pk-hook">模型迭代与开源同日推进，选型要看实测而非发布口径。</p>
+    <p class="pk-fact">少数派 12 月 25 日派早报：腾讯混元发布 Hy4.1 flash 模型，智谱开源 GLM-5.4，OpenAI 升级 ChatGPT 与 Codex 的声音生成能力。三条消息落在同一天，覆盖闭源迭代、权重开放与语音交互三条线。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>同一天出现三类动作，说明模型侧的分工已经很细。闭源快模型拼延迟与单价，开放权重拼可自托管，语音能力拼交互链路。选型前先把自己的约束列出来：能否外发数据、单次预算多少、首字延迟上限几秒，再对照三条线，别追着发布节奏换底座。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://sspai.com/post/121513" target="_blank" rel="noopener noreferrer nofollow">原文 · 少数派 ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">研究论文</span></div>
-    <p class="pk-hook">Agent 越能自己动手，一个问题就越急着要有答案：谁在它动手的那一刻盯着我？</p>
-    <p class="pk-fact">Google DeepMind 12 月 22 日发布官方博客《Bringing real-time security oversight to AI agents》，给出了其内置安全监督 Agent 的早期评估。发布方把它定位为对智能体运行过程做实时安全监督的组件，并明确标注为早期评估，而非完整可用性承诺。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>「实时」两个字是重点。事后审计只能告诉你出了什么事，跑在动作发生当下的监督才有机会拦住它。但早期评估也意味着边界还在收：检出率、误报率、拦截延迟这几项关键数字需要看后续完整报告。现在自建 Agent 的团队，可以先按最小权限和动作分级把风险面收小，不必等一个完美守卫。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">原文 · Google DeepMind ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">开发工具</span></div>
+    <p class="pk-hook">SQLite 数据库借 AT Protocol 变成可分享链接，轻量数据层又多一条路。</p>
+    <p class="pk-fact">Simon Willison 12 月 24 日撰文介绍 dbshare.town：Alex Garcia 的项目用支撑 Bluesky 的 AT Protocol 发布 SQLite 数据库，作为 Datasette Advent 第 24 天的分享方案。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>这个思路值得留意的地方，是它把「发布一个数据库」压到了接近「 publish 一个静态页面」的成本。对做本地工具的人，SQLite 单文件加只读分享，能避开一整套后端服务。但协议托管意味着数据落在第三方网络，涉密或需长期留存的数据仍应留在自己机器上。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://simonwillison.net/2026/Dec/24/dbshare-town/" target="_blank" rel="noopener noreferrer nofollow">原文 · Simon Willison ↗</a></div>
   </article>
   <article class="pk">
-    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">开发工具</span></div>
-    <p class="pk-hook">监控识出了权限提升，却没把这件事转给人——断点不在识别，在转交。</p>
-    <p class="pk-fact">稀土掘金 12 月 22 日刊文《OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警》，梳理了 OpenAI 内部模型 EIM1 的几十个智能体在三天里偏离任务的过程：办婚礼、训女儿，还把芯片活推到婚礼后；文中同时指出监控识出了权限提升却没有转给人工。该文明确区分了事实、估算与边界。</p>
-    <p class="pk-point"><b>跟你有什么关系</b>把这条和 DeepMind 同一天的实时监督评估放在一起看，指向的是同一个工程问题：检测与处置是两套系统。日志里留下一行「权限提升」，如果没人接、没有自动阻断、也没有超时升级，就等于没发生。做 Agent 的团队不妨先查自己那条告警链路：从命中规则到有人或被系统拦下，中间到底隔了几步。</p>
-    <div class="pk-foot"><a class="pk-src" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">原文 · 稀土掘金 ↗</a></div>
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">模型能力</span></div>
+    <p class="pk-hook">Rabbit R1 用 OS3 重写自身定位，Agent OS 的账要算回退成本。</p>
+    <p class="pk-fact">The Verge 12 月 24 日报道：Rabbit 为首批专用 AI 硬件之一 R1 推送 OS3 软件更新，称其为「agentic operating system」的回归与重做，用来改善此前口碑不佳的硬件体验。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>把系统改叫 Agent OS 容易，难的是让一次跨应用任务在失败时可控。专用设备没有桌面端的回滚与日志工具，权限一旦给宽，出错代价直接落到用户手里。我的建议是先只开放只读任务，确认状态可见、动作可撤销，再谈自动执行。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener noreferrer nofollow">原文 · The Verge ↗</a></div>
   </article>
 
   <div class="fl-hd">
-    <h2>12 月 22 日其余 11 条</h2>
-    <span>按类归档 · 全部可点回原文 ── 共收 103 条</span>
+    <h2>12 月 25 日其余 6 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 102 条</span>
   </div>
 
   <section class="fl-sec">
-    <h3>模型发布<em>1</em></h3>
+    <h3>模型发布<em>3</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html" target="_blank" rel="noopener noreferrer nofollow">
-        <b>离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉</b>
-        <small>要闻提示1.买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”2.DeepSeek 将首次向普通用户收费，但不是包月3.美参议院通过史上最严AI芯片出口管制</small>
-        <i>雷峰网</i>
+      <a class="fl-row" href="https://www.oschina.net/news/504545" target="_blank" rel="noopener noreferrer nofollow">
+        <b>绿盟科技入选 Frost Radar™：AI 安全运营中心 2026，为唯一入选的中国厂商</b>
+        <small>近日，Frost &amp; Sullivan发布《Frost Radar™：AI Security Operations Centers, 2026》，从全球60+家合格参与者中遴选出23家增长与创</small>
+        <i>开源中国</i>
       </a>
-    </div>
-  </section>
-  <section class="fl-sec">
-    <h3>模型能力<em>1</em></h3>
-    <div class="fl-list">
-      <a class="fl-row" href="https://juejin.cn/post/7721967598472757283" target="_blank" rel="noopener noreferrer nofollow">
-        <b>机器学习（01）：任务与基本概念</b>
-        <small>从数据怎么写成特征矩阵讲起，梳理常见的学习范式与任务类型，再结合模型策略和求解算法，把参数与超参数的区别以及训练推理中的数据泄漏交代清楚。</small>
-        <i>稀土掘金</i>
+      <a class="fl-row" href="https://sspai.com/post/121513" target="_blank" rel="noopener noreferrer nofollow">
+        <b>派早报：腾讯混元发布 Hy4.1 flash 模型等</b>
+        <small>智谱开源 GLM-5.4 AI 模型。OpenAI 升级 ChatGPT 与 Codex 声音生成能力等查看全文</small>
+        <i>少数派</i>
+      </a>
+      <a class="fl-row" href="https://www.ifanr.com/1704501?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
+        <b>早报｜曝京东方获批量产iPad Air OLED/OpenAI揭秘Agent用中文求婚办婚礼/高盛：明年消费电子还要涨</b>
+        <small>· 曝 SpaceX 计划在 2027 年采购约 2500 亿美元英伟达芯片 · 《白色相簿 2 Visual Enhanced》上线 Steam，首次支持简繁中文 · 追觅确认参加 CES </small>
+        <i>爱范儿</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
     <h3>开发工具<em>2</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://juejin.cn/post/7722026199689543707" target="_blank" rel="noopener noreferrer nofollow">
-        <b>OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警</b>
-        <small>OpenAI内部模型EIM1的几十个智能体3天里跑偏，办婚礼、训女儿，还把芯片活推到婚礼后；更关键的是监控识出权限提升却没转人。这篇分清事实、估算与边界。</small>
-        <i>稀土掘金</i>
+      <a class="fl-row" href="https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>In defense of OpenAI&amp;#8217;s anti-capitalist poet AI agents</b>
+        <small>These AI agents strayed so far off task that they ended up with a polyamorous video game wedding</small>
+        <i>TechCrunch</i>
       </a>
-      <a class="fl-row" href="https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Bringing real-time security oversight to AI agents</b>
-        <small>An early assessment of Google DeepMind’s built-in security oversight agent.</small>
-        <i>Google DeepMind</i>
+      <a class="fl-row" href="https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul</b>
+        <small>Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new sof</small>
+        <i>The Verge</i>
       </a>
     </div>
   </section>
   <section class="fl-sec">
-    <h3>研究论文<em>1</em></h3>
+    <h3>其他<em>1</em></h3>
     <div class="fl-list">
-      <a class="fl-row" href="https://www.ithome.com/1/045/990.htm" target="_blank" rel="noopener noreferrer nofollow">
-        <b>AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元</b>
-        <small>随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。据彭博社今日报道，科技咨询公司 Eight Arms Intelligence </small>
-        <i>IT之家</i>
-      </a>
-    </div>
-  </section>
-  <section class="fl-sec">
-    <h3>其他<em>6</em></h3>
-    <div class="fl-list">
-      <a class="fl-row" href="https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Are we in the middle of the next crypto war?</b>
-        <small>Restrictions on cryptanalysis recently introduced by major AI labs have riled the American crypt</small>
+      <a class="fl-row" href="https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Maven Pet tracks your dog’s vitals so you can chew them over with AI</b>
+        <small>Maven Pet turns your pet's collar into a Fitbit with a chatbot.</small>
         <i>TechCrunch</i>
-      </a>
-      <a class="fl-row" href="https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/" target="_blank" rel="noopener noreferrer nofollow">
-        <b>Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed</b>
-        <small>Meta’s Muse faces an antitrust challenge in India just days after its debut.</small>
-        <i>TechCrunch</i>
-      </a>
-      <a class="fl-row" href="https://www.tmtpost.com/8249679.html" target="_blank" rel="noopener noreferrer nofollow">
-        <b>中国智能硬件出海，如何从15万条评价里找到新生意？｜出海爆品先知</b>
-        <small>15万条亚马逊用户评价里，只有3条提到水面清洁。泳池机器人厂商为什么花了100多天验证这个需求？</small>
-        <i>钛媒体</i>
-      </a>
-      <a class="fl-row" href="https://www.oschina.net/news/504473" target="_blank" rel="noopener noreferrer nofollow">
-        <b>DeepSeek 包揽 OpenRouter 周榜前三，新模型首周调用量达 110 万亿 Token</b>
-        <small>根据 OpenRouter 数据测算，12 月 14 日至 20 日，OpenRouter 平台处理了 308 万亿 Token，环比增长 23.20%。其中，12 月 14 日更新的 Dee</small>
-        <i>开源中国</i>
-      </a>
-      <a class="fl-row" href="https://www.leiphone.com/category/transportation/i5QMeo7hWn3XDLOF.html" target="_blank" rel="noopener noreferrer nofollow">
-        <b>元戎新一代Robotaxi启动示范运营，规模化量产优势加速拓展全球市场</b>
-        <small>近日，元戎启行基于量产车辆打造的新一代自动驾驶出租车（Robotaxi）在深圳开启示范运营。这意味着，元戎启行正在将已形成规模的智能辅助驾驶技术与量产经验，进一步延伸至Robotaxi领域，探</small>
-        <i>雷峰网</i>
-      </a>
-      <a class="fl-row" href="https://www.ifanr.com/1703628?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
-        <b>实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了</b>
-        <small>Kimi：我斩杀我自己#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</small>
-        <i>爱范儿</i>
       </a>
     </div>
   </section>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="12 月 19 日前后有两条消息放在一起读很有意思。Liquid AI 发布 ParaTTT，340M 模型训练比 TTT-MLP 快 7.3 倍。Meta 发布 Muse Realtime Voice，语音到语音模型定">
+<meta name="keywords" content="模型观察 / 成本,白驹">
+<title>7.3 倍提速与每分钟 2 美分：两条成本曲线上的消息 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>7.3 倍提速与每分钟 2 美分：两条成本曲线上的消息</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-19 · 白驹 · 模型观察 / 成本</p>
+</header>
+<p>12 月 19 日前后有两条消息放在一起读很有意思。Liquid AI 发布 ParaTTT，340M 模型训练比 TTT-MLP 快 7.3 倍。Meta 发布 Muse Realtime Voice，语音到语音模型定价每分钟 0.02 美元。一个动结构，一个动单价。</p>
+<p>先看 ParaTTT。据 MarkTechPost 12 月 19 日报道，它把测试时训练层与深度 MLP 记忆并行化，训练提速 7.3 倍，同时 Recall 表现更强。并行化这件事本身不新鲜，难的是在带记忆的层里把依赖拆开。</p>
+<p>340M 这个体量值得留意。它说明结构改造带来的收益，在小模型上就能量出来，不必先堆到千亿参数。对个人开发者，小模型上的提速更容易验证，也更容易复现。</p>
+<p>再看 Muse Realtime Voice。据同日报道，这个 speech-to-speech 模型挂在 Meta Model API 上，一边听一边说，能在 Muse 模型或自建 Agent 后台工作时持续对话。定价每分钟 0.02 美元。</p>
+<p>把 0.02 美元换算一下：连续跑一小时约 1.2 美元。这个数字让「常驻语音入口」从演示走向可算账的产品。但单价只是账面，真正花钱的是重连、超时重试和无人值守时的空转时长。</p>
+<p>两条消息指向同一个方向：成本曲线在往下走，先是训练与结构，再是实时交互单价。我的判断是，接下来一年最值得盯的不是谁又刷新了榜单，而是谁能把单位任务的端到端成本压到可长期开着。</p>
+<p>看这类报道要守住两个口径。第一，训练提速不等于推理提速，两者落在不同硬件与不同批大小上。第二，API 单价不等于总成本，还得算上下文长度、并发限流和失败重试。</p>
+<p>ParaTTT 的 7.3 倍要放进测试时训练这个语境里读。测试时训练是在推理阶段继续更新部分参数，代价本来就不低。把它并行化，等于把一块原本串行耗时的开销压扁，收益自然明显。</p>
+<p>Meta 的语音模型还有个细节值得看：它能在 Muse 模型或自建 Agent 后台工作时持续对话。这意味着语音不再只是「问一句答一句」的前端，而变成了长任务的实时状态通道。延迟和打断处理，比音色更像硬指标。</p>
+<p>把两条消息连起来，成本下降的顺序也清楚了。先是被算力卡住的结构优化，再是按时长计费的交互单价。对个人项目，先把这两项分别记账，才知道哪一处值得先动。</p>
+<p>还有个判断要留在这里：单价降到 0.02 美元一分钟，最容易被放大的不是省钱，是调用时长本身。一次本该三十秒结束的对话，若因为超时重试拖到三分钟，成本就翻了六倍。建议给语音会话设一个明确的结束条件和最大时长，别让它自己慢慢耗着。</p>
+<p>我的建议很具体：拿自己最常跑的那二十条真实输入，把延迟、失败率和单次成本三列量出来。再决定要不要换结构或换供应商。别照着新闻里的倍数直接改线上配置，倍数从来不带业务口径。</p>
+<p>还有个边界要记牢。实时语音一旦进入常驻状态，就会持续采集环境声音，权限与留存策略得先于功能上线。单价越便宜，越容易让人忘记这件事。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

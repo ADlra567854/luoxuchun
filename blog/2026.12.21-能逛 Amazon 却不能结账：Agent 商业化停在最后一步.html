@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TechCrunch 12 月 21 日报道，Amazon 与 Instinct 合作试水 agentic commerce。Instinct 可以帮用户浏览 Amazon 商品，但结账必须转到 Alexa 完成。能挑，">
+<meta name="keywords" content="Agent 观察 / 权限边界,白驹">
+<title>能逛 Amazon 却不能结账：Agent 商业化停在最后一步 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>能逛 Amazon 却不能结账：Agent 商业化停在最后一步</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-21 · 白驹 · Agent 观察 / 权限边界</p>
+</header>
+<p>TechCrunch 12 月 21 日报道，Amazon 与 Instinct 合作试水 agentic commerce。Instinct 可以帮用户浏览 Amazon 商品，但结账必须转到 Alexa 完成。能挑，不能付。这条边界比功能本身更值得看。</p>
+<p>把浏览和支付拆开，是平台对 Agent 权限的现实约束。推荐、比价、整理清单都属于可回滚动作，点错了最多重来。付款、改收货地址、动账户余额，一旦执行就很难撤回。</p>
+<p>Instinct 负责理解意图和筛商品，Alexa 负责最后的确认与扣款。这是一个很典型的责任划分：前半程交给 Agent 提效，后半程留在可审计、可二次确认的通道里。</p>
+<p>同一天 OpenAI 官方博客发布 Voyager 计划，面向企业与研究者开放，指向需要长期协作的难题。这类项目与「一键下单」不是一回事，它把入口单独划出来，说明能力供给正在按责任等级分层。</p>
+<p>我的判断是，浏览与支付分离不会是临时妥协，而会长期存在。不是技术做不到，是责任归属还没解决。谁为 Agent 的一次误操作买单，这个问题不回答清楚，平台就不会放开最后一步。</p>
+<p>对自建 Agent 的团队，这条消息给了一个可以直接照搬的分级思路：读操作可以放手，写操作要留确认，涉及钱和身份的动作必须回到受控通道。分级不需要复杂，三档就够用。</p>
+<p>具体落地时，建议把「确认」做成可理解的摘要，而不是一串原始参数。告诉用户「将为某商品支付多少、寄往哪里」，比弹出一段 JSON 更容易让人判断对错。</p>
+<p>这条合作还有个容易被忽略的前提：Amazon 自己握着 Alexa 这个确认入口。换成没有自有支付或身份通道的平台，Agent 要在最后一步获得同等确定性，成本高得多。这也是为什么大厂先在自己的闭环里试。</p>
+<p>同一天 TechCrunch 另一条关于 AT&amp;T 数据泄露和解的报道，从反面提醒了账户边界的分量。涉及用户数据的每一步动作，都该有明确授权与留痕。Agent 越会自动执行，这条越不能松。</p>
+<p>建议做 Agent 应用的团队把动作清单列成一张表，标出「可自动」「需确认」「禁止自动」三档。表不用长，十几行就够。它比任何一句「我们很重视安全」都更能约束实现。</p>
+<p>还有个产品细节：把确认放在用户已经在用的通道里，比新装一个弹窗更顺。Alexa 的价值就在这里，它不是最炫的界面，却是用户已经认可的确认点。别为了全 Agent 化把这一步也省掉。</p>
+<p>还有一处容易漏：确认页面本身也要防误点。默认不选中、超时自动取消、保留订单号，这三条比多写一层提示文案更有用。别把最后一道闸门做成走过场。</p>
+<p>所以别急着抱怨「Agent 还不能直接结账」。能把前面九步做稳、把最后一步交还给人，已经比一个全权托管却说不清责任的演示更接近可用产品。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

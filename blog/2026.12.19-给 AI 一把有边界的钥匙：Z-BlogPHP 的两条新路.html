@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="开源中国 12 月 19 日连着发两条消息：Z-BlogPHP 官方 AI 开发技能公测，以及基于 MCP 的 zblogMCP 服务管家。一边教 AI 按规矩写插件，一边给 AI 划出 ApiKey 授权范围。数字不多">
+<meta name="keywords" content="开源生态 / 权限边界,白驹">
+<title>给 AI 一把有边界的钥匙：Z-BlogPHP 的两条新路 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>给 AI 一把有边界的钥匙：Z-BlogPHP 的两条新路</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-19 · 白驹 · 开源生态 / 权限边界</p>
+</header>
+<p>开源中国 12 月 19 日连着发两条消息：Z-BlogPHP 官方 AI 开发技能公测，以及基于 MCP 的 zblogMCP 服务管家。一边教 AI 按规矩写插件，一边给 AI 划出 ApiKey 授权范围。数字不多，方向很清楚。</p>
+<p>先看第一条。AI 写代码很快，可它不了解 Z-BlogPHP 的规矩。插件文件可能放错位置，数据库写法可能不安全，目录结构可能跟应用中心的要求对不上。站长拿到手还得自己改。新手往往改不动。</p>
+<p>官方技能公测要解决的事，是把这些隐性规矩写进上下文。插件目录怎么摆、数据库接口怎么调、提交审核要满足哪几条。不是换一个更聪明的模型，而是把项目约定变成机器能读的约束。</p>
+<p>第二条是 zblogMCP。开发者 @玄火 基于 Model Context Protocol 做了服务管家。装上以后，支持 MCP 的 AI 客户端能在 ApiKey 授权范围内读写文章、分类、标签、媒体和评论。给的是一把钥匙，不是整串后台密码。</p>
+<p>两条消息放在一起看，正好是一正一反。技能公测管「生成得对不对」，MCP 服务管家管「动得到哪里」。生成再准，也不能替你决定权限边界。权限再严，也挡不住一段放错目录的代码。</p>
+<p>我的判断是，这类「官方技能加授权协议」的组合，会慢慢变成开源项目的标配。CMS、框架、编辑器都会给自己的约定做一份机器可读的说明。谁先把规矩说清楚，谁的生态就更容易被 AI 接住。</p>
+<p>落到自己身上，别急着把管理员账号交给任何客户端。先建一个只读或最小权限的 Key，拿一篇文章的读写跑通全流程，再决定要不要放开分类和媒体。给 AI 一把有边界的钥匙，比一次交出全部权限安全得多。</p>
+<p>把两条消息和站点的实际运维对起来看，Z-BlogPHP 插件生态里最常出问题的不是语法，是权限与路径。API 调用写成全量更新、媒体目录写到了公共可访问位置、缓存清理漏掉数据库表。这些错在演示里看不出来，一上生产就是事故。</p>
+<p>MCP 的授权粒度也值得细看。文章、分类、标签、媒体、评论是五类资源，读写权限最好按类拆开。只让它读文章做摘要，就不必给媒体上传和评论删除。授权范围越小，出事时的排查面越窄。</p>
+<p>还有一个验收动作不能省：拿一份备份库跑一遍完整流程。先备份，再让 AI 客户端改一篇文章、加一个标签、上传一张图，逐项对比数据库与目录变化。对得上，才谈得上把它接进日常流程。</p>
+<p>还有一层容易忽略。公测意味着规则还在变，今天正确的目录结构，下个版本可能调整。建议把官方技能文档和所使用的版本一起锁进项目，别让它悄悄跟着远端更新。</p>
+<p>对写插件的人，这两条消息还有个务实好处：调试成本会下降。以前要在论坛里翻半天旧帖才能确认某个钩子怎么用，现在约定直接进上下文。省下来的时间，建议花在回归测试上，而不是多生成几版花哨代码。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

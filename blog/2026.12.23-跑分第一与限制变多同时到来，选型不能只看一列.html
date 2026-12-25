@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="InfoQ 中国 12 月 23 日两篇文章凑在一起很有意思：一篇讲 Opus 5.6 性能跑赢一切，但开发者等来了更多限制，讨论还该不该继续沿用；另一篇梳理海光与龙蜥从喂饱 DCU 到让 Agent 修内核的 2026">
+<meta name="keywords" content="模型观察 / 选型,白驹">
+<title>跑分第一与限制变多同时到来，选型不能只看一列 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>跑分第一与限制变多同时到来，选型不能只看一列</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-23 · 白驹 · 模型观察 / 选型</p>
+</header>
+<p>InfoQ 中国 12 月 23 日两篇文章凑在一起很有意思：一篇讲 Opus 5.6 性能跑赢一切，但开发者等来了更多限制，讨论还该不该继续沿用；另一篇梳理海光与龙蜥从喂饱 DCU 到让 Agent 修内核的 2026。</p>
+<p>先看第一条。跑分领先和限制增加同时发生，并不矛盾。能力越强，供给方越需要通过配额、速率或条款来控制成本与风险。问题是这些限制落在你的业务上，究竟是「偶尔慢一点」，还是「高峰期直接不可用」。</p>
+<p>榜单只测理想条件下的任务，不测你的并发峰值、超时预算和失败重试。把榜首模型直接写死进核心链路，等于把可用性押在一份自己没参与的条款上。</p>
+<p>同一天关于海光与龙蜥的报道，把视角拉到另一头：Agent 开始参与内核层面的修复。内核改动一旦出错，代价远高于应用层，验证与回滚机制必须先于自动化范围。</p>
+<p>两条消息共同指向一个词：责任边界。上游模型有它的边界，下游系统有它的边界，Agent 能动的每一层也该有边界。跨过去之前，先确认出问题由谁兜底。</p>
+<p>我的判断是，2026 年底的选型应该从「谁第一」改成「谁在约束条件下最稳」。把限额、单价、条款变动和替代成本列成一张表，再拿自己那批真实请求跑对照，比复制榜单有用得多。</p>
+<p>具体做法不复杂：核心链路至少留一个可替换接口，把提示词与工具调用从厂商 SDK 里剥出来。真遇到限额或条款变化，切换成本是半天，而不是重写一整套。</p>
+<p>限制的形式也各不相同。有的是每分钟请求数，有的是月度额度，有的是对特定用途的条款约束。把三者混成一句「变严了」没有意义，得落到自己业务的调用曲线上，看哪条先撞。</p>
+<p>海光与龙蜥那条线给了另一个参照。让 Agent 修内核，前提是能把每次改动关进可复现的测试与灰度里。硬件栈的验证成本更高，自动化范围自然收得更窄，这个顺序是合理的。</p>
+<p>所以我的建议是把「替换成本」当成一项日常维护指标。接口分层、提示词外置、失败样本留档，这三件事平时看着不出彩，真遇到限额或条款变动时，能把一次被动迁移变成半天配置调整。</p>
+<p>还有一条别忘：榜单会过期，约束会累积。今天抄下来的对照表，过两个月要重核一次版本、许可与单价。把复核日期写进表里，比记在脑子里可靠。</p>
+<p>建议同时留一份失败样本集。每次线上出错，把输入、返回码和耗时脱敏存下来。下次换模型时，拿这批样本跑一遍，比看新模型的发布演示更能说明问题。</p>
+<p>别把「跑赢一切」当成采购依据。性能是入场券，限制和回滚才是长期要付的账。先看清这两列，再决定要不要继续。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

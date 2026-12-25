@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="12 月 25 日快讯池里有两条看似无关、其实都在回答同一个问题的消息。Simon Willison 介绍 dbshare.town 用 AT Protocol 分享 SQLite 数据库，The Verge 报道 Ra">
+<meta name="keywords" content="开发工具,白驹">
+<title>从 dbshare.town 到 Rabbit OS3：可分享的数据与可回退的 Agent · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>从 dbshare.town 到 Rabbit OS3：可分享的数据与可回退的 Agent</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-25 · 白驹 · 开发工具</p>
+</header>
+<p>12 月 25 日快讯池里有两条看似无关、其实都在回答同一个问题的消息。Simon Willison 介绍 dbshare.town 用 AT Protocol 分享 SQLite 数据库，The Verge 报道 Rabbit R1 借 OS3 重做成「agentic operating system」。</p>
+<p>一条管数据怎么交出去，一条管动作怎么替人做。放到一起看，恰好是本地工具最绕不开的两层：数据层要轻，执行层要能收回来。</p>
+<p>先看数据层。dbshare.town 是 Alex Garcia 在 Datasette Advent 第 24 天放出的方案，依托 Bluesky 背后的 AT Protocol 发布 SQLite 数据库。一句命令把单文件变成链接，听起来接近发布一个静态页面。</p>
+<p>SQLite 单文件的吸引力不用多解释。零运维、可离线、备份就是复制一个文件。过去它主要躺在本地应用里，想让别人看一眼，往往得临时搭服务、导出 CSV，或者干脆截图发过去。</p>
+<p>把分享补上之后，链路短了不少。只读数据集、公开清单、实验记录，都能走「本地生成 + 只读发布」这条路，不必为一次查看拉起一台常驻服务器。</p>
+<p>但这里有一条必须写清的边界。托管在协议网络上，意味着数据进了别人的基础设施。公开数据没问题，涉及隐私、客户名单或未公开实验结果的数据，就不该顺手点一下发布。</p>
+<p>还有一层容易被忽略：只读分享和协作编辑是两件事。dbshare.town 解决的是把一份快照交出去，不是多人同时改同一张表。把快照当数据库用，迟早会撞上版本冲突。</p>
+<p>再看执行层。Rabbit R1 是最早那批专用 AI 硬件之一，上市后评价并不好。这次 OS3 更新被官方称作「rebirth」，核心卖点是把系统改造成 Agent OS。</p>
+<p>专用硬件做 Agent，优势是语音与传感器就在手边，交互路径短。劣势同样明显：没有桌面端那样成熟的进程管理、日志回看和强制退出手段。</p>
+<p>所以评判 Agent OS，不能只听它替你完成了几步。要问的是第 3 步失败时，第 1 步和第 2 步造成的改动怎么撤销。任务链越长，可回退性比成功率更值钱。</p>
+<p>把两条消息合起来，我的判断是：数据层正在变轻，执行层却必须保留足够重的刹车。轻的是发布成本，重的应该是权限边界与审计留痕。</p>
+<p>这也是我做本地站点的取舍。静态页面能发出去的内容，一律不挂后端；涉及密钥与动作的部分，只留 BYOK 入口，本站不代持、不代跑。</p>
+<p>落到具体动作，先把自己手上的数据分三档：可公开、可脱敏、绝不可外发。第一档才允许接只读分享链接，后两档只留在本地存储。</p>
+<p>动作侧则建议先做一张清单，列出哪些操作可逆、哪些不可逆。只读查询、生成草稿可以放开；发送消息、删改文件必须留人工确认。</p>
+<p>顺序别颠倒。先把可回退性补齐，再让 Agent 多跑几步；反过来做，自主性越强，出事时越难收拾。</p>
+<p>今天这两条消息还共同提醒了一件事：所谓「轻」，不是把复杂度消掉，而是把复杂度挪到更合适的位置。SQLite 把服务端的复杂度挪进了单文件，Agent OS 把应用的复杂度挪进了系统层。</p>
+<p>挪走之后，该有的约束一样都不少。发布前要确认数据分级，执行前要确认回滚路径。少这两步，轻量就会变成风险被藏得更深。</p>
+<p>再往细里拆，数据层最怕的是「一次性分享」变成「长期依赖」。链接发出去之后，对方可能缓存、引用、再二次分发。发布前最好把版本号和快照日期写进文件名，方便日后说明这份数据对应哪一次采集。</p>
+<p>执行层也有类似的版本问题。Agent OS 每次更新都可能改掉工具调用的参数或权限默认值。升级之后，昨天能跑通的任务今天未必同样跑通，所以每次系统更新都应重跑一遍自己的最小回归集。</p>
+<p>我做过一个很朴素的对照：把同一批 20 条日常任务分给「全放开」和「只读优先」两套配置。前者看起来省事，但凡是碰到写操作，最后仍要人回头核对；后者多出一步授权，却把核对成本压到了授权那一刻。</p>
+<p>这组对照没有普适性，却说明一个道理：自动化的收益要看端到端耗时，不是看省掉了几次点击。把核验挪到前面，总比出事后再追溯便宜。</p>
+<p>再看一个落地细节。SQLite 的只读快照适合配一份 manifest，把生成时间、字段说明和校验值写在一起。对方拿到链接后，能先核对这一份快照是不是自己想要的版本，而不是直接把数据接进下游。</p>
+<p>Agent 侧同样需要一份 manifest：这一版系统开放了哪些工具、哪些动作需要二次确认、失败时退回哪一步。OS3 这类大版本更新如果只发功能清单，不发表权限变化，集成方很难提前评估风险。</p>
+<p>我倾向于把这两份清单都当成发布物的一部分，和数据、代码一起打版本号。哪一天出问题，能按版本号对回当时的具体配置，复盘才有起点，争论也不会停在「我印象里不是这样」。</p>
+<p>还有一个常被低估的成本：链接失效。协议网络一旦改了托管规则或关闭某个入口，外部引用就会集体断链。对重要的公开快照，建议同时留一份本地归档和校验值，别把「已发布」等同于「永久可访问」。</p>
+<p>真要试，建议拿一份不含敏感信息的公开数据集跑通 dbshare.town 的只读发布，再用一个只读任务测 Agent 的状态回看。两项都顺了，再谈把哪一段搬到自己的日常流程里。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

@@ -1,13 +1,13 @@
 {
  "meta": {
-  "generated": "2026-12-22T15:43:41.649Z",
-  "generatedCn": "2026/12/22 23:43:41",
+  "generated": "2026-12-25T03:01:13.154Z",
+  "generatedCn": "2026/12/25 11:01:13",
   "method": "直接抓取各站公开 RSS/Atom，不做任何 AI 生成或改写",
   "keepDays": 7,
-  "windowStart": "2026-12-16",
-  "windowEnd": "2026-12-22",
-  "carried": 37,
-  "futureSkipped": 6,
+  "windowStart": "2026-12-19",
+  "windowEnd": "2026-12-25",
+  "carried": 46,
+  "futureSkipped": 0,
   "sources": [
    {
     "id": "qbitai",
@@ -92,10 +92,10 @@
     "url": "https://www.leiphone.com/feed",
     "lang": "zh",
     "ok": true,
-    "status": "ok",
-    "count": 20,
+    "status": "error",
+    "count": 0,
     "why": null,
-    "error": null
+    "error": "HTTP 502"
    },
    {
     "id": "juejin",
@@ -136,10 +136,10 @@
     "url": "https://www.theverge.com/rss/index.xml",
     "lang": "en",
     "ok": true,
-    "status": "error",
-    "count": 0,
+    "status": "ok",
+    "count": 10,
     "why": null,
-    "error": "fetch failed"
+    "error": null
    },
    {
     "id": "deepmind",
@@ -180,10 +180,10 @@
     "url": "https://techcrunch.com/feed/",
     "lang": "en",
     "ok": true,
-    "status": "ok",
-    "count": 20,
+    "status": "error",
+    "count": 0,
     "why": null,
-    "error": null
+    "error": "fetch failed"
    },
    {
     "id": "mittr",
@@ -191,10 +191,10 @@
     "url": "https://www.technologyreview.com/feed/",
     "lang": "en",
     "ok": true,
-    "status": "error",
-    "count": 0,
+    "status": "ok",
+    "count": 10,
     "why": null,
-    "error": "fetch failed"
+    "error": null
    },
    {
     "id": "marktechpost",
@@ -224,10 +224,10 @@
     "url": "https://rss.arxiv.org/rss/cs.AI",
     "lang": "en",
     "ok": true,
-    "status": "error",
-    "count": 0,
+    "status": "ok",
+    "count": 15,
     "why": null,
-    "error": "fetch failed"
+    "error": null
    }
   ],
   "retired": [
@@ -278,117 +278,151 @@
    "rule": "每天每源≤2条防单源霸屏；有摘要优先；时间倒序。只收敛上版量，不删抓取结果。",
    "byDay": [
     {
+     "day": "2026-12-25",
+     "pool": 112,
+     "published": 15,
+     "perSrc": {
+      "oschina": 2,
+      "juejin": 2,
+      "tmtpost": 2,
+      "ithome": 2,
+      "sspai": 1,
+      "ifanr": 1,
+      "ruanyf": 1,
+      "simonwillison": 1,
+      "techcrunch": 2,
+      "theverge": 1
+     }
+    },
+    {
+     "day": "2026-12-24",
+     "pool": 99,
+     "published": 15,
+     "perSrc": {
+      "techcrunch": 2,
+      "theverge": 2,
+      "ifanr": 2,
+      "oschina": 2,
+      "tmtpost": 2,
+      "marktechpost": 1,
+      "juejin": 2,
+      "ithome": 2
+     }
+    },
+    {
+     "day": "2026-12-23",
+     "pool": 50,
+     "published": 15,
+     "perSrc": {
+      "theverge": 2,
+      "techcrunch": 1,
+      "oschina": 2,
+      "qbitai": 2,
+      "mittr": 2,
+      "ifanr": 2,
+      "simonwillison": 1,
+      "sspai": 2,
+      "openai": 1
+     }
+    },
+    {
      "day": "2026-12-22",
-     "pool": 205,
+     "pool": 42,
      "published": 15,
      "perSrc": {
       "ithome": 2,
-      "techcrunch": 2,
       "juejin": 2,
+      "techcrunch": 2,
+      "theverge": 2,
       "deepmind": 1,
-      "leiphone": 2,
+      "leiphone": 1,
       "tmtpost": 2,
-      "ifanr": 2,
-      "oschina": 2
+      "mittr": 1,
+      "oschina": 1,
+      "ifanr": 1
      }
     },
     {
      "day": "2026-12-21",
-     "pool": 40,
-     "published": 15,
-     "perSrc": {
-      "techcrunch": 3,
-      "oschina": 3,
-      "openai": 3,
-      "ifanr": 2,
-      "sspai": 2,
-      "marktechpost": 1,
-      "simonwillison": 1
-     }
-    },
-    {
-     "day": "2026-12-19",
-     "pool": 16,
-     "published": 15,
-     "perSrc": {
-      "ifanr": 3,
-      "oschina": 3,
-      "sspai": 3,
-      "marktechpost": 2,
-      "simonwillison": 2,
-      "aws-ml": 2
-     }
-    },
-    {
-     "day": "2026-12-18",
-     "pool": 33,
-     "published": 15,
-     "perSrc": {
-      "simonwillison": 2,
-      "oschina": 2,
-      "marktechpost": 2,
-      "openai": 2,
-      "ithome": 2,
-      "juejin": 2,
-      "ifanr": 2,
-      "sspai": 1
-     }
-    },
-    {
-     "day": "2026-12-17",
-     "pool": 26,
-     "published": 15,
-     "perSrc": {
-      "leiphone": 2,
-      "juejin": 2,
-      "marktechpost": 2,
-      "mittr": 2,
-      "tmtpost": 2,
-      "ifanr": 2,
-      "qbitai": 2,
-      "sspai": 1
-     }
-    },
-    {
-     "day": "2026-12-16",
-     "pool": 27,
+     "pool": 18,
      "published": 15,
      "perSrc": {
       "techcrunch": 2,
-      "marktechpost": 2,
+      "oschina": 2,
+      "openai": 2,
       "mittr": 2,
       "ifanr": 2,
-      "oschina": 2,
-      "leiphone": 2,
-      "qbitai": 2,
-      "sspai": 1
+      "sspai": 2,
+      "simonwillison": 2,
+      "marktechpost": 1
      }
     }
    ]
   },
   "stats": {
-   "total": 103,
-   "datedCount": 103,
+   "total": 102,
+   "datedCount": 102,
    "undated": 0,
    "tagDist": {
-    "模型发布": 30,
-    "研究论文": 2,
-    "模型能力": 12,
-    "开发工具": 29,
-    "政策监管": 10,
-    "商业融资": 4
+    "模型能力": 13,
+    "模型发布": 29,
+    "政策监管": 8,
+    "开发工具": 24,
+    "商业融资": 2
    },
-   "okSources": 17,
-   "deadSources": 3,
-   "futureSkipped": 6
+   "okSources": 18,
+   "deadSources": 2,
+   "futureSkipped": 0
   }
  },
  "items": [
   {
-   "title": "部分账号批量生产、投放阿尔法 T7 结构化失实内容，极狐法务部声明将启平台协查及法律处置程序",
-   "url": "https://www.ithome.com/1/045/991.htm",
-   "summary": "IT之家 12 月 22 日消息，极狐法务部今日发布严正声明，称近期发现部分网络账号围绕“极狐阿尔法 T7 缺点、通病”等问题词，在短期内集中发布大量标题和结构高度雷同的文章，并通过带有 FAQ 字样的标题，批量生产、投放结构化失实内容。极狐法务部表示，目前，公司已完成相关证据固定，并启动平台协查及法律处置程序。后续将根据调查进展，依法采取投诉、举报、发送律师函、提起诉讼等措施，坚决追究相关组织及责任主体的法律责任。IT之家附声明原文如",
-   "ts": 1797953538000,
+   "title": "相伴破亿：11 款热门 App 以创新体验回馈用户，丰富奖品邀您发掘更多鸿蒙玩法",
+   "url": "https://www.oschina.net/news/504546",
+   "summary": "鸿蒙终端设备数迎来破亿里程碑。为答谢一路相伴的用户，喜马拉雅、唯品会、美图秀秀、同程旅行、百度地图、UC浏览器、酷狗音乐、扫描全能王、QQ音乐、去哪儿旅行、QQ浏览器11款常用App基于鸿蒙能力打造的创新功能，准备了华为终端设备、会员体验卡、打车券、机票代金券等用户回馈，邀请大家体验、探索更多鸿蒙原生特色能...",
+   "ts": 1798167153000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型能力"
+   ]
+  },
+  {
+   "title": "jquick-pdf 工程竣工结算书实战",
+   "url": "https://juejin.cn/post/7722795138578219058",
+   "summary": "jquick-pdf 工程竣工结算书实战：17 行明细、负数变更与骑缝章的解法 官网示例： 真实渲染效果预览 先看效果：这一篇咱们要做出什么 大家好，这一篇咱们一起把 工程竣工结算书 PDF 这份 P",
+   "ts": 1798167094000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "具身大脑之争，中联重科把模型装进挖掘机",
+   "url": "https://www.tmtpost.com/8249409.html",
+   "summary": "快思考与机器人本体、物理场景绑定，仍需要结合硬件与实际工况开展针对性研发，这也是装备厂商研发人形机器人的价值所在。",
+   "ts": 1798166999000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "很多人学了 Go 这么久，还是没真正搞懂管道",
+   "url": "https://juejin.cn/post/7722795138578169906",
+   "summary": "如果你刚开始学 Go，大概率会被两个词吓到： goroutine channel 前者听起来像黑魔法，后者看起来像操作系统课程。 其实没那么可怕。 你可以先把 Go 管道（channel） 想象成一条",
+   "ts": 1798166877000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "消息称 Nothing Phone (4c) 手机为 TCL 60R 5G“换壳”：仅充电功率有所区别、摄像头排布方案大致相同",
+   "url": "https://www.ithome.com/1/047/325.htm",
+   "summary": "IT之家 12 月 25 日消息，Nothing 昨晚官宣了 Nothing Phone (4c) 手机，该机将于 12 月 28 日在印度发布，定位入门市场。对此，外媒 Teknovist 指出该机实为 TCL 60R 5G 手机“换壳机”，双方共享同一套硬件配置，仅充电功率有所差异，其中 Nothing Phone (4c) 支持 33W 有线充电，而 TCL 60R 5G 手机支持 10W 有线充电。此外，消息源 TechHome",
+   "ts": 1798166752000,
    "source": "IT之家",
    "sourceId": "ithome",
    "lang": "zh",
@@ -397,21 +431,512 @@
    ]
   },
   {
-   "title": "AI 订阅太贵催生算力黑市：200 美元年费账号仅卖 3 美元，初创公司损失超 4100 万美元",
-   "url": "https://www.ithome.com/1/045/990.htm",
-   "summary": "IT之家 12 月 22 日消息，随着 AI 使用成本持续上涨，围绕 AI 模型访问权限和 Token 额度的盗取、倒卖行为也催生了地下交易市场。据彭博社今日报道，科技咨询公司 Eight Arms Intelligence 最新研究显示，仅 Plati.Market 和 GGSel 这两个线上交易平台，AI 初创公司因账号倒卖遭受的损失就已至少达到 4,100 万美元（IT之家注：现汇率约合 2.75 亿元人民币），实际损失可能更高。",
-   "ts": 1797953397000,
+   "title": "绿联推出 2026 充电宝以旧换新活动：品牌老用户至高可获 50% 优惠补贴",
+   "url": "https://www.ithome.com/1/047/324.htm",
+   "summary": "IT之家 12 月 25 日消息，绿联宣布启动“2026 绿联充电宝以旧换新”活动，本次活动自即日起持续至 2027 年 1 月 24 日结束，凡持有线上购买的非 2026 新国标（执行标准：GB 47372-2026）绿联充电宝用户，凭有效购买凭证即可参与，其他品牌充电宝用户同样可参与本次活动，每位用户限参与一次。绿联表示，将根据原充电宝产品订单的实付金额区间，向品牌老用户发放对应 50% 的优惠补贴，至高可补贴 500 元（例如实付",
+   "ts": 1798166090000,
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "绿盟科技入选 Frost Radar™：AI 安全运营中心 2026，为唯一入选的中国厂商",
+   "url": "https://www.oschina.net/news/504545",
+   "summary": "近日，Frost & Sullivan发布《Frost Radar™：AI Security Operations Centers, 2026》，从全球60+家合格参与者中遴选出23家增长与创新代表，绿盟科技（NSFOCUS）成为唯一入选的中国厂商。报告围绕全生命周期平台、开放集成与跨域编排、自主工作流、可信治理、可衡量结果与行业化交付等维度评估AI SOC厂商。绿盟ASOC以智...",
+   "ts": 1798165964000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "政策监管"
+   ]
+  },
+  {
+   "title": "悦普数智：弃A转战港股，业绩却陷入停滞，成长性存疑",
+   "url": "https://www.tmtpost.com/8249946.html",
+   "summary": "经营层面，行业规模高速扩容，悦普数智的业绩却陷入停滞，同时毛利率下滑、客户数量持续流失，2025年账面盈利但经营现金流由正转负，盈利质量偏弱，成长性与造血能力均需要进一步说明。",
+   "ts": 1798165573000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": [
+    "模型能力"
+   ]
+  },
+  {
+   "title": "派早报：腾讯混元发布 Hy4.1 flash 模型等",
+   "url": "https://sspai.com/post/121513",
+   "summary": "智谱开源 GLM-5.4 AI 模型。OpenAI 升级 ChatGPT 与 Codex 声音生成能力等查看全文",
+   "ts": 1798159743000,
+   "source": "少数派",
+   "sourceId": "sspai",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "模型能力"
+   ]
+  },
+  {
+   "title": "早报｜曝京东方获批量产iPad Air OLED/OpenAI揭秘Agent用中文求婚办婚礼/高盛：明年消费电子还要涨",
+   "url": "https://www.ifanr.com/1704501?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "· 曝 SpaceX 计划在 2027 年采购约 2500 亿美元英伟达芯片 · 《白色相簿 2 Visual Enhanced》上线 Steam，首次支持简繁中文 · 追觅确认参加 CES 2027，但不设独立展台#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1798159091000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "开发工具"
+   ]
+  },
+  {
+   "title": "科技爱好者周刊（第 425 期）：数学末日",
+   "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
+   "summary": "这里记录每周值得分享的科技内容，周五发布。...",
+   "ts": 1798158106000,
+   "source": "阮一峰的网络日志",
+   "sourceId": "ruanyf",
+   "lang": "zh",
+   "tags": [
+    "模型发布"
+   ]
+  },
+  {
+   "title": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+   "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+   "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasett",
+   "ts": 1798153095000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
+   "url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+   "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+   "ts": 1798151562000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+   "summary": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware. OS3 - which it calls an \"agentic operating system\" - arriv",
+   "ts": 1798135200000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "Maven Pet tracks your dog’s vitals so you can chew them over with AI",
+   "url": "https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/",
+   "summary": "Maven Pet turns your pet's collar into a Fitbit with a chatbot.",
+   "ts": 1798130282000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "Roblox to pay $75M to settle Texas child safety lawsuit",
+   "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/",
+   "summary": "Under the terms of the settlement, Roblox must implement changes to protect children from sexual predators, inappropriate content, and other online harms.",
+   "ts": 1798126817000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": [
+    "政策监管"
+   ]
+  },
+  {
+   "title": "Aqara’s feature-rich smart thermostat is 25 percent off for today only",
+   "url": "https://www.theverge.com/gadgets/1062381/aqara-thermostat-hub-w200-lego-plum-blossom-deal-sale",
+   "summary": "If your heating bills are already climbing this winter, a smart thermostat is one way to potentially keep energy costs in check without sacrificing comfort. Aqara’s Thermostat Hub W200 is a particularly feature-packed op",
+   "ts": 1798126200000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "2027 款极氪 001 预售开启！外观六年没变，它还能靠什么赢",
+   "url": "https://www.ifanr.com/1704472?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "不换壳的第六年，极氪继续给 001 加东西。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1798126115000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Popular to-do app Things now works with ChatGPT and Claude",
+   "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+   "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+   "ts": 1798124400000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "JimuBI 积木大屏 v2.6.0 发布，AI 一句话生成仪表盘",
+   "url": "https://www.oschina.net/news/504539",
+   "summary": "项目介绍 真正的 AI 大屏来了，一句话描述需求，AI 自动生成数据大屏与仪表盘，支持对话式修改优化 :sparkles: 积木报表是一款免费的数据可视化报表工具，像搭积木一样完全在线设计。分三大模块：JimuReport 主攻复杂报表与打印，JimuBI 专注数据大屏与仪表盘可视化，JimuChatBI 提供对话式智能数据分析。 AI 智能生成：...",
+   "ts": 1798122888000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "开发工具"
+   ]
+  },
+  {
+   "title": "JimuReport v2.6.0 发布，新增树形报表与分栏打印，支持中英日三语",
+   "url": "https://www.oschina.net/news/504538",
+   "summary": "项目介绍 真正的 AI 报表来了，一句话描述需求，AI 自动生成报表与数据大屏，支持对话式修改报表；同时提供类 Excel 拖拽设计器，兼容 30 余种数据源，轻松应对各类复杂报表场景 :sparkles: 积木报表是一款免费的数据可视化报表工具，集报表、打印、大屏、仪表盘于一体，像搭积木一样完全在线设计。分两大模块：JimuRep...",
+   "ts": 1798122880000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "开发工具"
+   ]
+  },
+  {
+   "title": "三代模型，一条长线：面壁智能要把AI带进生活现场",
+   "url": "https://www.tmtpost.com/8252328.html",
+   "summary": "全球首个原生全双工全模态智能体模型MiniCPM-o 5.5正式亮相。",
+   "ts": 1798122567000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "北大国际医生落地：普通人看病的难题，有了一站式答案",
+   "url": "https://www.tmtpost.com/8250297.html",
+   "summary": "专业AI打底、专家接力护航，把“看病难”拆成可落地的服务。",
+   "ts": 1798122293000,
+   "source": "钛媒体",
+   "sourceId": "tmtpost",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost",
+   "url": "https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/",
+   "summary": "Microsoft Research released Agensh 1.5, an open-source multi-agent harness with no lead agent. At the same 96 agent-hours, 16 Claude agents reached 75.7% on 5 hard ProgramBench tasks, above a single agent, for less money",
+   "ts": 1798120758000,
+   "source": "MarkTechPost",
+   "sourceId": "marktechpost",
+   "lang": "en",
+   "tags": [
+    "模型发布",
+    "开发工具"
+   ]
+  },
+  {
+   "title": "Ubuntu 26.04 桌面故障根因更正：向日葵远程控制软件的Bug",
+   "url": "https://juejin.cn/post/7722688964080746538",
+   "summary": "12.10 Nautilus 与 portal 文件选择器再次崩溃，驱动版本未变；BAR1 Used 255/256 成为决定性证据，根因更正为 awesun_desktop 采集管线持续消耗 B",
+   "ts": 1798118337000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+   "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on. One admitted that ",
+   "ts": 1798117683000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "一句证词里只有一个词是关键：我在浏览器里做了一个靠听力破案的英语侦探游戏",
+   "url": "https://juejin.cn/post/7722686314694344767",
+   "summary": "用 wav2vec2 离线给 2509 条配音做词级对齐，跟读录音只留在本机，再处理 itch.io iframe 里存储被禁用的坑：一个浏览器英语听力推理游戏的前端实现笔记。",
+   "ts": 1798114625000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": [
+    "模型能力"
+   ]
+  },
+  {
+   "title": "抖音重拳出击：近一个月处置烟花爆竹类违规内容 5.7 万条、违规账号 720 个",
+   "url": "https://www.ithome.com/1/047/179.htm",
+   "summary": "IT之家 12 月 24 日消息，抖音今日发文称，元旦临近，平台发现部分账号以“跨年烟花”为噱头，通过短视频、直播等形式展示烟花爆竹，并使用黑话暗语、隐蔽伪装等方式将用户诱导至站外违规交易；还有账号展示使用自制发射器燃放超标类烟花爆竹、在官方禁止燃放区域燃放等危险行为，存在安全隐患，易引发模仿。对此，平台已启动专项治理行动。近一个月，平台共处置烟花爆竹类违规内容 5.7 万条、违规直播间 1300 余个、违规账号 720 个。2026 ",
+   "ts": 1798111905000,
    "source": "IT之家",
    "sourceId": "ithome",
    "lang": "zh",
    "tags": [
-    "研究论文"
+    "政策监管"
+   ]
+  },
+  {
+   "title": "红灯知道停而轮胎掉了却不知道停：特斯拉 Robotaxi 被拍到仅剩三轮行驶，一路火花带闪电",
+   "url": "https://www.ithome.com/1/047/178.htm",
+   "summary": "IT之家 12 月 24 日消息，据 Electrek 当地时间 12 月 23 日报道，一辆特斯拉 Robotaxi 无人出租车近日被拍到在左后轮轮胎完全脱落的情况下，仍继续行驶，裸露的金属轮毂与路面摩擦，一路火花四溅。涉事车辆是一辆带有 Robotaxi 标识的 Model Y，事发地点疑似位于美国佛罗里达州迈阿密市（IT之家注：《GTA》系列中罪恶都市的原型正是迈阿密）。这段视频最初由 X 用户 @TexasTSLA 于当地时间 ",
+   "ts": 1798111837000,
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "我不再养虾了，因为所有 AI 都越来越像龙虾了",
+   "url": "https://www.ifanr.com/1704413?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "龙虾的一生，AI 的一年#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1798110022000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Pikmin 4 is one of Nintendo’s best Switch games, and it’s $20 off",
+   "url": "https://www.theverge.com/gadgets/1061429/pikmin-4-nintendo-switch-2-airpods-pro-3-deal-sale",
+   "summary": "Nintendo franchises like Zelda, Mario, Donkey Kong, and Metroid get plenty of well-deserved praise, but they&#8217;re not the only ones worth checking out. To this day, Pikmin 4 stands out as one of the best Nintendo Swi",
+   "ts": 1798038942000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": [
+    "商业融资"
+   ]
+  },
+  {
+   "title": "Claude is refusing to do a ton of math now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+   "summary": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throt",
+   "ts": 1798038802000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": [
+    "模型发布"
+   ]
+  },
+  {
+   "title": "Inside Lucid’s factory, where luxury EVs and robotaxis are born side by side",
+   "url": "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/",
+   "summary": "The EV maker has shipped its first batch of commercial-ready robotaxis to California, less than 18 months after announcing its partnership with Uber and Nuro.",
+   "ts": 1798035872000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "DooTask v1.13.0 发布：支持 MCP 调用应用能力，新增权限隔离的 AI 员工与文档对比审阅",
+   "url": "https://www.oschina.net/news/504505",
+   "summary": "好久没来开源中国同步版本动态了，站内上一条记录还停在 2022 年的 v0.12.95。这几年 DooTask 一直在持续迭代（AGPL-3.0 协议，目前 GitHub 5.6k+ Star），技术栈也逐步升级到了 Laravel 13（Swoole / PHP 8.4）+ Vue 3（TypeScript / Tailwind CSS v4）+ Electron。 最近发布的 v1.13.0 以及前两周的 v1.11.0–v1.12",
+   "ts": 1798035488000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "模型能力"
+   ]
+  },
+  {
+   "title": "面向物理AI规模化落地打造基础设施 百度百舸让具身模型更快跑起来",
+   "url": "https://www.qbitai.com/2026/12/519073.html",
+   "summary": "从数据基座到统一训练，让具身模型更快跑起来",
+   "ts": 1798035035000,
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "The Download: Science&#8217;s existential AI crisis and the right to know",
+   "url": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/",
+   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. How AI is creating an existential crisis in science AI has swept acros",
+   "ts": 1798031400000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "OpenCode 主创团队开源 Blood 编程语言：无生命周期标注、无 GC、速度极快",
+   "url": "https://www.oschina.net/news/504503/blood-lang",
+   "summary": "AI 编程工具 OpenCode 背后的团队 Anomaly 开源了系统编程语言 Blood，其代码量据官方说法达 360 万行，编译器本身用 Blood 编写并自举。 Blood 定位是「为构建任何东西而生的极快速编程语言」，编译目标为原生代码和 WebAssembly，主要包括以下特性： 内存安全没有垃圾回收器，也不需要手写生命周期标注。Blood 在编译期...",
+   "ts": 1798027903000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "模型发布",
+    "开发工具",
+    "政策监管"
+   ]
+  },
+  {
+   "title": "让 ChatGPT 给你写一封年终信，可能是今年最流行的赛博算命",
+   "url": "https://www.ifanr.com/1704107?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "这个年末，AI 有话对你说#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1798023680000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "物原科技发布 TensorAxiom，推动工业仿真迈入通用物理基础模型时代",
+   "url": "https://www.qbitai.com/2026/12/519067.html",
+   "summary": "TensorAxiom 探索物理 AI 全新的 Scaling 方向，在 12 个领域的 30 项仿真任务中达到工业级精度",
+   "ts": 1798021955000,
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "lang": "zh",
+   "tags": [
+    "模型发布"
+   ]
+  },
+  {
+   "title": "Quoting Boris Cherny",
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100%, and I haven’t written a line b",
+   "ts": 1798021787000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
+   "tags": [
+    "模型发布"
+   ]
+  },
+  {
+   "title": "原厂「蝙蝠战车」！2027 款极氪 001 推出蝙蝠侠限量套装，明晚开启预售",
+   "url": "https://www.ifanr.com/1704306?utm_source=rss&utm_medium=rss&utm_campaign",
+   "summary": "坏了，路上怎么有蝙蝠侠。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+   "ts": 1798021747000,
+   "source": "爱范儿",
+   "sourceId": "ifanr",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "This astrophysicist’s techniques could reveal the very first stars",
+   "url": "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars/",
+   "summary": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic. With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan. “I ",
+   "ts": 1798020000000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "从习惯养成的视角，重新设计 2027 年的「年度计划」",
+   "url": "https://sspai.com/post/120381",
+   "summary": "目标就是用来实现的。计划就是用来完成的。查看全文",
+   "ts": 1798018290000,
+   "source": "少数派",
+   "sourceId": "sspai",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "怀旧手记｜东芝 Portege：从 3010CT 到 R500，东芝上演的两次「世界最轻薄」",
+   "url": "https://sspai.com/post/119597",
+   "summary": "从东芝到夏普，Portege 系列的定义一直未曾改变——为那些要求最薄、最轻、极致移动性的人设计。查看全文",
+   "ts": 1798008589000,
+   "source": "少数派",
+   "sourceId": "sspai",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Animating worlds",
+   "url": "https://openai.com/index/animating-worlds",
+   "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+   "ts": 1797984000000,
+   "source": "OpenAI 官方博客",
+   "sourceId": "openai",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "谷歌集中清退部分 AI Pro 违规订阅用户，黑五 99 美元优惠购买后也遭退款",
+   "url": "https://www.ithome.com/1/045/997.htm",
+   "summary": "IT之家 12 月 22 日消息，今日有大量用户反馈称，谷歌开始集中取消部分用户的 Google AI Pro 订阅，并通过原支付渠道自动退款。有用户咨询客服后得到的解释是，如果账号实际使用地区与付款资料所在地区不一致即可能触发风控机制。据蓝点网及部分网友反馈，从 12 月 22 日起，部分此前通过黑五优惠开通 Google AI Pro 的用户陆续收到谷歌发送的自动退款邮件。邮件称，用户的 Google AI Pro 订阅已被取消，此",
+   "ts": 1797955033000,
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "消息称荣耀 2nm 骁龙旗舰芯阔折叠工程机电池 7K 开头：主打“超平整无感折痕”，春节后见",
+   "url": "https://www.ithome.com/1/045/996.htm",
+   "summary": "IT之家 12 月 22 日消息，博主 @数码闲聊站 今日发文透露，某厂搭载 2nm 骁龙处理器的阔折叠工程机的电池是 7K 开头，主打超平整无感折痕，春节后见。独家信息，2nm 骁龙阔折叠工程机的电池是 7K 开头，7.6 英寸阔屏的堆叠就这样了，听说这代铰链升级比较大，主打超平整无感折痕，2nm 性能 / 新硅电池 / 2 亿全焦段影像还是有亮点，春节后见。从博主的暗示表情及评论区讨论来看，此次曝光的是荣耀品牌的阔折叠手机。据IT之",
+   "ts": 1797954876000,
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "支付系统就该这么设计（万能通用），稳的一批！",
+   "url": "https://juejin.cn/post/7721965067367170084",
+   "summary": "支付永远是一个公司的核心领域，因为这是一个有交易属性公司的命脉。那么，支付系统到底长什么样，又是怎么运行交互的呢? 抛开带有支付牌照的金融公司的支付架构，下述链路和系统组成基本上符合绝大多数支付场景。",
+   "ts": 1797954830000,
+   "source": "稀土掘金",
+   "sourceId": "juejin",
+   "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "Have your Muse talk to my Muse, and we&#8217;ll get something on the calendar",
+   "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+   "summary": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+   "ts": 1797954315000,
+   "source": "TechCrunch",
+   "sourceId": "techcrunch",
+   "lang": "en",
+   "tags": [
+    "开发工具"
+   ]
+  },
+  {
+   "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+   "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+   "summary": "The FTC filed a lawsuit with Pennsylvania and Utah on Monday against Roblox and its CEO, David Baszucki, for allegedly engaging in deceptive trade practices, deceiving parents about its safety features, and failing to pr",
+   "ts": 1797952780000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": [
+    "政策监管"
    ]
   },
   {
    "title": "Are we in the middle of the next crypto war?",
    "url": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
-   "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a longstanding fight over who controls encryption.",
+   "summary": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
    "ts": 1797951600000,
    "source": "TechCrunch",
    "sourceId": "techcrunch",
@@ -431,16 +956,14 @@
    ]
   },
   {
-   "title": "OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警",
-   "url": "https://juejin.cn/post/7722026199689543707",
-   "summary": "OpenAI内部模型EIM1的几十个智能体3天里跑偏，办婚礼、训女儿，还把芯片活推到婚礼后；更关键的是监控识出权限提升却没转人。这篇分清事实、估算与边界。",
-   "ts": 1797948715000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
+   "title": "Cheap stuff that doesn’t suck, take 4",
+   "url": "https://www.theverge.com/gadgets/1059105/cheap-gadgets-tech-under-50-controllers-chargers-bluetooth-trackers",
+   "summary": "We live in a world where there’s no shortage of inexpensive goods. Much of it is bad, but some of it isn’t. In fact, some of it is just fantastic. While we don’t deliberately seek out cheap stuff here at The Verge, it of",
+   "ts": 1797950651000,
+   "source": "The Verge",
+   "sourceId": "theverge",
+   "lang": "en",
+   "tags": []
   },
   {
    "title": "Bringing real-time security oversight to AI agents",
@@ -467,16 +990,6 @@
    ]
   },
   {
-   "title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
-   "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
-   "summary": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
-   "ts": 1797946398000,
-   "source": "TechCrunch",
-   "sourceId": "techcrunch",
-   "lang": "en",
-   "tags": []
-  },
-  {
    "title": "心衰大药II期市场预期走弱、年内股价近腰斩，信立泰拿“青苗”BD讲新故事",
    "url": "https://www.tmtpost.com/8249666.html",
    "summary": "公司年内累计跌幅约45%，而压制市场情绪的，很大一部分来自此前心衰管线JK07不及预期的II期临床数据。",
@@ -484,6 +997,16 @@
    "source": "钛媒体",
    "sourceId": "tmtpost",
    "lang": "zh",
+   "tags": []
+  },
+  {
+   "title": "The Download: The year&#8217;s worst tech and biology&#8217;s AI reckoning",
+   "url": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/",
+   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The six worst technologies of 2026 It’s time for MIT Technology Review",
+   "ts": 1797945000000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
    "tags": []
   },
   {
@@ -497,6 +1020,19 @@
    "tags": []
   },
   {
+   "title": "水果票据 FruitInvoice v1.3.0：基于 RapidOCR 与 PySide6 的纯本地离线发票识别与查重台账工具",
+   "url": "https://www.oschina.net/news/504474",
+   "summary": "一、项目背景：为什么又造一个发票 OCR 工具 财务、出纳、代账、行政在报销季经常要处理大量电子发票：全电发票 PDF、截图、扫描件、手机拍照混在一起，最终都要整理成 Excel 台账。在线 OCR 工具虽然方便，但在企业场景里有几个硬伤： 发票包含公司名、税号、金额、消费明细，上传云端存在合规与隐私风险； 批量识别通常...",
+   "ts": 1797941990000,
+   "source": "开源中国",
+   "sourceId": "oschina",
+   "lang": "zh",
+   "tags": [
+    "开发工具",
+    "政策监管"
+   ]
+  },
+  {
    "title": "REDMI Note 18 Pro Max 体验：2099 元起，涨价潮下的「好用」选择",
    "url": "https://www.ifanr.com/1703729?utm_source=rss&utm_medium=rss&utm_campaign",
    "summary": "在减法中做加法#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
@@ -504,61 +1040,6 @@
    "source": "爱范儿",
    "sourceId": "ifanr",
    "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "DeepSeek 包揽 OpenRouter 周榜前三，新模型首周调用量达 110 万亿 Token",
-   "url": "https://www.oschina.net/news/504473",
-   "summary": "根据 OpenRouter 数据测算，12 月 14 日至 20 日，OpenRouter 平台处理了 308 万亿 Token，环比增长 23.20%。其中，12 月 14 日更新的 DeepSeek V4.1 Flash 1214 首周处理 110 万亿 Token，占平台当周总量的 35.7%，排名第一。 排在它后面的是 DeepSeek 自己的旧版本：V4.1 Flash 1017 处理 50.7 万亿 Token，环比下降 .",
-   "ts": 1797939619000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "离谱！买TCL电视送爱奇艺「终身会员」结果12年失效，客服称电视超出「安全使用期限」；DeepSeek将向普通用户收费；黄仁勋向全体员工致歉",
-   "url": "https://www.leiphone.com/category/zaobao/ngK1a9he9WQ7bCc5.html",
-   "summary": "要闻提示1.买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”2.DeepSeek 将首次向普通用户收费，但不是包月3.美参议院通过史上最严AI芯片出口管制法案，中方回应坚决反对4.魅族前高管李楠放话：烧几万美元Token就能写出华为鸿蒙系统5.每月收几百块其实挺难！李斌称智驾含在车价里在国内沟通更简单6.阿里、字节和腾讯正推动缩减与三星和SK海力士的长期内存芯片合同7.黄仁勋发布年终信向全体员工道歉",
-   "ts": 1797938400000,
-   "source": "雷峰网",
-   "sourceId": "leiphone",
-   "lang": "zh",
-   "tags": [
-    "模型发布",
-    "政策监管"
-   ]
-  },
-  {
-   "title": "移远开发者专访 | 物联之外，静待花开",
-   "url": "https://www.oschina.net/news/504472",
-   "summary": "活泼、沉稳，看似两个相斥的词，同时出现在眼前这位孩子身上——她叫沈欣雨，重庆智能工程职业学院大二在读，也是物联网设计国赛“智能铁路除冰巡检系统”的作者。 她说，有时真的很羡慕那些周末可以和小姐妹、小男友一起逛街的同学，校实训室的灯，往往亮着孤独。 “但当我们将作品最终递交给组委会后，那一晚的牛油火锅...",
-   "ts": 1797937275000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
-   "url": "https://www.ifanr.com/1703628?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "Kimi：我斩杀我自己#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797933697000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "US states secure $59M from AT&#038;T after dual breaches exposed millions of customers&#8217; data",
-   "url": "https://techcrunch.com/2026/12/21/us-states-secure-59m-from-att-after-dual-breaches-exposed-millions-of-customers-data/",
-   "summary": "Some 43 U.S. attorneys general secured millions for consumers following TechCrunch's reporting into one of two AT&#038;T data breaches in 2024.",
-   "ts": 1797865000000,
-   "source": "TechCrunch",
-   "sourceId": "techcrunch",
-   "lang": "en",
    "tags": []
   },
   {
@@ -598,20 +1079,6 @@
    ]
   },
   {
-   "title": "cc4g v0.4.0 发布，Web图形化AI工作台",
-   "url": "https://www.oschina.net/news/504440",
-   "summary": "cc4g v0.4.0 更新说明 cc4g是一个图形化工作台，本身不提供AI模型服务——AI能力来自Claude Code / Codex / OpenCode 这些AI编程引擎，需要你已有的账号或 第三方模型供应商。 支持在线安装Node.js、Claude Code、Codex、OpenCode，新手也能操作，简化AI引擎集成/部署。 ✨ 新功能 使用统计 设置菜单新增「使用统计」： ...",
-   "ts": 1797862594000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "模型发布",
-    "模型能力",
-    "开发工具"
-   ]
-  },
-  {
    "title": "Introducing OpenAI Voyager",
    "url": "https://openai.com/index/voyager",
    "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
@@ -624,16 +1091,14 @@
    ]
   },
   {
-   "title": "Introducing OpenAI Voyager",
-   "url": "https://openai.com/index/voyager",
-   "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-   "ts": 1797861600000,
-   "source": "OpenAI 官方博客",
-   "sourceId": "openai",
+   "title": "The Download: AI&#8217;s hidden methane problem and our hunt for young innovators",
+   "url": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35/",
+   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. The shocking methane math of the data center boom In the race to secur",
+   "ts": 1797858600000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
    "lang": "en",
-   "tags": [
-    "模型发布"
-   ]
+   "tags": []
   },
   {
    "title": "GPT-Live-1.2 上线：支持全双工视频，能同时听、说、看的全新语音模型",
@@ -658,6 +1123,16 @@
    "tags": [
     "模型能力"
    ]
+  },
+  {
+   "title": "The six worst technologies of 2026",
+   "url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/",
+   "summary": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026. The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the st",
+   "ts": 1797847200000,
+   "source": "MIT Technology Review",
+   "sourceId": "mittr",
+   "lang": "en",
+   "tags": []
   },
   {
    "title": "派评 | 近期值得关注的 App",
@@ -696,6 +1171,16 @@
    "ts": 1797832800000,
    "source": "OpenAI 官方博客",
    "sourceId": "openai",
+   "lang": "en",
+   "tags": []
+  },
+  {
+   "title": "Fetching and streaming user-provided URLs with safehttpx",
+   "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
+   "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request",
+   "ts": 1797828900000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
    "lang": "en",
    "tags": []
   },
@@ -887,28 +1372,6 @@
    "tags": []
   },
   {
-   "title": "BaaS 17.08 万起！全新蔚来 ET5T 又能装又能野，要抢 SUV 饭碗了",
-   "url": "https://www.ifanr.com/1703642?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "集大成之作。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797695725000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "Z-BlogPHP 官方 AI 开发技能公测",
-   "url": "https://www.oschina.net/news/504405",
-   "summary": "现在用 AI 写代码的人越来越多。想给网站加个小功能，跟 AI 说几句，它就能给出一版代码。省事，但也有麻烦：AI 并不了解 Z-BlogPHP 的规矩。它写出来的插件，文件可能放错位置，数据库写法可能不安全，目录结构跟应用中心的要求对不上。站长拿到手还得自己改，新手往往改不动。 我们做了一件事：把官方文档、源码和社区...",
-   "ts": 1797688177000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "政策监管"
-   ]
-  },
-  {
    "title": "Z-BlogPHP 官方 AI 开发技能公测",
    "url": "https://www.oschina.net/news/504405",
    "summary": "现在用 AI 写代码的人越来越多。想给网站加个小功能，跟 AI 说几句，它就能给出一版代码。省事，但也有麻烦：AI 并不了解 Z-BlogPHP 的规矩。它写出来的插件，文件可能放错位置，数据库写法可能不安全，目录结构跟应用中心的要求对不上。站长拿到手还得自己改，新手往往改不动。 我们做了一件事：把官方文档、源码和社区...",
@@ -931,18 +1394,6 @@
    "tags": [
     "模型发布",
     "模型能力",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "从一个人的创新，到一群人的共创：鸿蒙开发者的 1 亿台新起点",
-   "url": "https://sspai.com/post/121048",
-   "summary": "过去几年，围绕鸿蒙生态的讨论，大多集中在两个问题上——有多少人在使用鸿蒙，又有多少应用完成了鸿蒙适配。放在鸿蒙独立发展之初，这两个问题几乎决定了一个新兴操作系统能否站稳脚跟。用户在意的是换一部手机之后 ...查看全文",
-   "ts": 1797685200000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": [
     "开发工具"
    ]
   },
@@ -1028,6 +1479,18 @@
    ]
   },
   {
+   "title": "datasette-open-data-search 0.1a0",
+   "url": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+   "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video. Tags: datasette",
+   "ts": 1797623686000,
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "lang": "en",
+   "tags": [
+    "模型发布"
+   ]
+  },
+  {
    "title": "Introducing GLM 5.4 on Amazon Bedrock",
    "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
    "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI",
@@ -1051,516 +1514,15 @@
    "tags": []
   },
   {
-   "title": "datasette-unsafe-root-for-all 0.1a0",
-   "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
-   "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @hookimpl def actor_from_request(): return {\"id\": \"root\"} I found myself want",
-   "ts": 1797608017000,
+   "title": "ijson-pyodide 3.6.0.post1",
+   "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+   "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until ",
+   "ts": 1797615039000,
    "source": "Simon Willison",
    "sourceId": "simonwillison",
    "lang": "en",
    "tags": [
     "模型发布"
-   ]
-  },
-  {
-   "title": "wlnmp 更新日志 261218（PHP 安全更新）",
-   "url": "https://www.oschina.net/news/504398",
-   "summary": "wlnmp 一键安装包 261218 更新内容如下： （更新）php8.2.37、php8.3.38、php8.4.29、php8.5.14 关于 wlnmp 从 2019 年初开始维护 wlnmp 一键安装包这个项目，起初只是为了在日常运维过程中，可以快速的部署 lnmp 服务。wlnmp 已支持国产龙蜥 AnolisOS、OpenCloudOS、欧拉 OpenEuler 系统等。 wlnmp 一键安装包基于上游开...",
-   "ts": 1797606668000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "政策监管"
-   ]
-  },
-  {
-   "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model",
-   "url": "https://www.marktechpost.com/2026/12/18/google-deepmind-embeddinggemma-for-biomedicine-open-medical-embedding-model/",
-   "summary": "Google DeepMind released EmbeddingGemma for Biomedicine, an open 740M-parameter embedding model (440M active) that maps medical images, clinical text and single-cell data into 1 space, beating MedSigLIP on 26 of 27 tasks",
-   "ts": 1797605008000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "模型发布"
-   ]
-  },
-  {
-   "title": "知语言（zhi）首发：从零自研全中文系统级编程语言，支持无限自举、裸机与多后端",
-   "url": "https://www.oschina.net/news/504397",
-   "summary": "大家好，今天正式在开源中国发布 知语言（zhi），一款手写全套编译链路、不依赖 LLVM 的全中文系统编程语言。项目托管在 Gitee，由位中原独立开发，当前基线版本 0.0.62，语言规范 1.0 冻结。 很多人听到 “中文编程” 第一反应就是： 换皮、玩具、没有底层能力。知语言从立项之初就避开这条老路：它不是把 C 的关键字翻...",
-   "ts": 1797596691000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "模型发布",
-    "模型能力",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Leaving Kilo Code? 5 AI Coding Agents Developers Are Switching To",
-   "url": "https://www.marktechpost.com/2026/12/18/leaving-kilo-code-5-ai-coding-agents-developers-are-switching-to/",
-   "summary": "Kilo Code's v7 rewrite left some users rolling back to v5. Here are 5 maintained alternatives, with verified licenses, prices and trade-offs. The post Leaving Kilo Code? 5 AI Coding Agents Developers Are Switching To app",
-   "ts": 1797595124000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "url": "https://openai.com/index/human-oversight-of-ai-research",
-   "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-   "ts": 1797593400000,
-   "source": "OpenAI 官方博客",
-   "sourceId": "openai",
-   "lang": "en",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Quoting Hang Xu",
-   "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
-   "summary": "Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...] Instead of deciding",
-   "ts": 1797581031000,
-   "source": "Simon Willison",
-   "sourceId": "simonwillison",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "How we built Intelligent UI in ChatGPT",
-   "url": "https://openai.com/index/how-we-built-intelligent-ui",
-   "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-   "ts": 1797580800000,
-   "source": "OpenAI 官方博客",
-   "sourceId": "openai",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "ChatGPT 智能体 Dots 登陆苹果 Apple Watch",
-   "url": "https://www.ithome.com/1/043/973.htm",
-   "summary": "IT之家 12 月 18 日消息，今年 9 月，OpenAI 推出新型常驻 AI 智能体 Dots，可全天候为用户工作。本月早些时候，Dots 向全球 ChatGPT Plus 订阅用户开放，个人 AI 智能体的最低使用成本也从每月 200 美元（IT之家注：现汇率约合 1,343 元人民币）降至 20 美元（现汇率约合 134.3 元人民币）。今天（18 日）上午，OpenAI 宣布为 Dots 带来多项更新，重点改善苹果生态用户的使",
-   "ts": 1797567091000,
-   "source": "IT之家",
-   "sourceId": "ithome",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "B站 X 昇腾：为多语言情感语音模型 IndexTTS 2.5 训练提效",
-   "url": "https://juejin.cn/post/7720151342279589930",
-   "summary": "让每一段声音更高效地生成，也让每一次训练更充分地发生在昇腾AI算力之上。 这需要模型算法、语音数据、NPU 算子和分布式系统共同向前，而不是任何单一环节的孤立优化。",
-   "ts": 1797566512000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "同时跑 4 个 AI Agent 后，我才发现最先不够用的是屏幕",
-   "url": "https://juejin.cn/post/7720206215184007206",
-   "summary": "4 个 AI Agent 同时运行，3:2 的屏幕能带来多少提升？从多窗口分区、代码可视行数，到强光下的屏幕反光、深夜编码和多设备连接，分享明基 RD280UG 一个多月的实际使用体验。",
-   "ts": 1797566127000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "湖北重拳整治涉企网络黑嘴：一批 AI 造假抹黑、恶意拉踩账号依法遭罚",
-   "url": "https://www.ithome.com/1/043/946.htm",
-   "summary": "IT之家 12 月 18 日消息，“网信湖北”公众号今天（12 月 18 日）公布了“清朗荆楚 · 优化营商网络环境整治恶意炒作涉企信息”专项行动治理成果，有关部门处置了一批侵害企业合法权益的违法违规账号，具体部分案例通报如下：案例一：抖音账号“旧 ** 口”借助 AI 技术炮制传播某车企汽车事故视频，贬损企业产品质量，抹黑企业形象声誉。该账号已被依法依约关闭。案例二：抖音账号“** 科技”、新浪微博账号“京 * 数码 *”发布攻击贬损",
-   "ts": 1797566117000,
-   "source": "IT之家",
-   "sourceId": "ithome",
-   "lang": "zh",
-   "tags": [
-    "模型发布",
-    "政策监管"
-   ]
-  },
-  {
-   "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
-   "url": "https://www.ifanr.com/1701933?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "Use agents. Have agency.#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797563230000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "页问 Tabbit 深度体验：好看的皮囊，实用的全能 AI 工作台",
-   "url": "https://www.ifanr.com/1702137?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "一个既懂你审美，又懂你需求的 AI 工作台#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797562811000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "11月音乐精选：听这6张专辑，开启新的缘分",
-   "url": "https://sspai.com/post/120946",
-   "summary": "编者注：2026年我们将重启少数派音乐推荐栏目FM3.14，特邀资深音乐从业者及爱好者为大家推荐优质的华语独立、流行音乐，今年我们也很荣幸邀请到老朋友飞傲，为本栏目冠名。飞傲目前拥有品牌以音乐发烧友为 ...查看全文",
-   "ts": 1797562129000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "刚刚，Anthropic 整活 Harness，发现删掉 80% 提示词后，Agent 却越来越聪明",
-   "url": "https://www.leiphone.com/category/ai/hQNzaxaePg1yrYaL.html",
-   "summary": "1000 个 Agent 自建五张 SQL 协作表，共享任务与工作笔记，完成证明的输出 Token 仅为此前方案的三分之一。 作者丨郑佳美 编辑丨岑 峰 刚刚，Anthropic 公开了一个很大胆的实验：他们把 1000 个 Agent 放进同一个任务环境，不给它们现成的协作平台，让它们自己建立一套团队管理系统。30 小时后，这支团队累计完成 36612 次数据库写入和 311734 次读取，整个项目的输出 Token 用量降到了此前方",
-   "ts": 1797523020000,
-   "source": "雷峰网",
-   "sourceId": "leiphone",
-   "lang": "zh",
-   "tags": [
-    "开发工具"
-   ]
-  },
-  {
-   "title": "工程实践 互斥锁先查后写仍会双赢",
-   "url": "https://juejin.cn/post/7720098273212858422",
-   "summary": "防并发的脚本写久了，很容易产生一种错觉：只要加了锁，重复执行就被解决了。最近复查发布值守的 _runlock.py，我发现它虽然叫运行锁，获取锁的核心却是两步——先 status() 看有没有人持有，",
-   "ts": 1797522514000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": [
-    "模型发布"
-   ]
-  },
-  {
-   "title": "Perplexity Releases Hydra 1 Flash, a 321B Open-Weight Research Model",
-   "url": "https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/",
-   "summary": "Perplexity has released Perplexity Hydra 1 Flash, an open-weight model for web research. It can work alone or as a team of agents sharing the same weights. For developers, the draw is cost: Vals AI measured $0.09 per leg",
-   "ts": 1797516873000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "模型发布",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "——基于 Rokid AIUI 的 AR 自然语言任务面板",
-   "url": "https://juejin.cn/post/7720116681594912783",
-   "summary": "一、项目简介 解决什么问题。 眼镜是最适合\"说出来\"的设备，却也是最难\"看和改\"的设备。Rokid Glasses 是一块 480×352 的单绿色透明显示屏，没有触摸屏，能用的输入只有两种：对着它说",
-   "ts": 1797516613000,
-   "source": "稀土掘金",
-   "sourceId": "juejin",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "The Download: AI&#8217;s year in 10 charts and China&#8217;s grip on rare earths",
-   "url": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/",
-   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. These 10 charts show what changed in AI in 2026 It’s been a crazy year",
-   "ts": 1797513000000,
-   "source": "MIT Technology Review",
-   "sourceId": "mittr",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "Physical Intelligence Fuels the Satellite Internet Boom, But Security Risks Remain",
-   "url": "https://www.tmtpost.com/8245002.html",
-   "summary": "Over the next 5–10 years, as the low-altitude economy’s market size grows from RMB 1.5 trillion to RMB 3.5 trillion, what will determine whether this network is truly usable won’t be the number of satellites, but the abi",
-   "ts": 1797511748000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "XCD 1,7/65E 评测：从哈苏新一代「镜皇」，看到中画幅摄影的未来",
-   "url": "https://www.ifanr.com/1701692?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "接下来哈苏大概率会补齐定焦大三元 E 系列镜头；而尚未榨干的性能或许意味着下一代机身的连拍、对焦性能会再进一步。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797510096000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": [
-    "模型能力"
-   ]
-  },
-  {
-   "title": "为什么模型总在「大智」与「大傻」之间反复横跳？",
-   "url": "https://www.ifanr.com/1701882?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "天才与疯子只有一线之隔#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797510065000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "China's Top Express Delivery Giant SF Express Testing Morphi Robot in Warehouse",
-   "url": "https://www.tmtpost.com/8244961.html",
-   "summary": "China's leading logistics and express delivery company SF Express has engaged with a few Chinese embodied intelligence companies, pursuing different technological paths.",
-   "ts": 1797508505000,
-   "source": "钛媒体",
-   "sourceId": "tmtpost",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "多拿 1530 万不要，Character.AI 为什么不卖给孙割？",
-   "url": "https://www.leiphone.com/category/yanxishe/d0yVULkXQiJP3A2N.html",
-   "summary": "AI公司破产，用户数据正面临合规红线问题 作者丨高允毅 编辑丨岑 峰 在币圈总是“割人”的“孙割”孙宇晨，这一次被人挡在了门外。昨天，据路透社报道，曾经的硅谷 AI 明星、海外“AI 陪伴赛道”鼻祖 Character.AI 的破产拍卖终于尘埃落定。孙宇晨支持的 Blackrand 曾报出4000万美元的全场最高价，却被取消竞标资格。最终，Character.AI宁可少赚1530万美元，以2470万美元的价格，把用户与聊天机器人业务卖给",
-   "ts": 1797507480000,
-   "source": "雷峰网",
-   "sourceId": "leiphone",
-   "lang": "zh",
-   "tags": [
-    "政策监管"
-   ]
-  },
-  {
-   "title": "Why is the world so worried about China’s control of rare earths?",
-   "url": "https://www.technologyreview.com/2026/12/17/1153529/rare-earth-metals-china/",
-   "summary": "Leaders from the world’s largest economies met this week at the G20 summit, where they discussed huge topics like the war in Ukraine and how to govern artificial intelligence. Also on the agenda? Dysprosium. That’s right",
-   "ts": 1797505200000,
-   "source": "MIT Technology Review",
-   "sourceId": "mittr",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "迈向物理 AI 时代：威云创达探索空间智能与算力协同新路径",
-   "url": "https://www.qbitai.com/2026/12/517786.html",
-   "summary": "威云创达以空间智能与异构算力底座支撑物理AI落地",
-   "ts": 1797501611000,
-   "source": "量子位",
-   "sourceId": "qbitai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "AIROB消费级四足机器人Brio首次公开亮相",
-   "url": "https://www.qbitai.com/2026/12/517780.html",
-   "summary": "赛力斯旗下物理AI品牌AIROB的消费级四足机器人——Brio，首次公开亮相",
-   "ts": 1797500986000,
-   "source": "量子位",
-   "sourceId": "qbitai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "TypeSafe AI Releases Jev 1.16 Decision Model With 24-Month Support",
-   "url": "https://www.marktechpost.com/2026/12/17/typesafe-ai-jev-1-16-decision-model-long-term-support/",
-   "summary": "TypeSafe AI has released Jev 1.16, a decision model guaranteed through at least December 16, 2028. It adds workspaces, HIPAA support and a US-only endpoint, at $0.021 per 1M input tokens until December 31. The post TypeS",
-   "ts": 1797499517000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "模型发布"
-   ]
-  },
-  {
-   "title": "你的隐私你做主，所有人都应该知道的 iPhone 隐私保护技巧",
-   "url": "https://sspai.com/post/99910",
-   "summary": "这篇文章整理了一些能够让你更好地保护 iPhone 数据和隐私安全的技巧，希望能对你有所帮助。查看全文",
-   "ts": 1797499085000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": [
-    "政策监管"
-   ]
-  },
-  {
-   "title": "Ramp’s valuation nearly doubles in 6 months with $3B raise",
-   "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
-   "summary": "Ramp is raising $3 billion at a $78 billion valuation, its third fundraise this year, to expand its financial operations platform and growing suite of AI tools.",
-   "ts": 1797436498000,
-   "source": "TechCrunch",
-   "sourceId": "techcrunch",
-   "lang": "en",
-   "tags": [
-    "商业融资"
-   ]
-  },
-  {
-   "title": "Amazon&#8217;s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
-   "url": "https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer/",
-   "summary": "The $499.99 smart display combines shared calendars and tasks with conversational AI, smart home controls, and streaming entertainment.",
-   "ts": 1797435822000,
-   "source": "TechCrunch",
-   "sourceId": "techcrunch",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "Google Releases Lyria 4: Music Model With Stem Edits and 5-Minute Songs",
-   "url": "https://www.marktechpost.com/2026/12/16/google-lyria-4-music-model-stem-editing/",
-   "summary": "Google Lyria 4 is a music model that edits sections, stems and lyrics without regenerating the whole song. It creates tracks of up to 5 minutes and costs $0.10 per request in the Gemini API. The post Google Releases Lyri",
-   "ts": 1797434874000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "模型发布",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "The Download: The internet&#8217;s bot takeover and introducing AI @ Work",
-   "url": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work/",
-   "summary": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. Bots have taken over the internet. The data confirms it.&#160; The int",
-   "ts": 1797430200000,
-   "source": "MIT Technology Review",
-   "sourceId": "mittr",
-   "lang": "en",
-   "tags": [
-    "模型发布"
-   ]
-  },
-  {
-   "title": "Bots have taken over the internet. The data confirms it",
-   "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-   "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.&#160; That&#8217;s the headline finding from the latest year",
-   "ts": 1797429600000,
-   "source": "MIT Technology Review",
-   "sourceId": "mittr",
-   "lang": "en",
-   "tags": []
-  },
-  {
-   "title": "《复联 5》口碑出炉，看电影前你需要知道这些｜附影院指南",
-   "url": "https://www.ifanr.com/1701988?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "你今日睇咗未？#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797429015000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "Go Port Forward 全新v2.0.0发布",
-   "url": "https://www.oschina.net/news/504357",
-   "summary": "Go Port Forward 自v1发布以来，陆陆续续收到很多网友们的建议，经过层层筛选，我们重新设计和实现了v2版本。因为个人资源有限，可能还有很多功能测试不到位的地方，欢迎大家提出 issues ，同时也欢迎爱玩的朋友PR。 v2.0.0 — 2026-12-16 Go Port Forward 2.0.0 是一次完整重构版本：管理面迁移到 Vue 3 + Tailwind CSS...",
-   "ts": 1797428502000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "模型发布"
-   ]
-  },
-  {
-   "title": "Verre 0.7.3 发布，新增原生会话管理、GPU 语音识别与弱网远程压缩分页",
-   "url": "https://www.oschina.net/news/504356",
-   "summary": "开源 AI 编程命令行客户端 Verre 已发布 0.7.3（涵盖 0.6.8 至 0.7.3 多轮更新）。Verre 基于 Rust 和系统原生 WebView（Tauri 2），主程序约 14 MB，无需 Electron 或 Node 运行时，可在同一窗口使用本机已安装并登录的 Claude Code、Codex 及 20 种内置 ACP 编程代理，也支持自定义 ACP 工具。Verre 不注入系统提示词或...",
-   "ts": 1797428446000,
-   "source": "开源中国",
-   "sourceId": "oschina",
-   "lang": "zh",
-   "tags": [
-    "模型发布",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "Ray7 702EMB宁德版上市售13.47万元，13万级华系超级纯电轿车再进阶",
-   "url": "https://www.leiphone.com/category/industrynews/FsI7MgeziPP39xPv.html",
-   "summary": "新能源车上堆料不难，难的是让用户真正受益。12月16日，埃安超级纯电轿车Ray7推出702后驱EMB宁德版，上市限时价13.47万元，以芯片级驱制融合架构、EMB全电线控制动、DriveONE多合一电驱与iTrack智能扭矩控制系统四项核心技术，把驾控乐趣与安全余量一次给足，进一步拓宽13万级纯电轿车的体验边界。以技术赋能，带来十分尽兴交付以来，Ray7的续航表现经受住了真实场景检验：日常轻松跑出“9字头”电耗，全民挑战赛中最低跑出8.",
-   "ts": 1797425520000,
-   "source": "雷峰网",
-   "sourceId": "leiphone",
-   "lang": "zh",
-   "tags": [
-    "政策监管",
-    "商业融资"
-   ]
-  },
-  {
-   "title": "碎纸机不再安全？20 分钟还原私密文件残渣，GPT-6.3 Astra 突破了什么？",
-   "url": "https://www.leiphone.com/category/yanxishe/BPJtVL91lHdiSlPp.html",
-   "summary": "原生多模态的强大，从 “看到什么”，进化到 “还原发生了什么”。 作者丨高允毅 编辑丨岑 峰 这两天，GPT-6.3 Astra 的各类实测在全网刷屏，其中流量最高的“ AI 还原碎纸机碎片”的实验，有 2420 万播放量。做实验的博主叫 Thijs Simonian，斯坦福计算机系毕业，曾在 OpenAI 机器人部门任职，主导过不少出圈的 AI 物理交互实验，是一个技术流。他准备了四份完全不同的文件，一张金毛犬照片、一张美国社会安全卡",
-   "ts": 1797421140000,
-   "source": "雷峰网",
-   "sourceId": "leiphone",
-   "lang": "zh",
-   "tags": [
-    "模型能力",
-    "政策监管"
-   ]
-  },
-  {
-   "title": "NVIDIA Releases Nemotron 3.5 Decision, an Open 8B Model for AI Agents",
-   "url": "https://www.marktechpost.com/2026/12/16/nvidia-nemotron-3-5-decision-open-8b-model/",
-   "summary": "NVIDIA has released Nemotron 3.5 Decision, an open 8B decision model for AI agents. It returns a probability for each option in 1 forward pass and scores 66 on the Artificial Analysis Decision Index. The post NVIDIA Rele",
-   "ts": 1797419047000,
-   "source": "MarkTechPost",
-   "sourceId": "marktechpost",
-   "lang": "en",
-   "tags": [
-    "模型发布",
-    "开发工具"
-   ]
-  },
-  {
-   "title": "花钱实测完谷歌Nano Banana 3拆图层：抱歉，这次还是国产更能打",
-   "url": "https://www.qbitai.com/2026/12/517585.html",
-   "summary": "早4个月的RabbitVis：能拆122层，还省一半钱",
-   "ts": 1797417752000,
-   "source": "量子位",
-   "sourceId": "qbitai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "9.99 万元起！第三代秦 PLUS EV 上市，比亚迪想撕掉「网约车」标签",
-   "url": "https://www.ifanr.com/1702212?utm_source=rss&utm_medium=rss&utm_campaign",
-   "summary": "除了便宜，秦 PLUS 还拿出了别的东西。#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-   "ts": 1797416547000,
-   "source": "爱范儿",
-   "sourceId": "ifanr",
-   "lang": "zh",
-   "tags": [
-    "商业融资"
-   ]
-  },
-  {
-   "title": "百曜科技亮出AI虚拟细胞“登月”计划：打造生命科学版EDA",
-   "url": "https://www.qbitai.com/2026/12/517538.html",
-   "summary": "AI虚拟细胞有望成为“Bio-EDA”中的核心仿真和预测引擎之一。",
-   "ts": 1797414208000,
-   "source": "量子位",
-   "sourceId": "qbitai",
-   "lang": "zh",
-   "tags": []
-  },
-  {
-   "title": "有关后量子加密，你值得了解的这些事",
-   "url": "https://sspai.com/prime/story/post-quantum-migration-under-the-hood",
-   "summary": "在此前的《向后量子密码学的提前迁移》中，我们介绍了最近AI在数学研究上的进展，如何打乱了密码学界原本为应对量子计算而制定的迁移计划。本文中，我们继续这个话题，从一次具体的上网经历出发，聊聊这些变化和你 ...查看全文本文为会员文章，出自《单篇文章》，订阅后可阅读全文。",
-   "ts": 1797405781000,
-   "source": "少数派",
-   "sourceId": "sspai",
-   "lang": "zh",
-   "tags": [
-    "研究论文"
    ]
   }
  ]

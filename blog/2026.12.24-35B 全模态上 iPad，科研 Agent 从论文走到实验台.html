@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="12 月 24 日有两条消息，看起来不在一条线上。钛媒体报道面壁发布 MiniCPM-o 5.5，把 35B 全模态模型跑上 iPad。量子位报道北大系团队推出科研 Personal Agent Fili，并开源 RSI">
+<meta name="keywords" content="模型能力,白驹">
+<title>35B 全模态上 iPad，科研 Agent 从论文走到实验台 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>35B 全模态上 iPad，科研 Agent 从论文走到实验台</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-24 · 白驹 · 模型能力</p>
+</header>
+<p>12 月 24 日有两条消息，看起来不在一条线上。钛媒体报道面壁发布 MiniCPM-o 5.5，把 35B 全模态模型跑上 iPad。量子位报道北大系团队推出科研 Personal Agent Fili，并开源 RSI4S-Bench。</p>
+<p>一条往设备的更深处走，一条往任务的更远处走。放在同一天读，反而能看出端侧与自主性正在互相推着往前。</p>
+<p>先看端侧。报道把两条旧路线摆得很清楚。Skydive 偏向桌面视觉，语音交互难做。GPT-Live 是纯前端透传，高度依赖后端。MiniCPM-o 5.5 想做的，是把视觉和语音合到一台设备上。</p>
+<p>这条路线吸引人的地方，不是「35B」这个数字。是视觉输入、语音交互和本地执行终于能落在同一个设备里。延迟不用绕一圈云端，数据也少一次外发。</p>
+<p>代价同样直白。iPad 的内存带宽和散热都摆在那里，35B 能跑起来，和跑得稳、跑得久，是两回事。媒体口径讲的是「跑上」，不是「量产体验」。</p>
+<p>再看科研 Agent。Fili 覆盖从论文追踪到实验台执行的链路，还把 RSI4S-Bench 一并开源。愿意放基准，说明团队接受被别人拿尺子量。</p>
+<p>科研任务的难点，和聊天不一样。摘要写得漂亮不算数，假设能不能证伪才算数。实验跑不出来，要能回到假设检查变量，而不是换个说法再生成一遍。</p>
+<p>递归自我改进这个词很容易被读歪。它不等于模型自己给自己打分然后越变越强。更靠谱的理解，是让 Agent 在限定任务里根据反馈调整步骤，并把调整过程留痕。</p>
+<p>所以看 RSI4S-Bench，重点不是榜单第一名是谁。要盯的是两列：改进有没有越过预设边界，实验能不能被第三方重跑。缺了这两列，再高的分也难当证据。</p>
+<p>再补一层现实约束。端侧模型要常驻，就得和相册、备忘录、文件系统打交道。这些权限一旦放开，错误操作的代价远高于云端一次失败请求。所以端侧不只要量内存，还要量权限边界清楚不清楚。</p>
+<p>同理，科研 Agent 接实验台之前，也得先把「只读」和「可写」分开。读文献可以放开，改参数、下指令必须留人工确认。顺序反了，自主性越强，回滚越难。</p>
+<p>把两条消息合起来，我的判断是：端侧提供的是可控的执行环境，Agent 提供的是可延展的任务链。两者接上，才谈得上「设备替人跑完一段完整工作」。</p>
+<p>端侧全模态最合适的场景，其实是短时、离线、带环境输入的任务。比如在现场拍一张图，立刻口述补两句，让设备当场给出要点。这类任务不需要长链路推理，却最怕把照片和语音先传到别处再等回复。</p>
+<p>但它也有硬边界。平板连续跑 35B，热节流几小时后会不会降速，报道没有给数据。电池、内存占用和后台留存，都得自己拿目标机型实测。把「能跑上」直接读成「能全天挂着」，是最常见的误判。</p>
+<p>回到 RSI4S-Bench。开源基准的价值，在于把「递归自我改进」拆成可对照的题。后续看这类榜单，建议同时看失败样例：哪一步越界，哪一步把假设偷换成了结论。只报成功率的榜单，说服力有限。</p>
+<p>端侧和云端不必二选一。更稳的分工是：短时感知、隐私敏感、要求即时反馈的部分留在设备，长链路推理和跨库检索交给云端。边界画在数据类型上，比画在模型参数量上更不容易返工。</p>
+<p>科研 Agent 这一侧，留痕要求还要更严。每跑一步实验，代码版本、参数、随机种子和输入数据集都得记下来。否则所谓「自我改进」只是换了个说法产出新结果，别人拿不到同一份起点，复现就无从谈起。</p>
+<p>给普通用户一份能直接用的验收清单，其实就三项：能不能在断网时完成核心动作，能不能在出错时说清原因，能不能把结果导出交给下一步。三项都过，端侧与 Agent 的组合才算真的可用，而不是停在发布图里。</p>
+<p>对做本地工具的人，今天可以落一个很具体的动作。挑一个自己常用的小任务，先量设备可用内存和首字延迟，再量一次任务从开始到可复核结果的总耗时。</p>
+<p>数字摆出来，端侧到底值不值得上、Agent 到底省没省事，就不用靠发布会口径来猜了。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

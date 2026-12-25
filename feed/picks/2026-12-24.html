@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日观察 · 12 月 24 日三件事：交互性内建进模型、35B 全模态跑上 iPad，以及科研 Agent 走到实验台 · 白驹 ccowork</title>
+<meta name="description" content="12 月 24 日三件事：交互性内建进模型、35B 全模态跑上 iPad，以及科研 Agent 走到实验台。全部标注来源，可点回原文。">
+<link rel="canonical" href="https://ccoworkbaiju.cn/feed/picks/2026-12-24.html">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/theme-cloud.css?v=20261217a">
+<link rel="stylesheet" href="/site-nav.css">
+<link rel="stylesheet" href="/design-norms.css?v=20261030b">
+<link rel="stylesheet" href="/site-redesign.css?v=20261217a">
+<link rel="stylesheet" href="/site-page.css?v=20261030b">
+<link rel="stylesheet" href="/siteframe.css?v=20261029b">
+<style>
+article.merged-content{max-width:1080px!important}
+.fk-wrap{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.fk-hero{margin:0 0 26px}
+.fk-date{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#7048d0;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.26);padding:5px 14px;border-radius:999px;margin-bottom:15px}
+[data-theme="deep"] .fk-date{color:#c4a6ff;background:rgba(196,166,255,.1);border-color:rgba(196,166,255,.26)}
+.fk-hero h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;line-height:1.36;margin:0 0 14px;letter-spacing:-.3px}
+.fk-hero .fk-lede{font-size:14.5px;line-height:1.9;color:var(--muted);max-width:800px;margin:0}
+.fk-rule{height:2px;border:0;background:linear-gradient(90deg,rgba(79,140,255,.55),rgba(139,92,246,.18),transparent);margin:24px 0 0}
+.fk-back{display:inline-block;margin-bottom:14px;font-size:13px;font-weight:800;color:#2f5fd0;text-decoration:none}
+.fk-back:hover{text-decoration:underline}
+[data-theme="deep"] .fk-back{color:#7fe4ff}
+
+/* 精选稿：给足留白，读起来像一篇东西而不是一屏卡片 */
+.pk{background:var(--card);border:1px solid rgba(120,150,200,.18);border-left:3px solid rgba(79,140,255,.65);border-radius:4px 16px 16px 4px;padding:24px 26px;margin:0 0 18px;transition:.18s}
+.pk:hover{border-left-color:rgba(139,92,246,.8);box-shadow:0 10px 30px rgba(79,140,255,.09)}
+.pk-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pk-no{font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#4f8cff,#8b5cf6);width:26px;height:26px;border-radius:8px;display:grid;place-items:center}
+.pk-tag{font-size:11.5px;font-weight:700;color:var(--muted);background:rgba(120,150,200,.1);padding:3px 10px;border-radius:999px}
+.pk-hook{font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.62;margin:0 0 15px;color:var(--text);letter-spacing:-.2px}
+.pk-fact{font-size:14.5px;line-height:1.95;margin:0 0 15px;color:var(--muted);padding-left:14px;border-left:2px solid rgba(120,150,200,.24)}
+.pk-point{font-size:14.5px;line-height:1.95;margin:0 0 16px;color:var(--text);background:rgba(79,140,255,.055);border-radius:11px;padding:14px 16px}
+.pk-point b{display:block;font-size:11.5px;font-weight:800;color:#2f5fd0;letter-spacing:1px;margin-bottom:6px}
+[data-theme="deep"] .pk-point b{color:#7fe4ff}
+.pk-foot{padding-top:2px}
+.pk-src{font-size:12.5px;font-weight:700;color:#2f5fd0;text-decoration:none;border:none!important}
+.pk-src:hover{text-decoration:underline}
+[data-theme="deep"] .pk-src{color:#7fe4ff}
+
+.fl-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 6px;padding-top:26px;border-top:1px solid rgba(120,150,200,.2)}
+.fl-hd h2{font-size:19px;font-weight:900;margin:0}
+.fl-hd span{font-size:12.5px;color:var(--muted)}
+.fl-sec{margin:18px 0 0}
+.fl-sec h3{font-size:14px;font-weight:800;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.fl-sec h3::before{content:"";width:3px;height:14px;border-radius:2px;background:linear-gradient(#4f8cff,#8b5cf6)}
+.fl-sec h3 em{font-size:11px;font-weight:700;color:var(--muted);font-style:normal;background:rgba(120,150,200,.12);padding:1px 8px;border-radius:999px}
+.fl-list{display:flex;flex-direction:column;gap:5px}
+.fl-row{display:block;text-decoration:none;padding:9px 13px;border-radius:10px;border:1px solid transparent;transition:.14s}
+.fl-row:hover{background:rgba(79,140,255,.055);border-color:rgba(79,140,255,.22)}
+.fl-row b{display:block;font-size:13.5px;font-weight:700;color:var(--text);line-height:1.55;margin-bottom:3px}
+.fl-row small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;color:var(--muted);line-height:1.6}
+.fl-row i{display:block;font-size:11px;color:var(--muted);opacity:.8;font-style:normal;margin-top:3px}
+.fk-note{margin-top:26px;padding:15px 17px;border-radius:13px;background:rgba(120,150,200,.07);border:1px solid rgba(120,150,200,.16);font-size:12.5px;line-height:1.9;color:var(--muted)}
+.fk-note b{color:var(--text)}
+@media(max-width:640px){
+  .fk-wrap{padding:16px 14px 46px}
+  .pk{padding:18px 17px;margin-bottom:14px;border-radius:3px 13px 13px 3px}
+  .pk-hook{font-size:16.5px;line-height:1.66}
+  .pk-fact,.pk-point{font-size:14px;line-height:1.88}
+  .pk-point{padding:12px 13px}
+}
+</style>
+</head>
+<body data-ccnav="feed" data-cctitle="每日观察">
+
+<div class="fk-wrap" data-bj-comments>
+  <!-- 评论宿主显式指定本容器，避免评论区插到第一张卡片后切断阅读流 -->
+
+  <div class="fk-hero">
+    <a class="fk-back" href="/feed/#post-2026-12-24">← 返回每日前沿</a>
+    <span class="fk-date">2026-12-24 · 每日观察</span>
+    <h1>12 月 24 日三件事：交互性内建进模型、35B 全模态跑上 iPad，以及科研 Agent 走到实验台</h1>
+    <p class="fk-lede">每天从几十条 AI 新闻里挑出几条真正有信息量的，说清它<b>改变了什么</b>、<b>跟你有什么关系</b>。不做标题罗列，不搬媒体导语。所有事实都能点回原文。</p>
+    <hr class="fk-rule">
+  </div>
+
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">01</span><span class="pk-tag">模型能力</span></div>
+    <p class="pk-hook">交互性应该长在模型里，而不是挂在模型外。</p>
+    <p class="pk-fact">开源中国 12 月 24 日报道：Thinking Machines Lab 宣布开放 Inkling Interaction，把今年 5 月那份交互模型研究预览正式产品化。官方主张很直接：交互性应该是模型自身的一部分，而不是外挂的脚手架。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>这句话点到了实时对话的痛点。过去靠外部框架拼轮次、拼状态、拼打断，层数一多，延迟和出错点就一起涨。把交互内建进模型，能少一层胶水。但产品化不等于成熟，真要接进业务，仍要测打断恢复、状态一致性和失败回退，别把一句理念当成 SLA。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.oschina.net/news/504529/thinking-machines-inkling-interaction" target="_blank" rel="noopener noreferrer nofollow">原文 · 开源中国 ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">02</span><span class="pk-tag">模型能力</span></div>
+    <p class="pk-hook">35B 全模态搬进 iPad，端侧路线开始有了完整形态。</p>
+    <p class="pk-fact">钛媒体 12 月 24 日报道：面壁发布 MiniCPM-o 5.5，把 35B 全模态模型搬上端侧设备。报道同时对比了两条旧路线：Skydive 偏向桌面视觉且难以语音交互，GPT-Live 属于纯前端透传并高度依赖后端；新模型希望把两条路线合二为一。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>值得看的是「视觉加语音在同一台设备上闭环」这件事，而不是参数量本身。端侧的好处是延迟可控、数据不出设备，代价是内存与算力被死死卡住。对做本地工具的人，先量一量目标设备的可用内存与首字延迟，再决定要不要上 35B，别只照着发布口径选型。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.tmtpost.com/8251632.html" target="_blank" rel="noopener noreferrer nofollow">原文 · 钛媒体 ↗</a></div>
+  </article>
+  <article class="pk">
+    <div class="pk-hd"><span class="pk-no">03</span><span class="pk-tag">研究论文</span></div>
+    <p class="pk-hook">科研 Agent 从读论文走到实验台，基准也一并开源。</p>
+    <p class="pk-fact">量子位 12 月 24 日报道：北大系团队推出科研 Personal Agent Fili，覆盖从论文追踪到实验台执行的链路，并开源 RSI4S-Bench，用于实测科研 Agent 的递归自我改进能力。</p>
+    <p class="pk-point"><b>跟你有什么关系</b>把基准一起放出来，比单发一个 Demo 更有价值。科研任务的失败往往不在会不会写摘要，而在假设是否可证伪、实验能否复现。递归自我改进听着诱人，评测时更该盯住两件事：改进有没有越过既定边界，实验结果能不能被第三方重跑。</p>
+    <div class="pk-foot"><a class="pk-src" href="https://www.qbitai.com/2026/12/519301.html" target="_blank" rel="noopener noreferrer nofollow">原文 · 量子位 ↗</a></div>
+  </article>
+
+  <div class="fl-hd">
+    <h2>12 月 24 日其余 8 条</h2>
+    <span>按类归档 · 全部可点回原文 ── 共收 102 条</span>
+  </div>
+
+  <section class="fl-sec">
+    <h3>模型发布<em>3</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.oschina.net/news/504539" target="_blank" rel="noopener noreferrer nofollow">
+        <b>JimuBI 积木大屏 v2.6.0 发布，AI 一句话生成仪表盘</b>
+        <small>项目介绍 真正的 AI 大屏来了，一句话描述需求，AI 自动生成数据大屏与仪表盘，支持对话式修改优化 :sparkles: 积木报表是一款免费的数据可视化报表工具，像搭积木一样完全在线设计。分</small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.oschina.net/news/504538" target="_blank" rel="noopener noreferrer nofollow">
+        <b>JimuReport v2.6.0 发布，新增树形报表与分栏打印，支持中英日三语</b>
+        <small>项目介绍 真正的 AI 报表来了，一句话描述需求，AI 自动生成报表与数据大屏，支持对话式修改报表；同时提供类 Excel 拖拽设计器，兼容 30 余种数据源，轻松应对各类复杂报表场景 :sp</small>
+        <i>开源中国</i>
+      </a>
+      <a class="fl-row" href="https://www.marktechpost.com/2026/12/24/microsoft-agensh-1-5-multi-agent-harness/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Microsoft Releases Agensh 1.5: 16 Coding Agents Beat 1 at Lower Cost</b>
+        <small>Microsoft Research released Agensh 1.5, an open-source multi-agent harness with no lead agent. A</small>
+        <i>MarkTechPost</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>开发工具<em>1</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://www.tmtpost.com/8252328.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>三代模型，一条长线：面壁智能要把AI带进生活现场</b>
+        <small>全球首个原生全双工全模态智能体模型MiniCPM-o 5.5正式亮相。</small>
+        <i>钛媒体</i>
+      </a>
+    </div>
+  </section>
+  <section class="fl-sec">
+    <h3>其他<em>4</em></h3>
+    <div class="fl-list">
+      <a class="fl-row" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Popular to-do app Things now works with ChatGPT and Claude</b>
+        <small>Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage t</small>
+        <i>TechCrunch</i>
+      </a>
+      <a class="fl-row" href="https://www.tmtpost.com/8250297.html" target="_blank" rel="noopener noreferrer nofollow">
+        <b>北大国际医生落地：普通人看病的难题，有了一站式答案</b>
+        <small>专业AI打底、专家接力护航，把“看病难”拆成可落地的服务。</small>
+        <i>钛媒体</i>
+      </a>
+      <a class="fl-row" href="https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes" target="_blank" rel="noopener noreferrer nofollow">
+        <b>Meta employees knew AI answers might ‘drive traffic away from publishers’</b>
+        <small>An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly qu</small>
+        <i>The Verge</i>
+      </a>
+      <a class="fl-row" href="https://www.ifanr.com/1704413?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign" target="_blank" rel="noopener noreferrer nofollow">
+        <b>我不再养虾了，因为所有 AI 都越来越像龙虾了</b>
+        <small>龙虾的一生，AI 的一年#欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。</small>
+        <i>爱范儿</i>
+      </a>
+    </div>
+  </section>
+
+  <div class="fk-note">
+    <b>为什么只挑几条</b>：原来这一页是 420 条的标题清单，六成是游戏停服、机箱导购、演员八卦这类跟 AI 无关的内容，剩下四成也是把媒体导语整段搬过来。看完记不住任何一件，所以现在改成「几句写透 + 全量可查」。<br>
+    <b>事实边界</b>：精选稿的每个数字都来自下面那批原文摘要，没有额外推断，也没有为了顺口改数字。原文链接都在。<br>
+    <b>写稿方式</b>：人工撰稿（<code>data/front-picks.json</code>），每天 3–5 条。日更脚本负责抓取与归档，不自动生成观点。
+  </div>
+
+</div>
+
+<script src="/site-nav.js"></script>
+<script src="/ccowork.js?v=20261217a"></script>
+  <script src="/baiju-assistant.js" defer></script>
+</body>
+</html>

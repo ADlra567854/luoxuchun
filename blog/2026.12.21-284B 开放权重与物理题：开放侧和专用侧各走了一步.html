@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="12 月 21 日有两条方向不同的模型消息。Prime Intellect 发布 INTELLECT-4，284B 参数开放权重 MoE，原生按递归语言模型训练，在 APEX-Agents 上领先 6 个开放模型。Ope">
+<meta name="keywords" content="模型观察 / 开放权重,白驹">
+<title>284B 开放权重与物理题：开放侧和专用侧各走了一步 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>284B 开放权重与物理题：开放侧和专用侧各走了一步</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-21 · 白驹 · 模型观察 / 开放权重</p>
+</header>
+<p>12 月 21 日有两条方向不同的模型消息。Prime Intellect 发布 INTELLECT-4，284B 参数开放权重 MoE，原生按递归语言模型训练，在 APEX-Agents 上领先 6 个开放模型。OpenAI 同日介绍 GPT-Ada 帮物理学家推进悬置多年的问题。</p>
+<p>先看 INTELLECT-4。据 MarkTechPost 报道，它把开放权重模型往 Agent 任务上推，而且不是套一层提示词，是从训练阶段就按递归语言模型来组织。284B 这个数字，放在开放侧属于明显往上抬了一格。</p>
+<p>但开放权重不等于自己跑得动。284B 的 MoE 即便按激活参数推理，显存、带宽和部署编排都不是个人工作站能轻松承担的。看到「开放」两个字，先把权重可下载、推理可自托管、训练可复现三件事分开。</p>
+<p>再看 GPT-Ada。OpenAI 官方博客称，物理学家在两份预印本中借助它建模加速膨胀的宇宙，并更接近实时模拟标准模型。这类描述指向的是专用场景里的长周期协作，不是通用聊天榜。</p>
+<p>两条消息放在一起，能看出一条分工线：开放侧在抬上限、给研究者更多可改的底座；专用侧在扎进具体学科，拿可验证的结果说话。谁也替不了谁。</p>
+<p>我的判断是，对多数个人开发者，284B 开放权重的现实意义不在本地部署，而在它带动的推理工具链和量化方案。大模型的门槛往下传，往往先落到小模型能用的引擎上。</p>
+<p>真要评估一个开放权重模型，别只看参数量和榜单名次。先问三件事：许可条款能不能用于你的场景，推理框架有没有现成支持，最小可跑配置要多少显存。三问答不上来，先别下载。</p>
+<p>递归语言模型这个说法值得多停一下。它的思路是让模型在处理长任务时反复调用自身或按层级收敛，而不是一次性把全部上下文塞进单次前向。这与 Agent 的长链执行天然靠近，也解释了 INTELLECT-4 为什么强调原生训练。</p>
+<p>GPT-Ada 那条消息里，物理学家提到的是加速膨胀宇宙建模与标准模型实时模拟的推进。注意措辞是「更接近」，不是「已经解决」。基础研究的进度常以年计，把预印本写成突破，会误读整件事。</p>
+<p>对普通开发者，两条消息的实际用处是给选型划坐标：需要深度定制与可改权重时看开放侧，需要特定学科积累时看专用侧。中间地带最好的选择，往往是把通用模型接上自己的验证脚本。</p>
+<p>同样，看学科类成果要守住证据等级。预印本不是同行评审，官方博客也不是完整论文。建议等方法细节和复现实验出来，再判断它是否真能迁移到自己的工作里。</p>
+<p>一句话，开放侧给的是可改造的空间，专用侧给的是可检验的样本。按自己的算力与问题挑，比追最大参数更划算。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

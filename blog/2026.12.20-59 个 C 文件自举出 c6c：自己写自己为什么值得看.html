@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="开源中国 12 月 20 日报道，带语言扩展的自举 C 编译器 c6 发布 0.9.0。这一版把 public C99 后端从覆盖常用扩展的子集补齐到完整 c6 语言面，并首次用这个后端多文件自举出了 c6c 自己。59">
+<meta name="keywords" content="开源项目 / 编译原理,白驹">
+<title>59 个 C 文件自举出 c6c：自己写自己为什么值得看 · 白驹 ccowork</title>
+<style>
+:root{--bg:#07090f;--bg2:#0c1120;--card:#111a2e;--line:#20304f;--gold:#f5c26b;--blue:#4f8cff;--cyan:#38e1ff;--purple:#8b5cf6;--text:#edf2fc;--muted:#93a3c7;--grad:linear-gradient(120deg,#f5c26b,#ff8c5a 40%,#8b5cf6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+
+
+
+article{max-width:860px;margin:0 auto;padding:74px 18px 60px}
+article h1{font-size:clamp(24px,4.5vw,36px);font-weight:800;line-height:1.35;margin:8px 0 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+article h2{font-size:23px;font-weight:700;margin:34px 0 12px;padding-left:13px;border-left:3px solid var(--gold)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 10px;color:var(--cyan)}
+article h4{font-size:16px;font-weight:600;margin:20px 0 8px;color:var(--gold)}
+article p{color:#c6d2ea;font-size:16px;margin-bottom:15px}
+article b,article strong{color:var(--text)}
+article a{color:var(--gold)}
+article ul,article ol{padding-left:24px;margin-bottom:16px}
+article li{color:#c6d2ea;font-size:15px;margin-bottom:7px}
+article blockquote{border:1px solid rgba(245,194,107,.30);border-left:4px solid var(--gold);background:linear-gradient(120deg,rgba(245,194,107,.12),rgba(139,92,246,.10));padding:16px 18px;border-radius:14px;color:#e8dcbe;margin:20px 0;font-size:15px}
+article code{background:#0a0f1e;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--cyan);font-size:14px;font-family:Consolas,Menlo,monospace}
+article pre{background:#0a0f1e;border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto;margin:18px 0}
+article pre code{background:none;border:none;padding:0;color:#b9c8ea;font-size:13px;line-height:1.6}
+article table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
+article th,article td{padding:10px 12px;border:1px solid var(--line);text-align:left}
+article th{background:#141f3a;color:var(--gold)}
+article td{color:var(--muted)}
+article hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+article img{max-width:100%;border-radius:14px;margin:14px 0}
+</style>
+</head><body>
+<article>
+<header>
+<h1>59 个 C 文件自举出 c6c：自己写自己为什么值得看</h1>
+<p style="color:var(--muted);font-size:14px">2026-12-20 · 白驹 · 开源项目 / 编译原理</p>
+</header>
+<p>开源中国 12 月 20 日报道，带语言扩展的自举 C 编译器 c6 发布 0.9.0。这一版把 public C99 后端从覆盖常用扩展的子集补齐到完整 c6 语言面，并首次用这个后端多文件自举出了 c6c 自己。59 个 C 文件。</p>
+<p>自举是个很朴素的校验：编译器能编译自己的源码，说明语言面和后端对得上。这不是炫技，它把「文档说支持」变成了「代码真跑通」，比任何兼容性声明都硬。</p>
+<p>这次的关键是 multi-file。单文件自举只证明语法和代码生成大致没问题，多文件自举还要过链接、符号解析、单元间调用和后端代码质量。0.9.0 能走到这一步，说明工程完整度已经上了一个台阶。</p>
+<p>同一天还有一条对照消息。开源中国报道 Bun 1.5 发布，明确没有走「用 Rust 重写」那条路。重写常常被当成性能问题的标准答案，但既有代码里的边界条件和生态兼容，往往比重写成本更难估。</p>
+<p>两条消息放一起，指向同一个判断：成熟工具链的演进，更多是从内部把某一层补完整，而不是推倒重来。c6 补的是 C99 后端，Bun 补的是自身运行时，都不是换语言了事。</p>
+<p>c6 0.9.0 还没到 1.0， production 环境替换 gcc 或 clang 不现实。我的判断是，它眼下最合适的用法是当学习样本：文件少、链路完整、每步都能跟，比抱着一本编译原理从头啃更容易建立直觉。</p>
+<p>想动手的话，建议先跑通它的自举，再对照生成的汇编看一遍函数调用约定。遇到差异先查标准，别急着改源码。编译器里一个看似微小的 ABI 偏差，能牵出一整串运行时问题。</p>
+<p>多文件自举还牵出一个常被低估的环节：链接与后端代码质量。单个文件能编译通过，不代表跨单元的符号解析、重定位和调用约定都正确。c6 这版把 public C99 后端补齐到完整语言面，等于给自己加了一道更严的考题。</p>
+<p>Bun 1.5 那条消息里，公开说法是这次不用 Rust 重写。重写能解决一部分性能问题，却会把多年积累的兼容边界全部清零。对已经有人依赖的工具链，渐进改造往往比推倒重来更少惊动用户。</p>
+<p>对想读源码的人，建议从 c6 的后端入口和自举构建脚本看起，先弄清它怎么组织输入文件，再跟到代码生成。别一上来钻进优化细节，顺序反了很容易迷路。</p>
+<p>建议顺手做一次可复现实验：在隔离目录里用 c6c 编译一份自己的小程序，再拿 gcc 编译同一份源码，对比输出行为和报错信息。差异本身就是最好的教材。别拿生产项目试，0.9.0 的定位仍然是学习与验证。</p>
+<p>对做工具的人还有个提醒：语言扩展越自由，后端补齐的代价越大。c6 这版选择先把 C99 语言面补齐，再谈更多扩展，顺序是稳的。先收敛边界再扩能力，比反过来容易收尾。</p>
+<p>别把版本号当成可用性的全部。看 release 说明时，把「自举成功」和「通过全套测试套件」分开记。前者证明能跑，后者才证明能托付。</p>
+</article>
+  <script src="/baiju-assistant.js" defer></script>
+<script src="/ccowork.js?v=20261217a"></script>
+</body></html>

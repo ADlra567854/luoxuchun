@@ -846,6 +846,123 @@
    ]
   },
   {
+   "date": "2026-12-19",
+   "headline": "今天三件事：把项目规矩交给 AI、给工具划清授权边界，以及 7.3 倍的并行提速",
+   "picks": [
+    {
+     "id": "p-20261219-1",
+     "tag": "开发工具",
+     "hook": "把项目规矩写进上下文，比换一个更聪明的模型更管用。",
+     "fact": "开源中国 12 月 19 日报道：Z-BlogPHP 官方 AI 开发技能开启公测。发布方指出，AI 写出的插件常出现文件放错位置、数据库写法不安全、目录结构与应用中心要求对不上等问题，站长拿到手仍需返工，新手往往改不动。官方技能的目标是把这套项目约定交给 AI。",
+     "point": "这类官方技能的价值不在生成速度，而在把隐性的项目规矩变成显性约束。给 AI 补上下文，比事后人工逐行纠错更省。用它之前仍要看一遍生成结果，尤其是数据库写入和权限检查，公测阶段的规则本身也可能随版本调整。",
+     "source": "开源中国",
+     "matchedTitle": "Z-BlogPHP 官方 AI 开发技能公测",
+     "url": "https://www.oschina.net/news/504405",
+     "ts": 1797688177000
+    },
+    {
+     "id": "p-20261219-2",
+     "tag": "开发工具",
+     "hook": "MCP 给 AI 的不是后台密码，而是一把限定范围的钥匙。",
+     "fact": "开源中国 12 月 19 日报道：开发者 @玄火 基于 Model Context Protocol 发布 zblogMCP 服务管家。装上它，支持 MCP 的 AI 客户端可在 ApiKey 授权范围内读写博客的文章、分类、标签、媒体和评论。",
+     "point": "关键词是「授权范围内」。把读写能力收在 ApiKey 能控制的边界里，是 MCP 相比直接交出后台账号更稳的做法。真要接，先建最小权限的 Key，拿单篇文章跑通读写再逐步放开；别一上来就给全量媒体与评论权限。",
+     "source": "开源中国",
+     "matchedTitle": "zblogMCP 服务管家发布，让 AI 读懂你的网站",
+     "url": "https://www.oschina.net/news/504404",
+     "ts": 1797685650000
+    },
+    {
+     "id": "p-20261219-3",
+     "tag": "模型能力",
+     "hook": "训练提速 7.3 倍，靠的不是堆卡，是把串行改成并行。",
+     "fact": "MarkTechPost 12 月 19 日报道：Liquid AI 发布 ParaTTT，把测试时训练层与深度 MLP 记忆并行化。其 340M 模型的训练速度比 TTT-MLP 快 7.3 倍，同时具备更强的Recall表现。",
+     "point": "340M 这个体量值得留意：它说明结构改造带来的收益，在小模型上就能量出来，不必先堆到千亿参数。看这类论文报道时，要分清「训练提速」和「推理提速」是两件事，也要等完整评测确认 Recall 增益在长上下文下是否稳定。",
+     "source": "MarkTechPost",
+     "matchedTitle": "Liquid AI&#8217;s ParaTTT Trains 7.3× Faster Than TTT-MLP With Stronger Recall",
+     "url": "https://www.marktechpost.com/2026/12/19/liquid-ai-parattt-parallel-test-time-training/",
+     "ts": 1797672419000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "headline": "今天三件事：四个 Agent 框架怎么选、59 个 C 文件自举，以及微调先路由再审计",
+   "picks": [
+    {
+     "id": "p-20261220-1",
+     "tag": "开发工具",
+     "hook": "四个框架摆在一起，差别比宣传小，调试体验比跑分大。",
+     "fact": "MarkTechPost 12 月 20 日刊文对比四款 Agent 框架。文中给出：LangGraph 1.3.5（MIT）在持久化、检查点与人工介入的图编排上最成熟；OpenAI Agents SDK 0.28.0 同样采用 MIT 许可。",
+     "point": "选框架先看你要不要「中断后接着跑」。需要长流程与人工审批，检查点机制比一句「支持多智能体」实在得多。版本号和许可证一起看，MIT 对自有项目更友好；真正拉开差距的往往是失败回放和可观测性，不是示例里能跑通几个工具。",
+     "source": "MarkTechPost",
+     "matchedTitle": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
+     "url": "https://www.marktechpost.com/2026/12/20/best-ai-agent-frameworks/",
+     "ts": 1797780041000
+    },
+    {
+     "id": "p-20261220-2",
+     "tag": "开源项目",
+     "hook": "59 个 C 文件自举出自己的编译器，这件事比版本号更硬。",
+     "fact": "开源中国 12 月 20 日报道：带语言扩展的自举 C 编译器 c6 发布 0.9.0。该版把基于 std AST 的 public C99 后端从覆盖常用扩展的子集补齐到完整 c6 语言面，并首次用这个后端多文件自举出 c6c 自身。",
+     "point": "自举是编译器最朴素的校验：能编译自己，说明语言面和后端对得上。0.9.0 还未到 1.0，生产环境替换 gcc 或 clang 不现实，但作为读懂编译链路的样本非常合适。想学自举，59 个 C 文件比一本厚书更直接。",
+     "source": "开源中国",
+     "matchedTitle": "c6 0.9.0 发布：C99 后端补齐全语言面，59 个 C 文件自举出 c6c",
+     "url": "https://www.oschina.net/news/504413",
+     "ts": 1797774103000
+    },
+    {
+     "id": "p-20261220-3",
+     "tag": "研究论文",
+     "hook": "微调该交给谁？Google 的实验系统先做路由再做审计。",
+     "fact": "MarkTechPost 12 月 20 日报道：Google Research 推出实验性系统 Model Specializer，用于 Agent 驱动的 LLM 微调。它在 SFT 与提示词优化之间做路由，并对每一步做审计。",
+     "point": "「先路由再审计」比一股脑上 SFT 更务实。很多团队一遇到效果不好就微调，其实问题出在提示词或工具描述上。把两条路径的成本与审计记录摆在同一张表里，才谈得上选择；实验性系统的边界也要如实看，别当成稳定产品。",
+     "source": "MarkTechPost",
+     "matchedTitle": "Google Research Unveils Model Specializer for Agentic LLM Fine-Tuning",
+     "url": "https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/",
+     "ts": 1797747478000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "headline": "今天三件事：Agent 逛商店却不能结账、Voyager 计划，以及 284B 开放权重",
+   "picks": [
+    {
+     "id": "p-20261221-1",
+     "tag": "商业融资",
+     "hook": "能逛 Amazon 却不能结账：Agent 的商业化卡在最后一步。",
+     "fact": "TechCrunch 12 月 21 日报道：Amazon 与 Instinct 合作试水 agentic commerce，Instinct 可帮用户浏览 Amazon 商品，但结账环节仍需转到 Alexa 完成。",
+     "point": "把浏览与支付拆开，是平台对 Agent 权限的现实约束。推荐和比价可以放手，付款与账户变更就得留在可审计、可确认的通道里。做 Agent 应用的人不必把这条当成临时妥协，它更像是长期存在的责任边界。",
+     "source": "TechCrunch",
+     "matchedTitle": "AI agent Instinct now lets you browse Amazon, but you&#8217;ll need to use Alexa to check out",
+     "url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
+     "ts": 1797864756000
+    },
+    {
+     "id": "p-20261221-2",
+     "tag": "模型发布",
+     "hook": "Voyager 面向企业和研究者，长期问题的入口被单独划出来。",
+     "fact": "OpenAI 官方博客 12 月 21 日发布 Voyager 计划，面向企业与研究者开放，目标是让他们在解决长期存在的问题时用上更进一步的 AI 能力。",
+     "point": "官方措辞是「计划」和「access」，不是通用 API 降价。这类项目通常有申请门槛与场景筛选，拿不到名额不代表技术路线失效。更值得关注的是它把「长期问题」单列出来，说明能力供给正在从通用聊天转向需要持续协作的任务。",
+     "source": "OpenAI 官方博客",
+     "matchedTitle": "Introducing OpenAI Voyager",
+     "url": "https://openai.com/index/voyager",
+     "ts": 1797861600000
+    },
+    {
+     "id": "p-20261221-3",
+     "tag": "模型发布",
+     "hook": "284B 开放权重与递归语言模型，把开放侧的上限往上推了一格。",
+     "fact": "MarkTechPost 12 月 21 日报道：Prime Intellect 发布 INTELLECT-4，一个 284B 参数的开放权重 MoE 模型，原生按递归语言模型训练，在 APEX-Agents 上领先 6 个开放模型。",
+     "point": "开放权重不等于能直接在自己机器上跑。284B 的 MoE 即便按激活参数推理，部署门槛也远高于个人工作站。看这类发布，先把「权重可下载」「推理可自托管」「训练可复现」三件事分开，再判断它对自己有没有实际用处。",
+     "source": "MarkTechPost",
+     "matchedTitle": "Prime Intellect Releases INTELLECT-4, a 284B Open-Weight Agent Model",
+     "url": "https://www.marktechpost.com/2026/12/20/prime-intellect-intellect-4-release/",
+     "ts": 1797827085000
+    }
+   ]
+  },
+  {
    "date": "2026-12-22",
    "headline": "今天三件事：308 万亿 Token 的一周、Agent 的实时监督，以及那条没转人的告警",
    "picks": [
@@ -881,6 +998,123 @@
      "matchedTitle": "OpenAI模型跑偏3天：办婚礼训女儿，监控看见了却没报警",
      "url": "https://juejin.cn/post/7722026199689543707",
      "ts": 1797948715000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "headline": "今天三件事：代码便宜之后值钱的是什么、跑分与限制同来，以及 Agent 动内核",
+   "picks": [
+    {
+     "id": "p-20261223-1",
+     "tag": "开发工具",
+     "hook": "代码和执行都变便宜之后，值钱的东西换了位置。",
+     "fact": "InfoQ 中国 12 月 23 日刊文讨论：当生成代码与运行验证的成本大幅下降，软件工程的价值重心需要重新定义。文章围绕新范式展开，原文给出完整论述。",
+     "point": "写代码不再是最贵的一环，定义问题、划清边界和验收结果才是。这跟我们做小工具的体感一致：模板能几分钟生成，难的是把输入输出、失败处理和允许改动的范围说清楚。建议把精力从「谁写得快」挪到「谁把验收标准定得准」。",
+     "source": "InfoQ 中国",
+     "matchedTitle": "当代码和执行不再昂贵，软件工程需要怎样的新范式？",
+     "url": "https://www.infoq.cn/article/xmu6R3jiRhVuE8bb2wtB?utm_source=rss&utm_medium=article",
+     "ts": 1797964885000
+    },
+    {
+     "id": "p-20261223-2",
+     "tag": "模型能力",
+     "hook": "跑分领先与限制变多同时发生，选型不能只看第一列。",
+     "fact": "InfoQ 中国 12 月 23 日刊文：Opus 5.6 在性能表现上跑赢同类，但开发者同时等来了更多限制，文章据此讨论是否继续沿用原方案。",
+     "point": "能力与可用性要分开记账。榜单第一只在理想调用条件下成立，限额、速率、条款变化会直接落到线上稳定性。我的判断是，别把单一模型写死进核心链路，留一层可替换的接口和一份真实的失败样本，比追新版本更能睡安稳觉。",
+     "source": "InfoQ 中国",
+     "matchedTitle": "Opus 5.6 性能跑赢一切，但开发者等来了更多限制：还继续DeClaude吗？",
+     "url": "https://www.infoq.cn/article/v697jzVFC2VAusJpOJRf?utm_source=rss&utm_medium=article",
+     "ts": 1797959291000
+    },
+    {
+     "id": "p-20261223-3",
+     "tag": "开源项目",
+     "hook": "从喂饱算力到让 Agent 改内核，国产软硬件栈开始换打法。",
+     "fact": "InfoQ 中国 12 月 23 日刊文梳理海光与龙蜥在 2026 年的推进：从让硬件算力被充分用起来，到尝试让 Agent 参与内核层面的修复工作。",
+     "point": "这条线的看点不是口号，是「Agent 动内核」这件事实在太需要验证与回滚机制。内核改动一旦出错，代价远高于应用层。建议把这类实践先放在隔离环境与可复现测试里，跑出稳定的回归记录，再谈自动化范围扩大。",
+     "source": "InfoQ 中国",
+     "matchedTitle": "从喂饱 DCU 到 Agent 修内核：海光与龙蜥的 2026",
+     "url": "https://www.infoq.cn/article/dKlU4VgMvxAoEaNo0gfF?utm_source=rss&utm_medium=article",
+     "ts": 1797957606000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "headline": "今天三件事：交互性内建进模型、35B 全模态跑上 iPad，以及科研 Agent 走到实验台",
+   "picks": [
+    {
+     "id": "p-20261224-1",
+     "tag": "模型能力",
+     "hook": "交互性应该长在模型里，而不是挂在模型外。",
+     "fact": "开源中国 12 月 24 日报道：Thinking Machines Lab 宣布开放 Inkling Interaction，把今年 5 月那份交互模型研究预览正式产品化。官方主张很直接：交互性应该是模型自身的一部分，而不是外挂的脚手架。",
+     "point": "这句话点到了实时对话的痛点。过去靠外部框架拼轮次、拼状态、拼打断，层数一多，延迟和出错点就一起涨。把交互内建进模型，能少一层胶水。但产品化不等于成熟，真要接进业务，仍要测打断恢复、状态一致性和失败回退，别把一句理念当成 SLA。",
+     "source": "开源中国",
+     "matchedTitle": "Thinking Machines 发布实时交互平台“Inkling Interaction”",
+     "url": "https://www.oschina.net/news/504529/thinking-machines-inkling-interaction",
+     "ts": 1798110582000
+    },
+    {
+     "id": "p-20261224-2",
+     "tag": "模型能力",
+     "hook": "35B 全模态搬进 iPad，端侧路线开始有了完整形态。",
+     "fact": "钛媒体 12 月 24 日报道：面壁发布 MiniCPM-o 5.5，把 35B 全模态模型搬上端侧设备。报道同时对比了两条旧路线：Skydive 偏向桌面视觉且难以语音交互，GPT-Live 属于纯前端透传并高度依赖后端；新模型希望把两条路线合二为一。",
+     "point": "值得看的是「视觉加语音在同一台设备上闭环」这件事，而不是参数量本身。端侧的好处是延迟可控、数据不出设备，代价是内存与算力被死死卡住。对做本地工具的人，先量一量目标设备的可用内存与首字延迟，再决定要不要上 35B，别只照着发布口径选型。",
+     "source": "钛媒体",
+     "matchedTitle": "面壁发布MiniCPM-o 5.5，35B全模态模型跑上iPad",
+     "url": "https://www.tmtpost.com/8251632.html",
+     "ts": 1798107326000
+    },
+    {
+     "id": "p-20261224-3",
+     "tag": "研究论文",
+     "hook": "科研 Agent 从读论文走到实验台，基准也一并开源。",
+     "fact": "量子位 12 月 24 日报道：北大系团队推出科研 Personal Agent Fili，覆盖从论文追踪到实验台执行的链路，并开源 RSI4S-Bench，用于实测科研 Agent 的递归自我改进能力。",
+     "point": "把基准一起放出来，比单发一个 Demo 更有价值。科研任务的失败往往不在会不会写摘要，而在假设是否可证伪、实验能否复现。递归自我改进听着诱人，评测时更该盯住两件事：改进有没有越过既定边界，实验结果能不能被第三方重跑。",
+     "source": "量子位",
+     "matchedTitle": "AI4S卷起主观能动性！北大系团队推出科研Personal Agent Fili，一路从论文追踪干到实验台",
+     "url": "https://www.qbitai.com/2026/12/519301.html",
+     "ts": 1798103221000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "headline": "今天三件事：模型迭代与开源同日推进、SQLite 借 AT Protocol 分享，以及 Rabbit R1 的 Agent OS 重做",
+   "picks": [
+    {
+     "id": "p-20261225-1",
+     "tag": "模型发布",
+     "hook": "模型迭代与开源同日推进，选型要看实测而非发布口径。",
+     "fact": "少数派 12 月 25 日派早报：腾讯混元发布 Hy4.1 flash 模型，智谱开源 GLM-5.4，OpenAI 升级 ChatGPT 与 Codex 的声音生成能力。三条消息落在同一天，覆盖闭源迭代、权重开放与语音交互三条线。",
+     "point": "同一天出现三类动作，说明模型侧的分工已经很细。闭源快模型拼延迟与单价，开放权重拼可自托管，语音能力拼交互链路。选型前先把自己的约束列出来：能否外发数据、单次预算多少、首字延迟上限几秒，再对照三条线，别追着发布节奏换底座。",
+     "source": "少数派",
+     "matchedTitle": "派早报：腾讯混元发布 Hy4.1 flash 模型等",
+     "url": "https://sspai.com/post/121513",
+     "ts": 1798159743000
+    },
+    {
+     "id": "p-20261225-2",
+     "tag": "开发工具",
+     "hook": "SQLite 数据库借 AT Protocol 变成可分享链接，轻量数据层又多一条路。",
+     "fact": "Simon Willison 12 月 24 日撰文介绍 dbshare.town：Alex Garcia 的项目用支撑 Bluesky 的 AT Protocol 发布 SQLite 数据库，作为 Datasette Advent 第 24 天的分享方案。",
+     "point": "这个思路值得留意的地方，是它把「发布一个数据库」压到了接近「 publish 一个静态页面」的成本。对做本地工具的人，SQLite 单文件加只读分享，能避开一整套后端服务。但协议托管意味着数据落在第三方网络，涉密或需长期留存的数据仍应留在自己机器上。",
+     "source": "Simon Willison",
+     "matchedTitle": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+     "url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+     "ts": 1798153095000
+    },
+    {
+     "id": "p-20261225-3",
+     "tag": "模型能力",
+     "hook": "Rabbit R1 用 OS3 重写自身定位，Agent OS 的账要算回退成本。",
+     "fact": "The Verge 12 月 24 日报道：Rabbit 为首批专用 AI 硬件之一 R1 推送 OS3 软件更新，称其为「agentic operating system」的回归与重做，用来改善此前口碑不佳的硬件体验。",
+     "point": "把系统改叫 Agent OS 容易，难的是让一次跨应用任务在失败时可控。专用设备没有桌面端的回滚与日志工具，权限一旦给宽，出错代价直接落到用户手里。我的建议是先只开放只读任务，确认状态可见、动作可撤销，再谈自动执行。",
+     "source": "The Verge",
+     "matchedTitle": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+     "ts": 1798135200000
     }
    ]
   }
